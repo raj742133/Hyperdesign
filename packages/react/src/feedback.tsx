@@ -210,9 +210,13 @@ export type ThemeSetting = "light" | "dark" | "system";
 /** Reads and sets data-theme on the root element, keeping the choice in localStorage. "system" removes the attribute. */
 export function useTheme(storageKey = "hd-theme"): [ThemeSetting, (t: ThemeSetting) => void] {
   const [theme, setThemeState] = useState<ThemeSetting>(() => {
-    if (typeof localStorage === "undefined") return "system";
-    const saved = localStorage.getItem(storageKey);
-    return saved === "light" || saved === "dark" ? saved : "system";
+    try {
+      const saved = typeof localStorage === "undefined" ? null : localStorage.getItem(storageKey);
+      return saved === "light" || saved === "dark" ? saved : "system";
+    } catch {
+      /* a sandboxed frame or blocked storage throws on read; follow the system */
+      return "system";
+    }
   });
   useEffect(() => {
     const root = document.documentElement;

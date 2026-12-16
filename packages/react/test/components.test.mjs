@@ -605,6 +605,27 @@ describe("feedback", () => {
     unmount();
   });
 
+  test("the theme switch works when storage throws", () => {
+    const real = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      get() {
+        throw new Error("SecurityError: storage is blocked");
+      },
+    });
+    try {
+      const { container, unmount } = render(h(hd.ThemeSwitch));
+      const [, dark, system] = $$('[role="radio"]', container);
+      assert.equal(system.getAttribute("aria-checked"), "true");
+      click(dark);
+      assert.equal(document.documentElement.getAttribute("data-theme"), "dark");
+      click(system);
+      unmount();
+    } finally {
+      if (real) Object.defineProperty(globalThis, "localStorage", real);
+    }
+  });
+
   test("steps mark done, current and upcoming", () => {
     const { container, unmount } = render(
       h(hd.Steps, {

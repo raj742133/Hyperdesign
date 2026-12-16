@@ -21210,10 +21210,14 @@ function SelectionToolbar({ count, noun = "items", children, onClear, className 
 /** Reads and sets data-theme on the root element, keeping the choice in localStorage. "system" removes the attribute. */
 function useTheme(storageKey = "hd-theme") {
     const [theme, setThemeState] = (0, react_1.useState)(() => {
-        if (typeof localStorage === "undefined")
+        try {
+            const saved = typeof localStorage === "undefined" ? null : localStorage.getItem(storageKey);
+            return saved === "light" || saved === "dark" ? saved : "system";
+        }
+        catch {
+            /* a sandboxed frame or blocked storage throws on read; follow the system */
             return "system";
-        const saved = localStorage.getItem(storageKey);
-        return saved === "light" || saved === "dark" ? saved : "system";
+        }
     });
     (0, react_1.useEffect)(() => {
         const root = document.documentElement;

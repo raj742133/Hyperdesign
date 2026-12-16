@@ -140,7 +140,9 @@ class Wiring(unittest.TestCase):
         self.assertIn('href="../tokens/tokens.css"', html)
         style = re.search(r"<style>(.*?)</style>", html, re.S).group(1)
         self.assertEqual(re.findall(r"#[0-9a-fA-F]{3,8}\b", style), [], "colours come from tokens, not hex")
-        for used in set(re.findall(r"var\((--[a-z0-9_-]+)\)", style)):
+        for used in set(re.findall(r"var\((--[a-z0-9_-]+)[,)]", style)):
+            if used.startswith("--_"):
+                continue  # a component's own setting (a ring's size, a stagger index), not a design value
             self.assertIn(used + ":", read(DS, "tokens", "tokens.css"), used)
         self.assertIn('data-theme="dark"', html)
 
@@ -238,6 +240,30 @@ class Expansion(unittest.TestCase):
         for role in ["on-primary-muted"] + ["chart-%d" % i for i in range(1, 6)]:
             self.assertIn(role, roles)
             self.assertIn(role, [p[0] for p in ds.PAIRS])
+
+
+class Flows(unittest.TestCase):
+    NAMES = ["animated steps", "timeline", "step flow", "onboarding checklist", "progress ring", "task flow"]
+
+    def test_every_flow_has_a_spec_a_gallery_drawing_and_a_place_in_design_md(self):
+        specs = read(DS, "references", "components.md")
+        flows = specs[specs.index("## Flows"):specs.index("## Dates")].lower()
+        gallery = read(DS, "components", "gallery.html").lower()
+        design = read(DS, "DESIGN.md").lower()
+        for name in self.NAMES:
+            self.assertIn("**" + name + "**", flows, name)
+            self.assertIn(name, gallery, name)
+            self.assertIn(name, design, name)
+
+    def test_flow_motion_uses_the_springs_and_has_a_reduced_motion_fallback(self):
+        html = read(DS, "components", "gallery.html")
+        style = re.search(r"<style>(.*?)</style>", html, re.S).group(1)
+        flows = style[style.index("/* Flows"):]
+        for ease in ("--ease-spring)", "--ease-spring-bouncy)", "--ease-spring-snappy)", "--motion-distance)"):
+            self.assertIn(ease, flows, ease)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", flows)
+        self.assertNotIn("infinite", flows.replace("animation: spin 0.8s linear infinite", ""), "flows never loop")
+        self.assertIn('aria-live="polite"', html)
 
 
 if __name__ == "__main__":

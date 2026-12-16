@@ -22,7 +22,7 @@ How the components combine into the flows most products need. Each pattern names
 ## Onboarding
 
 - Ask only what the first useful screen needs; everything else waits until it matters.
-- Show where they are: connected progress for 3 to 5 steps, with Back always available.
+- Show where they are: a step flow with animated steps for 3 to 5 screens, with Back always available. After setup, an onboarding checklist on the home screen carries the tasks that can wait.
 - Let them skip any step that isn't required, and say what skipping means.
 - End on the product with their first item in place, not on a "You're all set" page.
 - The empty states of the main screens carry the rest of the teaching: each offers the first action.

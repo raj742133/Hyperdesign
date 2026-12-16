@@ -21,17 +21,17 @@ describe("package", () => {
     const css = read(pkg, "src/styles.css");
     assert.deepEqual(css.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g), null);
     const tokens = read(pkg, "dist/tokens.css");
-    const own = new Set(["--hd-hold-duration"]);
+    const own = (name) => name.startsWith("--hd-"); // a component's own setting, not a design value
     for (const [, name] of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
-      if (own.has(name)) continue;
+      if (own(name)) continue;
       assert.ok(tokens.includes(name + ":"), `${name} is not in tokens.css`);
     }
   });
 
   test("every class the components use has a style", () => {
     const css = read(pkg, "src/styles.css");
-    const notClasses = new Set(["hd-theme", "hd-hold-duration", "hd-file"]);
-    for (const file of ["controls", "navigation", "overlays", "content", "feedback", "dates", "steps"]) {
+    const notClasses = new Set(["hd-theme", "hd-hold-duration", "hd-file", "hd-delay", "hd-i", "hd-value", "hd-size"]);
+    for (const file of ["controls", "navigation", "overlays", "content", "feedback", "dates", "steps", "flows"]) {
       const js = read(pkg, `dist/${file}.js`);
       for (const [cls] of js.matchAll(/(?<![-\w])hd-[a-z0-9]+(?:-[a-z0-9]+)*/g)) {
         if (notClasses.has(cls)) continue;

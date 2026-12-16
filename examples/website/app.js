@@ -89,7 +89,24 @@ const how = [
   ['Labels print', 'One click prints the batch and books the pickup.'],
   ['Customers follow along', 'Tracking emails in your voice, returns on their own.']
 ];
-$('#how').innerHTML = how.map(([h, p], i) => `<li class="${i < 3 ? 'done' : ''}" ${i === 3 ? 'aria-current="step"' : ''}><span class="pip">${i < 3 ? icon('check', 'width:14px;height:14px;stroke-width:2.5') : i + 1}</span><strong>${h}</strong><span class="small muted">${p}</span></li>`).join('');
+/* Animated steps: each dot holds its number and a check that draws in; the line fills with the spring. */
+const pip = i => `<span class="pip" aria-hidden="true"><span class="n">${i + 1}</span><svg class="icon tick" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`;
+function setSteps(list, at, stagger = 0) {
+  [...list.children].forEach((li, i) => {
+    const was = li.classList.contains('done');
+    li.classList.toggle('done', i < at);
+    li.style.setProperty('--d', stagger && i < at && !was ? (i * stagger) + 'ms' : '0ms');
+    li.querySelector('.sr').textContent = i < at ? ' (done)' : '';
+    if (i === at) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+  });
+}
+$('#how').innerHTML = how.map(([h, p], i) => `<li>${pip(i)}<strong>${h}<span class="sr"></span></strong><span class="small muted">${p}</span></li>`).join('');
+if (reduced.matches || !('IntersectionObserver' in window)) setSteps($('#how'), 3);
+else {
+  setSteps($('#how'), 0);
+  const howIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { howIO.disconnect(); setSteps($('#how'), 3, 140); } }, { threshold: 0.35 });
+  howIO.observe($('#how'));
+}
 const feats = [
   ['truck', 'Cheapest on-time rate', 'Compares every carrier you connect, per parcel, against the delivery date you showed at checkout.', 'features'],
   ['return', 'Returns without email', 'A returns page in your colours. Customers print their own label, you approve with one tap.', 'features'],
@@ -164,7 +181,8 @@ const trackSteps = ['Label made', 'Picked up', 'In transit', 'Out for delivery',
 let trackAt = 2;
 function drawTrack() {
   $('#track').style.gridTemplateColumns = window.innerWidth > 640 ? `repeat(${trackSteps.length}, minmax(0, 1fr))` : '';
-  $('#track').innerHTML = trackSteps.map((s, i) => `<li class="${i < trackAt ? 'done' : ''}" ${i === trackAt ? 'aria-current="step"' : ''}><span class="pip">${i < trackAt ? icon('check', 'width:14px;height:14px;stroke-width:2.5') : i + 1}</span><span class="small">${s}</span></li>`).join('');
+  if (!$('#track').children.length) $('#track').innerHTML = trackSteps.map((s, i) => `<li>${pip(i)}<span class="small">${s}<span class="sr"></span></span></li>`).join('');
+  setSteps($('#track'), trackAt);
   const b = $('#track-badge'); const done = trackAt >= trackSteps.length;
   b.className = 'badge ' + (done ? 'success' : 'info'); b.textContent = done ? 'Delivered' : trackSteps[trackAt];
   $('#advance').textContent = done ? 'Start over' : 'Move parcel forward';

@@ -189,6 +189,115 @@
   .cal .pick { background: var(--color-primary); color: var(--color-on-primary); }
 
   @media (max-width: 640px) { .tabs { max-width: 100%; overflow-x: auto; } }
+
+  /* Flows: animated steps, timeline, step flow, onboarding checklist, progress ring, task flow.
+     Motion runs on a change of state, or once when played in; never on a loop. */
+  .fl-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+  .fl-steps li { position: relative; display: grid; grid-template-columns: 28px 1fr; column-gap: var(--space-4); color: var(--color-text-muted); }
+  .fl-steps li > div { display: grid; gap: 2px; }
+  .fl-steps li b { font-size: var(--text-h4-size); line-height: var(--text-h4-line); font-weight: var(--weight-medium); color: var(--color-text-muted); transition: color var(--duration-base) var(--ease-out); }
+  .fl-steps li.done b, .fl-steps li[aria-current] b { color: var(--color-text); }
+  .fl-steps li::before, .fl-steps li::after { content: ""; position: absolute; left: 13px; top: 32px; bottom: calc(-1 * var(--space-6) + 4px); width: 2px; border-radius: var(--radius-pill); background: var(--color-border-strong); }
+  .fl-steps li::after { background: var(--color-primary); transform-origin: top; transform: scaleY(0); transition: transform var(--duration-fast) var(--ease-in); }
+  .fl-steps li.done::after { transform: scaleY(1); transition: transform var(--duration-spring) var(--ease-spring) var(--_delay, 0ms); }
+  .fl-steps li:last-child::before, .fl-steps li:last-child::after { display: none; }
+  .fl-dot { position: relative; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--color-surface); border: 2px solid var(--color-border-strong); font-size: var(--text-caption-size); font-weight: var(--weight-bold); transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out); }
+  .fl-dot > * { grid-area: 1 / 1; }
+  .fl-dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--color-focus); opacity: 0; scale: 0.6; transition: scale var(--duration-fast) var(--ease-in), opacity var(--duration-fast) var(--ease-in); }
+  .fl-steps li[aria-current] .fl-dot { border-color: var(--color-primary); color: var(--color-text); }
+  .fl-steps li[aria-current] .fl-dot::after { opacity: 1; scale: 1; transition: scale var(--duration-spring-bouncy) var(--ease-spring-bouncy), opacity var(--duration-base) var(--ease-out); }
+  .fl-steps li.done .fl-dot { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+  .fl-check { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--duration-fast) var(--ease-in); }
+  li.done .fl-check { stroke-dashoffset: 0; transition: stroke-dashoffset var(--duration-base) var(--ease-out) calc(var(--_delay, 0ms) + 60ms); }
+  .fl-num { transition: opacity var(--duration-fast) var(--ease-out); }
+  li.done .fl-num { opacity: 0; }
+  .fl-steps.h { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+  .fl-steps.h li { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: var(--space-2); font-size: var(--text-caption-size); }
+  .fl-steps.h li b { font-size: var(--text-label-size); line-height: var(--text-label-line); }
+  .fl-steps.h li::before, .fl-steps.h li::after { top: 13px; bottom: auto; left: calc(50% + 18px); right: calc(-50% + 18px); width: auto; height: 2px; }
+  .fl-steps.h li::after { transform-origin: left; transform: scaleX(0); }
+  .fl-steps.h li.done::after { transform: scaleX(1); }
+
+  .fl-timeline { list-style: none; margin: 0; padding: 0; display: grid; }
+  .fl-timeline li { position: relative; display: grid; grid-template-columns: 12px 1fr; column-gap: var(--space-4); padding-bottom: var(--space-5); }
+  .fl-timeline li::before { content: ""; position: absolute; left: 5px; top: 18px; bottom: 2px; width: 2px; background: var(--color-border); border-radius: var(--radius-pill); }
+  .fl-timeline li:last-child::before { display: none; }
+  .fl-timeline li > div { display: grid; gap: 2px; }
+  .fl-timeline time, .fl-timeline .detail { font-size: var(--text-caption-size); color: var(--color-text-muted); }
+  .fl-tdot { position: relative; margin-top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-border-strong); }
+  .fl-timeline .latest .fl-tdot { background: var(--color-primary); }
+  .fl-timeline .expected .fl-tdot { background: var(--color-surface); border: 2px solid var(--color-border-strong); }
+  .fl-timeline .expected b, .fl-timeline .expected time { color: var(--color-text-subtle); }
+  .fl-timeline .new .fl-tdot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--color-primary); animation: fl-pulse var(--duration-page) var(--ease-out) 1 both; }
+  .fl-timeline.play li { animation: fl-rise var(--duration-slow) var(--ease-out) both; animation-delay: calc(var(--_i, 0) * 60ms); }
+  .fl-timeline li.new { animation: fl-rise var(--duration-spring-snappy) var(--ease-spring-snappy) both; }
+  @keyframes fl-rise { from { opacity: 0; translate: 0 calc(8px * var(--motion-distance)); } }
+  @keyframes fl-pulse { to { opacity: 0; scale: calc(1 + 0.8 * var(--motion-distance)); } }
+
+  .fl-wizard { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); padding: var(--space-6); display: grid; gap: var(--space-6); overflow: hidden; }
+  .fl-panel { display: grid; gap: var(--space-3); }
+  .fl-panel[hidden] { display: none; }
+  .fl-panel h3 { margin: 0; font-size: var(--text-h4-size); line-height: var(--text-h4-line); }
+  .fl-panel h3:focus { outline: none; }
+  .fl-panel.from-next { animation: fl-from-next var(--duration-slow) var(--ease-out) both; }
+  .fl-panel.from-back { animation: fl-from-back var(--duration-slow) var(--ease-out) both; }
+  @keyframes fl-from-next { from { opacity: 0; translate: calc(24px * var(--motion-distance)) 0; } }
+  @keyframes fl-from-back { from { opacity: 0; translate: calc(-24px * var(--motion-distance)) 0; } }
+  .fl-actions { display: flex; justify-content: space-between; gap: var(--space-3); }
+
+  .fl-ring { --_size: 56px; position: relative; width: var(--_size); height: var(--_size); display: grid; place-items: center; flex: none; }
+  .fl-ring svg { position: absolute; inset: 0; rotate: -90deg; }
+  .fl-ring circle { fill: none; stroke-width: 4; }
+  .fl-ring .track { stroke: var(--color-border); }
+  .fl-ring .arc { stroke: var(--color-primary); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--_value, 0)); transition: stroke-dashoffset var(--duration-spring) var(--ease-spring); }
+  .fl-ring.over .arc { stroke: var(--color-danger); }
+  .fl-ring b { font-size: var(--text-caption-size); font-weight: var(--weight-bold); }
+  .fl-ring.big { --_size: 96px; }
+  .fl-ring.big circle { stroke-width: 6; }
+  .fl-ring.big b { font-size: var(--text-label-size); }
+
+  .fl-checklist { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); padding: var(--space-5); display: grid; gap: var(--space-4); }
+  .fl-checklist header { display: flex; gap: var(--space-4); align-items: center; }
+  .fl-checklist header div { display: grid; gap: 2px; }
+  .fl-checklist ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .fl-checklist li { display: grid; grid-template-columns: 24px 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) 0; border-top: 1px solid var(--color-border); }
+  .fl-checklist li span:nth-child(2) { display: grid; }
+  .fl-checklist li small { color: var(--color-text-muted); font-size: var(--text-caption-size); }
+  .fl-checklist li b { font-weight: var(--weight-medium); transition: color var(--duration-base) var(--ease-out); }
+  .fl-checklist li.done b { color: var(--color-text-muted); }
+  .fl-tick { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--color-border-strong); color: var(--color-on-primary); transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out); }
+  .fl-checklist li.done .fl-tick { background: var(--color-success); border-color: var(--color-success); color: var(--color-on-success); }
+  .fl-checklist.complete ul { display: none; }
+
+  .fl-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+  .fl-tasks li { position: relative; display: grid; grid-template-columns: 24px 1fr auto; column-gap: var(--space-3); align-items: start; color: var(--color-text-subtle); }
+  .fl-tasks li::before, .fl-tasks li::after { content: ""; position: absolute; left: 11px; top: 28px; bottom: calc(-1 * var(--space-5) + 4px); width: 2px; background: var(--color-border); border-radius: var(--radius-pill); }
+  .fl-tasks li::after { background: var(--color-primary); transform-origin: top; transform: scaleY(0); transition: transform var(--duration-fast) var(--ease-in); }
+  .fl-tasks li.done::after { transform: scaleY(1); transition: transform var(--duration-spring) var(--ease-spring); }
+  .fl-tasks li:last-child::before, .fl-tasks li:last-child::after { display: none; }
+  .fl-tasks li > div { display: grid; gap: 2px; }
+  .fl-tasks li small { font-size: var(--text-caption-size); color: var(--color-text-muted); }
+  .fl-tasks .fl-dot { width: 24px; height: 24px; }
+  .fl-tasks .fl-dot::after { display: none; }
+  .fl-tasks .spinner { opacity: 0; color: var(--color-primary); }
+  .fl-tasks li.running { color: var(--color-text); }
+  .fl-tasks li.running .fl-dot { border-color: var(--color-primary-tint); }
+  .fl-tasks li.running .spinner { opacity: 1; }
+  .fl-tasks li.done { color: var(--color-text); }
+  .fl-tasks li.done .fl-dot { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+  .fl-tasks li.failed { color: var(--color-danger-text); }
+  .fl-tasks li.failed .fl-dot { background: var(--color-danger); border-color: var(--color-danger); color: var(--color-on-danger); }
+  .fl-tasks .bang { opacity: 0; font-weight: var(--weight-bold); }
+  .fl-tasks li.failed .bang { opacity: 1; }
+  .fl-tasks .retry { display: none; }
+  .fl-tasks li.failed .retry { display: inline-flex; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fl-steps li::after, .fl-tasks li::after { transform: none; opacity: 0; transition: opacity var(--duration-fast) var(--ease-standard); }
+    .fl-steps li.done::after, .fl-tasks li.done::after { transform: none; opacity: 1; transition: opacity var(--duration-fast) var(--ease-standard); }
+    .fl-dot::after { scale: 1; }
+  }
 </style>
 </head>
 <body>
@@ -263,6 +372,69 @@
   <section class="stack" aria-label="Progress">
     <h2 class="t-label">Connected progress</h2>
     <ol class="steps"><li class="done"><span class="dot">&#10003;</span>Research</li><li class="done"><span class="dot">&#10003;</span>Plan</li><li aria-current="step"><span class="dot">3</span>Design</li><li><span class="dot">4</span>Build</li></ol>
+  </section>
+  <section class="stack" aria-label="Flows" data-flows>
+    <h2 class="t-label">Flows: animated steps</h2>
+    <ol class="fl-steps" data-steps>
+      <li class="done"><span class="fl-dot"><span class="fl-num">1</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Orders come in</b><span class="t-caption">From every shop you connect</span></div></li>
+      <li class="done"><span class="fl-dot"><span class="fl-num">2</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Rates are picked</b><span class="t-caption">The cheapest on-time carrier</span></div></li>
+      <li class="done"><span class="fl-dot"><span class="fl-num">3</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Labels print</b><span class="t-caption">In one batch, ready to stick</span></div></li>
+      <li aria-current="step"><span class="fl-dot"><span class="fl-num">4</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Customers follow along</b><span class="t-caption">On your own tracking page</span></div></li>
+    </ol>
+    <ol class="fl-steps h" data-steps>
+      <li class="done"><span class="fl-dot"><span class="fl-num">1</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Cart</b></div></li>
+      <li aria-current="step"><span class="fl-dot"><span class="fl-num">2</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Address</b></div></li>
+      <li><span class="fl-dot"><span class="fl-num">3</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Payment</b></div></li>
+      <li><span class="fl-dot"><span class="fl-num">4</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Review</b></div></li>
+    </ol>
+    <div class="row"><button class="btn btn-secondary" data-move="-1">Back a step</button><button class="btn btn-primary" data-move="1">Finish a step</button><button class="btn btn-ghost" data-play>Play in</button></div>
+    <p class="fl-hide" aria-live="polite" data-live></p>
+
+    <h2 class="t-label">Timeline</h2>
+    <ol class="fl-timeline" data-timeline>
+      <li class="expected" style="--_i:0"><span class="fl-tdot"></span><div><b>Delivered</b><time datetime="2026-12-16">Expected today by 18:00</time></div></li>
+      <li class="latest" style="--_i:1"><span class="fl-tdot"></span><div><b>Out for delivery</b><time datetime="2026-12-16T09:12">Today, 09:12</time><span class="detail">6 stops away</span></div></li>
+      <li style="--_i:2"><span class="fl-tdot"></span><div><b>At the local depot</b><time datetime="2026-12-16T05:40">Today, 05:40</time></div></li>
+      <li style="--_i:3"><span class="fl-tdot"></span><div><b>Picked up</b><time datetime="2026-12-15T16:05">15 Dec, 16:05</time></div></li>
+    </ol>
+    <div class="row"><button class="btn btn-secondary" data-event>Add a live event</button><button class="btn btn-ghost" data-replay>Play in</button></div>
+
+    <h2 class="t-label">Step flow</h2>
+    <div class="fl-wizard" data-wizard>
+      <ol class="fl-steps h" data-steps>
+        <li aria-current="step"><span class="fl-dot"><span class="fl-num">1</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Shop</b></div></li>
+        <li><span class="fl-dot"><span class="fl-num">2</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Carriers</b></div></li>
+        <li><span class="fl-dot"><span class="fl-num">3</span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Labels</b></div></li>
+      </ol>
+      <div class="fl-panel"><h3 tabindex="-1">Connect your shop</h3><p class="t-caption" style="margin:0;color:var(--color-text-muted)">Orders start coming in as soon as it's connected.</p></div>
+      <div class="fl-panel" hidden><h3 tabindex="-1">Pick your carriers</h3><p class="t-caption" style="margin:0;color:var(--color-text-muted)">You can add more later in Settings.</p></div>
+      <div class="fl-panel" hidden><h3 tabindex="-1">Choose a label size</h3><p class="t-caption" style="margin:0;color:var(--color-text-muted)">4 by 6 inches fits most printers.</p></div>
+      <div class="fl-actions"><button class="btn btn-secondary" data-back disabled>Back</button><button class="btn btn-primary" data-next>Next: Carriers</button></div>
+    </div>
+
+    <h2 class="t-label">Onboarding checklist and progress ring</h2>
+    <div class="fl-checklist" data-checklist>
+      <header><span class="fl-ring" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" aria-valuetext="1 of 4 tasks done" style="--_value:25"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="track" cx="18" cy="18" r="16" pathLength="100"/><circle class="arc" cx="18" cy="18" r="16" pathLength="100"/></svg><b>1 of 4</b></span><div><strong>Get your first parcel out</strong><span class="t-caption" style="color:var(--color-text-muted)" data-summary>About 5 minutes left</span></div></header>
+      <ul>
+        <li class="done"><span class="fl-tick"><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Connect your shop</b><small>So orders come in by themselves</small></span><span class="t-caption" style="color:var(--color-text-subtle)">Done</span></li>
+        <li><span class="fl-tick"><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Add a pickup address</b><small>Where carriers collect from</small></span><button class="btn btn-secondary" data-do>Add address</button></li>
+        <li><span class="fl-tick"><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Connect a carrier</b><small>Rates appear once one is connected</small></span><button class="btn btn-secondary" data-do>Connect</button></li>
+        <li><span class="fl-tick"><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Print a test label</b><small>Checks your printer and label size</small></span><button class="btn btn-secondary" data-do>Print</button></li>
+      </ul>
+    </div>
+    <div class="row">
+      <span class="fl-ring big" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-valuetext="64% of storage used" style="--_value:64"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="track" cx="18" cy="18" r="16" pathLength="100"/><circle class="arc" cx="18" cy="18" r="16" pathLength="100"/></svg><b>64%</b></span>
+      <span class="fl-ring big over" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="96" aria-valuetext="96% of labels used this month" style="--_value:96"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="track" cx="18" cy="18" r="16" pathLength="100"/><circle class="arc" cx="18" cy="18" r="16" pathLength="100"/></svg><b>96%</b></span>
+    </div>
+
+    <h2 class="t-label">Task flow</h2>
+    <ol class="fl-tasks" data-tasks>
+      <li><span class="fl-dot"><span class="spinner" aria-hidden="true"></span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="bang" aria-hidden="true">!</span></span><div><b>Upload the file</b><small data-detail>Waiting</small></div><button class="btn btn-secondary retry">Retry</button></li>
+      <li><span class="fl-dot"><span class="spinner" aria-hidden="true"></span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="bang" aria-hidden="true">!</span></span><div><b>Check the rows</b><small data-detail>Waiting</small></div><button class="btn btn-secondary retry">Retry</button></li>
+      <li><span class="fl-dot"><span class="spinner" aria-hidden="true"></span><svg class="fl-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="bang" aria-hidden="true">!</span></span><div><b>Create the orders</b><small data-detail>Waiting</small></div><button class="btn btn-secondary retry">Retry</button></li>
+    </ol>
+    <div class="row"><button class="btn btn-primary" data-run>Run</button><button class="btn btn-secondary" data-run="fail">Run with an error</button></div>
+    <p class="fl-hide" aria-live="polite" data-tlive></p>
   </section>
   <section class="stack" aria-label="Checkbox and radio">
     <h2 class="t-label">Checkbox and radio</h2>
@@ -350,6 +522,84 @@
     const end = +el.dataset.count, t0 = performance.now(), ms = 450;
     const tick = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e).toLocaleString('en'); if (k < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
+  });
+  document.querySelectorAll('[data-flows]').forEach(sec => {
+    const say = (sel, text) => { const el = sec.querySelector(sel); el.textContent = ''; setTimeout(() => { el.textContent = text; }, 50); };
+    // Animated steps: move the current step; finished steps fill the line and draw the check.
+    const setStep = (list, at) => {
+      const items = [...list.children];
+      at = Math.max(0, Math.min(items.length, at));
+      items.forEach((li, i) => { li.classList.toggle('done', i < at); if (i === at) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+      list.dataset.at = at;
+      return at;
+    };
+    const lists = [...sec.querySelectorAll('[data-steps]')].filter(l => !l.closest('[data-wizard]'));
+    lists.forEach(l => { l.dataset.at = l.querySelectorAll('.done').length; });
+    sec.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => {
+      lists.forEach(l => {
+        const at = setStep(l, +l.dataset.at + +b.dataset.move);
+        const items = [...l.children];
+        if (l === lists[0]) say('[data-live]', at >= items.length ? 'All steps done' : 'Step ' + (at + 1) + ' of ' + items.length + ', ' + items[at].querySelector('b').textContent);
+      });
+    }));
+    sec.querySelector('[data-play]').addEventListener('click', () => lists.forEach(l => {
+      const end = +l.dataset.at; setStep(l, 0);
+      [...l.children].forEach((li, i) => li.style.setProperty('--_delay', (i * 120) + 'ms'));
+      requestAnimationFrame(() => requestAnimationFrame(() => { setStep(l, end); setTimeout(() => [...l.children].forEach(li => li.style.removeProperty('--_delay')), 1500); }));
+    }));
+    // Timeline: play in once; a live event slides in and its dot pulses once.
+    const tl = sec.querySelector('[data-timeline]');
+    sec.querySelector('[data-replay]').addEventListener('click', () => { tl.classList.remove('play'); void tl.offsetWidth; tl.classList.add('play'); });
+    sec.querySelector('[data-event]').addEventListener('click', () => {
+      const exp = tl.querySelector('.expected'); if (!exp) return;
+      tl.querySelector('.latest')?.classList.remove('latest');
+      exp.classList.remove('expected'); exp.classList.add('latest', 'new');
+      exp.querySelector('time').textContent = 'Today, 13:48';
+      say('[data-live]', 'Delivered');
+    });
+    // Step flow: panels slide in the direction of travel; focus goes to the new heading.
+    const wz = sec.querySelector('[data-wizard]');
+    const panels = [...wz.querySelectorAll('.fl-panel')], names = [...wz.querySelectorAll('b')].map(b => b.textContent);
+    let page = 0;
+    const go = d => {
+      const next = page + d; if (next < 0 || next > panels.length) return;
+      if (next === panels.length) { wz.querySelector('[data-next]').textContent = 'Set up'; setStep(wz.querySelector('[data-steps]'), next); return; }
+      panels[page].hidden = true; page = next;
+      const p = panels[page]; p.hidden = false; p.classList.remove('from-next', 'from-back'); void p.offsetWidth; p.classList.add(d > 0 ? 'from-next' : 'from-back');
+      setStep(wz.querySelector('[data-steps]'), page);
+      wz.querySelector('[data-back]').disabled = page === 0;
+      wz.querySelector('[data-next]').textContent = page < panels.length - 1 ? 'Next: ' + names[page + 1] : 'Finish setup';
+      p.querySelector('h3').focus();
+    };
+    wz.querySelector('[data-next]').addEventListener('click', () => go(1));
+    wz.querySelector('[data-back]').addEventListener('click', () => go(-1));
+    // Onboarding checklist: the action does the task; the check draws and the ring advances.
+    const cl = sec.querySelector('[data-checklist]'), ring = cl.querySelector('.fl-ring');
+    cl.querySelectorAll('[data-do]').forEach(b => b.addEventListener('click', () => {
+      const li = b.closest('li'); li.classList.add('done'); b.outerHTML = '<span class="t-caption" style="color:var(--color-text-subtle)">Done</span>';
+      const all = cl.querySelectorAll('li').length, done = cl.querySelectorAll('li.done').length;
+      ring.style.setProperty('--_value', Math.round(done / all * 100)); ring.setAttribute('aria-valuenow', done); ring.setAttribute('aria-valuetext', done + ' of ' + all + ' tasks done');
+      ring.querySelector('b').textContent = done + ' of ' + all;
+      if (done === all) { cl.querySelector('strong').textContent = "You're set up"; cl.querySelector('[data-summary]').textContent = 'Your first parcel can go out today'; setTimeout(() => cl.classList.add('complete'), 4000); }
+    }));
+    // Task flow: stages run in order; a failure stops the ones after it and offers Retry.
+    const stages = [...sec.querySelectorAll('[data-tasks] li')];
+    const set = (li, state, detail) => { li.className = state; li.querySelector('[data-detail]').textContent = detail; };
+    const run = (from, fail) => {
+      stages.slice(from).forEach(li => set(li, '', 'Waiting'));
+      let i = from;
+      const step = () => {
+        if (i >= stages.length) { say('[data-tlive]', 'All done. 312 orders created.'); return; }
+        const li = stages[i], name = li.querySelector('b').textContent;
+        set(li, 'running', 'Working on it'); say('[data-tlive]', name + '.');
+        setTimeout(() => {
+          if (fail && i === 1) { set(li, 'failed', 'Row 41 has no postcode. Fix it in the file and retry.'); say('[data-tlive]', 'Check the rows failed: row 41 has no postcode.'); const at = i; li.querySelector('.retry').onclick = () => run(at, false); return; }
+          set(li, 'done', 'Took ' + (i + 1) + ' s'); i++; step();
+        }, 900);
+      };
+      step();
+    };
+    sec.querySelectorAll('[data-run]').forEach(b => b.addEventListener('click', () => run(0, b.dataset.run === 'fail')));
   });
 </script>
 </body>

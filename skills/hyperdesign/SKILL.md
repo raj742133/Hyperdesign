@@ -31,7 +31,7 @@ The base a front end is designed and built on, by an agent or a person. Its **ro
 
 ## When building the front end
 
-Import the project's `design/tokens.css` once. Build the base components from `references/components.md` before any screen, and put them on a `/design` page in every state (the gallery is the model). Components use only the `--color-*`, `--space-*`, `--radius-*`, `--text-*`, `--duration-*` and `--ease-*` variables; a value outside them is a bug. A change to the look goes into `design/tokens.json`, then `ds.py --project . build`, then `ds.py --project . contrast`.
+Import the project's `design/tokens.css` once, after the fonts: `tokens.css` names Geist and Geist Mono but does not load them, so add `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;650&family=Geist+Mono:wght@400&display=swap">` (or self-host them) first, or the page falls back to the system font. Build the base components from `references/components.md` before any screen, and put them on a `/design` page in every state (the gallery is the model). Components use only the `--color-*`, `--space-*`, `--radius-*`, `--text-*`, `--duration-*` and `--ease-*` variables; a value outside them is a bug. A change to the look goes into `design/tokens.json`, then `ds.py --project . build`, then `ds.py --project . contrast`.
 
 ## Commands
 

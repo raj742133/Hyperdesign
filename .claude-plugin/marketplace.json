@@ -1,0 +1,13 @@
+{
+  "name": "hyperdesign",
+  "owner": { "name": "raj742133" },
+  "plugins": [
+    {
+      "name": "hyperdesign",
+      "source": "./",
+      "description": "A design system for agents and people: tokens, DESIGN.md, component specs and a gallery.",
+      "author": { "name": "raj742133" }
+    }
+  ],
+  "description": "hyperdesign: the design layer HyperSkill and any project can build from"
+}

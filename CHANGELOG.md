@@ -2,6 +2,15 @@
 
 Versions follow `skills/hyperdesign/references/guidance.md`: major when something an app relies on changes, minor when something is added, patch when a value is tuned.
 
+## 1.5.0
+
+Added
+- Effects, a showy layer for landing pages written from scratch on the tokens: text reveal, scramble text, gradient text, rolling number, word cycle, aurora, grid pattern, spotlight, grain, particles, tilt card, spotlight card, magnetic, glow border, reveal, marquee, scroll progress and an effects hero. Each has a spec in `references/components.md` with when to use it and when not. They take colour roles, never hex, so they follow light, dark and any brand; loops pause off screen and every effect stills under reduced motion.
+- `@hyperdesign/react` 0.4.0: 19 effect components (`TextReveal`, `ScrambleText`, `GradientText`, `RollingNumber`, `WordCycle`, `Aurora`, `GridPattern`, `Spotlight`, `Grain`, `Particles`, `TiltCard`, `SpotlightCard`, `SpotlightGroup`, `Magnetic`, `GlowBorder`, `Reveal`, `Marquee`, `ScrollProgress`, `Hero`) and the hooks `useInView` and `useReducedMotion`. CSS and one small canvas, no animation library. 22 more tests.
+- A docs page for each effect with a live demo and a snippet to copy; the docs home uses an aurora, grain and a text reveal.
+- Waybill's landing page uses them: an aurora and a grid that lights under the pointer in the hero, a headline that rises in, a dashboard card that tilts, a marquee of shops with a Pause button, and feature cards lit where the pointer is.
+- An Effects section and picture in the README.
+
 ## 1.4.0
 
 Added

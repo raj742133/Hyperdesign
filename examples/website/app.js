@@ -343,6 +343,46 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Tab') { const f = $$('a,button', sh), first = f[0], last = f.at(-1); if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
 });
 
+/* Effects, from Hyperdesign's effects layer. Everything here is decoration: with less motion asked, nothing moves. */
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+// Follows a mouse over an element once per frame; touch has no hover, so it is left alone.
+function follow(host, move, leave) {
+  let raf = 0, last = null;
+  host.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    last = e;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (last) { host.dataset.hover = 'true'; move(last); } });
+  });
+  host.addEventListener('pointerleave', () => { last = null; host.dataset.hover = 'false'; leave?.(); });
+}
+// The headline rises in word by word; screen readers keep the sentence whole.
+$$('[data-reveal]').forEach(h => {
+  const text = h.textContent.trim(), hl = (h.dataset.highlight || '').split(' ').filter(Boolean);
+  const words = text.split(/\s+/);
+  const at = words.findIndex((w, i) => hl.length && hl.every((x, k) => words[i + k] === x));
+  h.innerHTML = `<span class="sr">${esc(text)}</span><span aria-hidden="true">${words.map((w, i) =>
+    `<span class="fx-word${at >= 0 && i >= at && i < at + hl.length ? ' fx-paint' : ''}" style="--i:${i}">${esc(w)}</span>`).join(' ')}</span>`;
+  if (reduced.matches) return;
+  h.classList.add('is-armed');
+  requestAnimationFrame(() => requestAnimationFrame(() => h.classList.remove('is-armed')));
+});
+if (!reduced.matches && fine.matches) {
+  const hero = $('#hero');
+  follow(hero, e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--fx-x', `${e.clientX - r.left}px`); hero.style.setProperty('--fx-y', `${e.clientY - r.top}px`); });
+  $$('.fx-tilt').forEach(el => follow(el, e => {
+    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--rx', ((0.5 - py) * 10).toFixed(2)); el.style.setProperty('--ry', ((px - 0.5) * 10).toFixed(2));
+  }, () => { el.style.setProperty('--rx', 0); el.style.setProperty('--ry', 0); }));
+  const cards = $('#feature-cards');
+  follow(cards, e => $$('.card', cards).forEach(c => { const r = c.getBoundingClientRect(); c.style.setProperty('--fx-x', `${e.clientX - r.left}px`); c.style.setProperty('--fx-y', `${e.clientY - r.top}px`); }));
+}
+// The row of shops pauses off screen, on hover, and for good with its button.
+{
+  const m = $('#logos'), btn = $('.marquee-toggle', m);
+  btn.addEventListener('click', () => { const p = m.dataset.paused !== 'true'; m.dataset.paused = p; btn.setAttribute('aria-pressed', p); btn.textContent = p ? 'Play' : 'Pause'; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { m.dataset.offscreen = !es[0].isIntersecting; }).observe(m);
+}
+
 /* Routing on #names */
 const views = ['home', 'features', 'pricing', 'sign-in', 'dashboard'];
 function route() {

@@ -1,6 +1,6 @@
 ---
 name: hyperdesign
-description: hyperdesign, a design system for agents and people - role-based colour tokens (light and dark), a 1.25 type scale, a 4px spacing grid, springs for motion, specs for 50 components (animated flows among them), an icon set of 79 and a gallery of them in every state, patterns for common flows, writing and accessibility guidance, in the DESIGN.md format. Use when designing a product, to write its tokens and DESIGN.md; when building its front end, as the only source of styles and components, to derive a palette from one brand colour, or to pull a credited reference from the Sitepeel DESIGN.md library.
+description: hyperdesign, a design system for agents and people - role-based colour tokens (light and dark), a 1.25 type scale, a 4px spacing grid, springs for motion, specs for 68 components (animated flows and landing-page effects among them), an icon set of 79 and a gallery of them in every state, patterns for common flows, writing and accessibility guidance, in the DESIGN.md format. Use when designing a product, to write its tokens and DESIGN.md; when building its front end, as the only source of styles and components, to derive a palette from one brand colour, or to pull a credited reference from the Sitepeel DESIGN.md library.
 ---
 
 # hyperdesign
@@ -35,6 +35,10 @@ The base a front end is designed and built on, by an agent or a person. Its **ro
 ## When building the front end
 
 Import the project's `design/tokens.css` once, after the fonts: `tokens.css` names Geist and Geist Mono but does not load them, so add `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;650&family=Geist+Mono:wght@400&display=swap">` (or self-host them) first, or the page falls back to the system font. Build the base components from `references/components.md` before any screen, and put them on a `/design` page in every state (the gallery is the model). Components use only the `--color-*`, `--space-*`, `--radius-*`, `--text-*`, `--duration-*`, `--ease-*` and `--icon-*` variables, and icons only from `icons/` (inline the `sprite.svg` symbols, or use the React `Icon`); a value outside them is a bug. A change to the look goes into `design/tokens.json`, then `ds.py --project . build`, then `ds.py --project . contrast`.
+
+## Effects, for landing pages only
+
+`references/components.md#effects` specs a showy layer: text that rises in or decodes, an aurora, a grid that lights under the pointer, cards that tilt or light up, a marquee, scroll reveals and a hero built from them. In React they are `TextReveal`, `Aurora`, `SpotlightCard`, `Marquee`, `Hero` and the rest. Use them on marketing pages, launches and first-run heroes, at most one moving background and one headline effect per view. Keep them out of the product's working screens (forms, tables, settings), where motion only marks a change of state. Every effect takes colour roles, pauses off screen and stills under reduced motion.
 
 ## Commands
 

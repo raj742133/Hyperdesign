@@ -124,6 +124,46 @@ Components that show something moving through stages. The motion says what chang
 
 **Task flow** (a process the product runs by itself, shown live: uploading, then checking, then publishing). A vertical list of stages joined by a line. A waiting stage is a hollow dot and `text-subtle`; the running stage has a spinner in its dot and its title in `text`, with live detail under it ("Checking 120 of 312 rows"); a finished stage draws its check and shows how long it took in `text-subtle`; a failed stage shows `danger` with an alert icon, a one-line reason in words and a Retry button, and the stages after it stay waiting. The line below a stage fills when it finishes, with `--ease-spring`. A polite live region reads each change ("Checking finished. Publishing."); on failure it reads the reason. Cancel is available while it runs if cancelling is safe.
 
+## Effects
+
+The showy layer, for landing pages, launches and empty heroes: the places where a page is meant to be looked at. Inside a working product, keep to the components above; an effect on a settings screen is noise. Use one or two effects on a screen, not five. Every colour is a role (`primary`, `accent`, the chart colours), every timing a motion token, and every effect has a still version: with less motion asked, loops stop, play-ins show at once and pointer effects stay flat. Loops pause while off screen and while the tab is hidden. All of them render on the server with their text in place, so nothing is missing before the script runs.
+
+**Text reveal** (a headline that arrives). The text splits into words (or letters for a short word) that rise `0.45em × --motion-distance` and fade in with `--ease-spring` over `--duration-spring`, 45ms apart (22ms for letters); a blur variant starts them blurred 8px. It plays once, when it first scrolls into view. Screen readers get the sentence once, whole; the pieces are hidden from them. Words can be picked out with the gradient. One per screen, on the main heading.
+
+**Scramble text** (a short label that decodes). Letters cycle through capitals and digits and settle left to right over about 900ms. For short labels, numbers and codes (under 24 characters), never for a sentence. The settled text holds the width, so nothing around it moves.
+
+**Gradient text** (a few words painted). The words are filled with a gradient of 2 or 3 colour roles that drifts slowly across them (8 seconds a cycle, linear). Two to four words at most, inside a heading; never a whole paragraph, and never as the only way a meaning is shown.
+
+**Rolling number** (a figure that rolls in). Each digit is a column that rolls from 0 to its value with `--ease-spring`, 40ms apart from the left, when it scrolls into view; a change of value rolls from the old digits to the new. Commas and units stay still. Screen readers get the formatted number once.
+
+**Word cycle** (one word in a headline that changes). The word swaps for the next every 2.4 seconds: the old one leaves upwards with `--ease-in`, the new one rises in with `--ease-spring`. It stops on the first word after 3 rounds, pauses on hover and off screen, and screen readers hear "shops or brands or makers". The space is as wide as the widest word, so the line never shifts.
+
+**Aurora** (a soft light behind a hero). Three or four large blurred circles of colour roles at about 30% (55% when bold) drifting slowly (22 seconds a cycle). It sits behind the content and takes no clicks. With less motion asked it stays still.
+
+**Grid pattern** (lines or dots behind a section). A 32px grid in `border` (dots in `border-strong`), faded out towards the edges or the bottom so it never meets the content hard. An optional glow in `primary` follows the pointer across the parent.
+
+**Spotlight** (a pool of light that follows the pointer). A large soft circle of a colour role at about 16% that follows the mouse across its parent, and rests at the top when the pointer leaves.
+
+**Grain** (film grain over a fill). A still grey noise at about 7% laid over the effects under it, which takes the plastic look off gradients. It never moves.
+
+**Particles** (drifting dots, joined when near). Dots in a colour role drift slowly on a canvas, joined by faint lines when close, and lean away from the pointer. Under 140 dots, at most twice the screen's resolution, drawn only while on screen; with less motion asked, one still frame.
+
+**Tilt card** (a card that leans towards the pointer). Up to 8 degrees in 3D and a 2% lift while the pointer is over it, with a soft highlight under the pointer; it springs back flat with `--ease-spring-snappy` when the pointer leaves. Mouse and pen only.
+
+**Spotlight card** (a card lit where the pointer is). The surface glows in `primary-tint` and the border lights in a colour role around the pointer. In a spotlight group, the light carries across all the cards, so the ones near the pointer glow at their edges too.
+
+**Magnetic** (a button that pulls towards the pointer). The button moves up to 30% of its size towards the pointer while it is near, and springs back with `--ease-spring-bouncy`. For the one main action on a landing page.
+
+**Glow border** (a light that travels round the edge). A thin arc of two colour roles that laps the border every 6 seconds, with a soft glow behind it. For the one thing on a page that should be looked at, such as the recommended plan.
+
+**Reveal** (a block that plays in on scroll). A block, or each of its children in turn, rises `24px × --motion-distance`, fades, scales from 94% or unblurs as it first scrolls into view, with `--ease-spring`. Children are staggered, 9 at most; the rest come with the ninth.
+
+**Marquee** (a row that scrolls without end). Logos, quotes or chips scroll sideways at about 40px a second, faded at both ends. It pauses on hover, on focus, off screen, and for good with its Pause button. The loop copy is hidden from screen readers and cannot be tabbed into. With less motion asked the row stands still and wraps.
+
+**Scroll progress** (how far through the page). A 3px bar in a colour role across the top of the page, or of one scrolling panel, that fills as it is read. It is decoration; screen readers skip it.
+
+**Effects hero** (a landing hero built from the effects). A background (aurora, grid, particles or spotlight) with grain, an eyebrow, a headline that rises in with picked-out words painted, one line under it and one or two actions; an optional product picture sits beside the copy and drops below it on phones. One `h1`.
+
 ## Dates
 
 **Date-range picker with a comparison period** (reel: Parangon). Two months side by side on desktop, one on phones; presets first (Last 7 days, This month...); the range fills in `primary-tint` with `primary` ends; an optional "compare to" period draws as a ghost outline so the two can be seen together. Keyboard: arrows move days, Page Up/Down months, Enter picks.

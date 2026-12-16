@@ -10,8 +10,8 @@ It isn't on npm yet. Build it from this repo and install the packed file:
 cd packages/react
 npm install
 npm run build
-npm pack                         # makes hyperdesign-react-0.3.0.tgz
-cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.3.0.tgz
+npm pack                         # makes hyperdesign-react-0.4.0.tgz
+cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.4.0.tgz
 ```
 
 React 18 or 19 is a peer dependency. There are no other runtime dependencies.
@@ -79,4 +79,4 @@ Not built yet, still spec only: the wallet card stack, the success receipt and t
 npm test
 ```
 
-72 tests run the components in a simulated browser (jsdom): keyboard paths, focus return, screen-reader names, sorting, file size errors, typed dates, steps that stagger and read out where you are, a wizard that keeps answers and moves focus, live stages that announce a failure. They also check that the styles use no raw colours, that every variable is a real token, that every class a component uses has a style, and that the package ships the current `tokens.css`. Five of them open every page of the docs site and check it renders and its links resolve.
+94 tests run the components in a simulated browser (jsdom): keyboard paths, focus return, screen-reader names, sorting, file size errors, typed dates, steps that stagger and read out where you are, a wizard that keeps answers and moves focus, live stages that announce a failure, effects that split text for the eye but keep it whole for screen readers, pointer lighting, a marquee that pauses, and every effect stilled under reduced motion. They also check that the styles use no raw colours, that every variable is a real token, that every class a component uses has a style, and that the package ships the current `tokens.css`. Five of them open every page of the docs site and check it renders and its links resolve.

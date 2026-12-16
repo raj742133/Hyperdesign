@@ -44,4 +44,6 @@ What each one gave the system. Posts were read signed out; where only the first 
 
 ## Vendored skills this system works with (already in the pack)
 
+The icon shapes in `icons/` are from Lucide 1.92.0 (lucide.dev, ISC; some derived from Feather, MIT); licence and notice in `icons/NOTICE.md`.
+
 Impeccable (pbakaus, Apache-2.0), Taste skill (Leonxlnx, MIT), Emil Kowalski's skills (MIT), Hallmark (nutlope, MIT), Better Icons (better-auth, MIT). Their licences and pinned commits are in `design-pack/packs/*/NOTICE.md`. UI UX Pro Max is not used anywhere.

@@ -1,13 +1,13 @@
 # Components
 
-Every component reads only `--color-*`, `--space-*`, `--radius-*`, `--text-*`, `--duration-*` and `--ease-*` variables. Each one below lists its states and its motion; all of them are drawn in `components/gallery.html`. Where a saved reel gave the idea, the source is named (see `sources.md`).
+Every component reads only `--color-*`, `--space-*`, `--radius-*`, `--text-*`, `--duration-*`, `--ease-*` and `--icon-*` variables, and draws its icons from `icons/` (see `icons.md`). Each one below lists its states and its motion; all of them are drawn in `components/gallery.html`. Where a saved reel gave the idea, the source is named (see `sources.md`).
 
 ## Controls
 
 **Button** (primary, secondary, ghost, danger; sm 32px, md 40px, lg 48px tall, hit area 44px minimum).
 States: default, hover (`primary-hover`), focus-visible (2px `focus` ring, 2px offset), pressed (`primary-pressed`, `scale(0.97)` over `--duration-instant`), disabled (50% opacity, no pointer), loading (label stays for width, a spinner replaces the icon, `aria-busy`). One primary per view.
 
-**Icon button.** Square, same heights as Button; needs `aria-label`. Icon stroke matches the label weight around it.
+**Icon button.** Square, same heights as Button; needs `aria-label`. The icon is `--icon-md` (`--icon-sm` in the sm size) and hidden from screen readers, since the label names the button.
 
 **Hold-to-confirm button** (reel: 13 microinteractions part 2). For destructive actions instead of a dialog: a fill grows left to right over 1.2s while held, releases back with `--ease-spring-snappy` if let go early, fires on full. Keyboard: hold Space or Enter; an `aria-describedby` hint says "Hold to delete". Reduced motion: the fill still shows progress, without the spring.
 

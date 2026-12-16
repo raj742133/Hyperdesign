@@ -180,6 +180,8 @@ def css_text(tok):
     root += ["  --bp-%s: %s;" % (k, v) for k, v in lay["breakpoint"].items()]
     root += ["  --%s: %s;" % (k, v) for k, v in lay.items() if k != "breakpoint"]
     root += ["  --z-%s: %s;" % (k, v) for k, v in tok["z"].items()]
+    root += ["  --icon-%s: %s;" % (k, v) for k, v in tok["icon"]["size"].items()]
+    root += ["  --icon-stroke-%s: %s;" % (k, v) for k, v in tok["icon"]["stroke"].items()]
     root += ["}", ""]
     dark = color_block(tok["color"]["dark"], tok["shadow"]["dark"])
     out += root
@@ -222,6 +224,7 @@ def yaml_block(tok):
     y += ["spacing:"] + ["  \"%s\": %s" % (k, v) for k, v in tok["space"].items()]
     y += ["motion:"] + ["  %s: %s" % (k, v) for k, v in tok["motion"]["duration"].items()]
     y += ["  ease-%s: \"%s\"" % (k, v) for k, v in tok["motion"]["ease"].items()]
+    y += ["icons:", "  set: lucide"] + ["  %s: %s" % (k, v) for k, v in tok["icon"]["size"].items()]
     return "---\n" + "\n".join(y) + "\n---\n"
 
 

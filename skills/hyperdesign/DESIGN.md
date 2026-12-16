@@ -186,6 +186,11 @@ motion:
   ease-out: "cubic-bezier(0.16, 1, 0.3, 1)"
   ease-in: "cubic-bezier(0.7, 0, 0.84, 0)"
   ease-in-out: "cubic-bezier(0.65, 0, 0.35, 1)"
+icons:
+  set: lucide
+  sm: 16px
+  md: 20px
+  lg: 24px
 ---
 
 # hyperdesign
@@ -214,6 +219,8 @@ The design system a front end starts from, written for agents and people alike. 
 Specs, states and motion for each are in `references/components.md`; every one of them is drawn, in every state, light and dark, in `components/gallery.html`.
 
 Button, icon button, hold-to-confirm button, input with live feedback, select, toggle switch, checkbox and radio, tabs with a sliding highlight, segmented control, bottom tab bar, card, stat with count-up, chart card, table, date-range picker with a comparison period, toast, modal and sheet, skeleton-to-content, empty state, error state, success receipt, connected progress steps, selection toolbar, theme switch, slider, file upload, single date picker, top bar, sidebar, breadcrumbs, pagination, footer, dropdown menu, tooltip, popover, drawer, command palette, avatar, accordion, pricing card, chip, progress bar, banner, keyboard key, band. Flows: animated steps, timeline, step flow, onboarding checklist, progress ring, task flow.
+
+Icons come from `icons/`: 79 shapes from Lucide on a 24 grid, at `--icon-sm` (16px, beside labels), `--icon-md` (20px, beside body text) or `--icon-lg` (24px, alone), each with its own `--icon-stroke-*` so all three read the same weight. They take `currentColor`. An icon that carries meaning nothing else says gets a label; every other icon is hidden from screen readers. The rules are in `references/icons.md`.
 
 How they combine into flows (forms, sign-in, onboarding, search, tables, settings, empty and error states, dashboards, marketing pages) is in `references/patterns.md`; interface writing, the accessibility rules and how versions change are in `references/guidance.md`.
 

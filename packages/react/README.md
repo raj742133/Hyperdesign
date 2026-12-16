@@ -10,8 +10,8 @@ It isn't on npm yet. Build it from this repo and install the packed file:
 cd packages/react
 npm install
 npm run build
-npm pack                         # makes hyperdesign-react-0.2.0.tgz
-cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.2.0.tgz
+npm pack                         # makes hyperdesign-react-0.3.0.tgz
+cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.3.0.tgz
 ```
 
 React 18 or 19 is a peer dependency. There are no other runtime dependencies.
@@ -59,6 +59,7 @@ Each component follows its spec in [`components.md`](../../skills/hyperdesign/re
 | Content | `Card`, `Stat` (counts up once), `ChartCard`, `Table` (sorting, loading, empty), `Avatar`, `AvatarGroup`, `Accordion`, `PricingCard`, `Chip`, `ProgressBar`, `Banner`, `Badge`, `Kbd`, `Band` |
 | Feedback | `ToastProvider` and `useToast`, `Skeleton`, `EmptyState`, `ErrorState`, `SelectionToolbar`, `ThemeSwitch` and `useTheme` |
 | Dates | `Calendar`, `DatePicker` (takes typed dates in the person's own order) |
+| Icons | `Icon` (79 icons, `sm`, `md` or `lg`; give it a `label` only when it carries meaning on its own), `ICONS`, `ICON_NAMES` |
 | Flows | `Steps` (animated: the line fills with the spring, the check draws in, optional play-in), `Timeline`, `StepFlow`, `OnboardingChecklist`, `ProgressRing`, `TaskFlow` |
 
 Helpers are exported too: `pageRange`, `matchCommands`, `sortRows`, `initials`, `formatBytes`, `monthGrid`, `parseDate`, `formatDate`, `addDays`, `addMonths`.
@@ -78,4 +79,4 @@ Not built yet, still spec only: the wallet card stack, the success receipt and t
 npm test
 ```
 
-61 tests run the components in a simulated browser (jsdom): keyboard paths, focus return, screen-reader names, sorting, file size errors, typed dates, steps that stagger and read out where you are, a wizard that keeps answers and moves focus, live stages that announce a failure. They also check that the styles use no raw colours, that every variable is a real token, that every class a component uses has a style, and that the package ships the current `tokens.css`.
+66 tests run the components in a simulated browser (jsdom): keyboard paths, focus return, screen-reader names, sorting, file size errors, typed dates, steps that stagger and read out where you are, a wizard that keeps answers and moves focus, live stages that announce a failure. They also check that the styles use no raw colours, that every variable is a real token, that every class a component uses has a style, and that the package ships the current `tokens.css`.

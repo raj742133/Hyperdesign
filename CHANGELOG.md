@@ -2,6 +2,17 @@
 
 Versions follow `skills/hyperdesign/references/guidance.md`: major when something an app relies on changes, minor when something is added, patch when a value is tuned.
 
+## 1.3.0
+
+Added
+- An icon set: 79 icons from Lucide 1.92.0 (ISC, credited in `icons/NOTICE.md`) in four groups, as single SVGs, an inline sprite and JSON, with `references/icons.md` for the rules. Tokens `--icon-sm`, `--icon-md`, `--icon-lg` (16, 20, 24px) and a stroke for each, so all three read the same weight. `tools/build_icons.py` keeps every copy in step.
+- `@hyperdesign/react` 0.3.0: `Icon`, `ICONS` and `ICON_NAMES`. Banners and toasts show their tone as an icon too.
+- An Icons section in the gallery and a picture of the set in the README.
+
+Changed
+- React components draw their icons from the set instead of text glyphs and one-off SVGs: close and remove buttons, calendar arrows, breadcrumbs, the menu button, sort arrows, stat changes, ticks. Icons default to 20px (was 18px).
+- Waybill uses the set in place of its own drawn icons, and adds icons to the stat changes and the phone menu.
+
 ## 1.2.0
 
 Added

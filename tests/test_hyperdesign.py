@@ -268,3 +268,46 @@ class Flows(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Icons(unittest.TestCase):
+    ICONS = os.path.join(DS, "icons")
+
+    def test_the_sprite_json_and_react_data_are_built_from_the_svgs(self):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_icons.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, "run python3 tools/build_icons.py and commit: " + r.stdout + r.stderr)
+
+    def test_every_icon_is_a_24_grid_line_drawing_in_currentcolor(self):
+        import xml.etree.ElementTree as ET
+        groups = json.loads(read(self.ICONS, "groups.json"))
+        names = [n for g in groups.values() for n in g] if isinstance(groups, dict) else [n for g in groups for n in g["icons"]]
+        files = sorted(f[:-4] for f in os.listdir(os.path.join(self.ICONS, "svg")) if f.endswith(".svg"))
+        self.assertEqual(sorted(names), files, "groups.json and svg/ must list the same icons")
+        self.assertEqual(len(set(names)), len(names))
+        for n in files:
+            root = ET.fromstring(read(self.ICONS, "svg", n + ".svg"))
+            self.assertEqual(root.get("viewBox"), "0 0 24 24", n)
+            self.assertEqual(root.get("stroke"), "currentColor", n)
+            self.assertEqual(root.get("fill"), "none", n)
+
+    def test_lucide_is_credited_under_its_licence(self):
+        self.assertIn("ISC", read(self.ICONS, "LICENSE-lucide"))
+        self.assertIn("Lucide", read(self.ICONS, "NOTICE.md"))
+        self.assertIn("Lucide", read(DS, "references", "sources.md"))
+
+    def test_icon_sizes_are_tokens(self):
+        tokens = json.loads(read(DS, "tokens", "tokens.json"))
+        self.assertEqual(set(tokens["icon"]["size"]), {"sm", "md", "lg"})
+        css = read(DS, "tokens", "tokens.css")
+        for s in ("sm", "md", "lg"):
+            self.assertIn("--icon-%s:" % s, css)
+            self.assertIn("--icon-stroke-%s:" % s, css)
+
+    def test_every_icon_the_gallery_and_waybill_use_exists(self):
+        names = set(json.loads(read(self.ICONS, "icons.json"))["icons"])
+        site = os.path.join(ROOT, "examples", "website")
+        for path in (os.path.join(DS, "components", "gallery.html"), os.path.join(site, "index.html"), os.path.join(site, "app.js")):
+            text = read(path)
+            used = set(re.findall(r"#i-([a-z0-9-]+)", text)) | set(re.findall(r"icon\('([a-z0-9-]+)'", text))
+            self.assertTrue(used or path.endswith("gallery.html"), path)
+            self.assertFalse(used - names, "%s uses icons the set lacks: %s" % (path, sorted(used - names)))

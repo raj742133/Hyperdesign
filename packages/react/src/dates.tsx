@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { IconButton } from "./controls.js";
+import { Icon } from "./icon.js";
 import { Popover } from "./overlays.js";
 import { cx, useControllable } from "./utils.js";
 
@@ -139,13 +140,13 @@ export function Calendar({
     <div className={cx("hd-calendar", className)}>
       <div className="hd-calendar-head">
         <IconButton label="Previous month" size="sm" onClick={() => move(addMonths(focus, -1))}>
-          <span aria-hidden="true">‹</span>
+          <Icon name="chevron-left" />
         </IconButton>
         <p id={headingId} className="hd-calendar-title" aria-live="polite">
           {title}
         </p>
         <IconButton label="Next month" size="sm" onClick={() => move(addMonths(focus, 1))}>
-          <span aria-hidden="true">›</span>
+          <Icon name="chevron-right" />
         </IconButton>
       </div>
       <table ref={gridRef} role="grid" aria-labelledby={headingId} className="hd-calendar-grid" onKeyDown={onKeyDown}>
@@ -261,10 +262,7 @@ export function DatePicker({ label, value, defaultValue = null, onValueChange, l
           title={label}
           trigger={
             <IconButton label="Choose a date" variant="secondary">
-              <svg className="hd-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="4" y="5" width="16" height="15" rx="2" />
-                <path d="M4 10h16M9 3v4M15 3v4" />
-              </svg>
+              <Icon name="calendar" />
             </IconButton>
           }
         >

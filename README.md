@@ -12,19 +12,19 @@
 <img alt="Python 3, standard library only" src="https://img.shields.io/badge/python-stdlib%20only-16161A?style=flat-square">
 <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-C9D63B?style=flat-square&labelColor=16161A">
 
-**[Flows](#flows)** · **[Components](#components)** · **[Patterns](#patterns)** · **[React](#react)** · **[Waybill](#waybill-the-sample-site)** · **[Tokens](#tokens)** · **[Start](#start)**
+**[Flows](#flows)** · **[Components](#components)** · **[Icons](#icons)** · **[Patterns](#patterns)** · **[React](#react)** · **[Waybill](#waybill-the-sample-site)** · **[Tokens](#tokens)** · **[Start](#start)**
 
 </div>
 
 <br>
 
-**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 50 components in every state, 9 patterns, a React library of 54 components, and a contrast check that runs before anything ships.
+**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 50 components in every state, 79 icons, 9 patterns, a React library of 55 components, and a contrast check that runs before anything ships.
 
 <table>
 <tr>
 <td align="center" width="20%"><h3>50</h3><sub>components, each with states, keys and words</sub></td>
-<td align="center" width="20%"><h3>6</h3><sub>animated flows on token springs</sub></td>
-<td align="center" width="20%"><h3>54</h3><sub>React components, 61 tests</sub></td>
+<td align="center" width="20%"><h3>79</h3><sub>icons at three sizes, one weight</sub></td>
+<td align="center" width="20%"><h3>55</h3><sub>React components, 66 tests</sub></td>
 <td align="center" width="20%"><h3>42</h3><sub>colour roles, light and dark</sub></td>
 <td align="center" width="20%"><h3>57</h3><sub>contrast pairs checked per theme</sub></td>
 </tr>
@@ -86,6 +86,17 @@ Every component has its anatomy, states, keyboard map, words and motion in [`com
 
 <br>
 
+## Icons
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/icons-dark.svg">
+  <img alt="The 79 icons in four groups, actions, navigation, objects and status, with a truck drawn at the three sizes" src="assets/icons-light.svg" width="100%">
+</picture>
+
+Lucide shapes, credited in [`icons/NOTICE.md`](skills/hyperdesign/icons/NOTICE.md), sized and stroked from the tokens. Use them as single [SVGs](skills/hyperdesign/icons/svg), as the inline [`sprite.svg`](skills/hyperdesign/icons/sprite.svg), or as `<Icon name="truck" />` in React. [`icons.md`](skills/hyperdesign/references/icons.md) says which size goes where and when an icon needs a label.
+
+<br>
+
 ## Patterns
 
 How the components combine into the screens most products need, in [`patterns.md`](skills/hyperdesign/references/patterns.md). [`guidance.md`](skills/hyperdesign/references/guidance.md) adds interface writing, accessibility and versions.
@@ -112,30 +123,31 @@ How the components combine into the screens most products need, in [`patterns.md
 
 ## React
 
-[`packages/react`](packages/react) is `@hyperdesign/react`: 54 components built only from the tokens, keyboard and screen-reader ready, tested in a simulated browser. It isn't on npm yet, so build and pack it from this repo:
+[`packages/react`](packages/react) is `@hyperdesign/react`: 55 components built only from the tokens, icons included, keyboard and screen-reader ready, tested in a simulated browser. It isn't on npm yet, so build and pack it from this repo:
 
 ```bash
 cd packages/react && npm install && npm run build && npm pack
-cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.2.0.tgz
+cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.3.0.tgz
 ```
 
 ```tsx
 import "@hyperdesign/react/tokens.css";
 import "@hyperdesign/react/styles.css";
-import { Steps, TaskFlow } from "@hyperdesign/react";
+import { Button, Icon, Steps, TaskFlow } from "@hyperdesign/react";
 
 export function Shipping({ at, stages, retry }) {
   return (
     <>
       <Steps playIn current={at} steps={[{ label: "Packed" }, { label: "Picked up" }, { label: "Delivered" }]} />
       <TaskFlow stages={stages} onRetry={retry} />
+      <Button><Icon name="printer" /> Print labels</Button>
     </>
   );
 }
 ```
 
 <details>
-<summary><b>All 54 React components</b></summary>
+<summary><b>All 55 React components</b></summary>
 <br>
 
 | Group | Components |
@@ -147,6 +159,7 @@ export function Shipping({ at, stages, retry }) {
 | Feedback | `ToastProvider` and `useToast`, `Skeleton`, `EmptyState`, `ErrorState`, `SelectionToolbar`, `ThemeSwitch` |
 | Dates | `Calendar`, `DatePicker` |
 | Flows | `Steps`, `Timeline`, `StepFlow`, `OnboardingChecklist`, `ProgressRing`, `TaskFlow` |
+| Icons | `Icon`, with `ICON_NAMES` |
 
 Props, the rules it keeps and the tests are in the [package README](packages/react/README.md).
 
@@ -243,6 +256,8 @@ The [Sitepeel DESIGN.md library](https://github.com/Josephbadigar/design-md) mea
 | [`scripts/ds.py`](skills/hyperdesign/scripts/ds.py) | `build`, `contrast`, `palette`, `find`, `ref`, `init` |
 | [`examples/website`](examples/website) | Waybill, a sample site built only from the system |
 | [`packages/react`](packages/react) | `@hyperdesign/react`: the components for React, with tests (`npm test`) |
+| [`icons/`](skills/hyperdesign/icons) | 79 icons: SVGs, sprite, JSON, Lucide licence |
+| [`tools/build_icons.py`](tools/build_icons.py) | Rebuilds the sprite, the React icon data and the inlined copies |
 | [`tools/readme_art.py`](tools/readme_art.py) | Draws every picture on this page from the tokens, the animated one too |
 | [`tests/`](tests) | `python3 -m unittest discover tests` |
 
@@ -252,7 +267,7 @@ The [Sitepeel DESIGN.md library](https://github.com/Josephbadigar/design-md) mea
 
 ## Credits
 
-MIT licensed. The library index in `skills/hyperdesign/library/` is by **Sitepeel ([sitepeel.dev](https://sitepeel.dev))**, maintained at [Josephbadigar/design-md](https://github.com/Josephbadigar/design-md), used unmodified under [CC BY 4.0](skills/hyperdesign/library/LICENSE-CC-BY-4.0) ([notice](skills/hyperdesign/library/NOTICE.md)); brand names belong to their owners. The DESIGN.md format follows Google's Stitch. Component and motion ideas came from 29 saved design posts, listed in [`sources.md`](skills/hyperdesign/references/sources.md); no code was copied from them.
+MIT licensed. The library index in `skills/hyperdesign/library/` is by **Sitepeel ([sitepeel.dev](https://sitepeel.dev))**, maintained at [Josephbadigar/design-md](https://github.com/Josephbadigar/design-md), used unmodified under [CC BY 4.0](skills/hyperdesign/library/LICENSE-CC-BY-4.0) ([notice](skills/hyperdesign/library/NOTICE.md)); brand names belong to their owners. The DESIGN.md format follows Google's Stitch. Icon shapes are from [Lucide](https://lucide.dev) (ISC; some from Feather, MIT), [notice](skills/hyperdesign/icons/NOTICE.md). Component and motion ideas came from 29 saved design posts, listed in [`sources.md`](skills/hyperdesign/references/sources.md); no code was copied from them.
 
 <br>
 

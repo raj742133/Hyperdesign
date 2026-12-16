@@ -1,6 +1,7 @@
 import { cloneElement, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { IconButton } from "./controls.js";
+import { Icon } from "./icon.js";
 import { cx, rovingIndex, useOverlay, useScrollLock } from "./utils.js";
 
 function Portal({ children }: { children: ReactNode }) {
@@ -9,11 +10,7 @@ function Portal({ children }: { children: ReactNode }) {
 }
 
 function CloseIcon() {
-  return (
-    <svg className="hd-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18" />
-    </svg>
-  );
+  return <Icon name="x" />;
 }
 
 /* ------------------------------------------------------------------- Modal */

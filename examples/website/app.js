@@ -79,7 +79,7 @@ function countUp(el) {
 }
 const countIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); countIO.unobserve(e.target); } }), { threshold: 0.4 });
 const watchCounts = scope => $$('[data-to]', scope).forEach(el => countIO.observe(el));
-const stat = (label, to, opt = {}) => `<div class="stat"><span class="label muted">${label}</span><span class="n num" data-to="${to}" data-pre="${opt.pre || ''}" data-suf="${opt.suf || ''}" data-dec="${opt.dec || 0}">${opt.pre || ''}0${opt.suf || ''}</span>${opt.chg ? `<span class="${opt.down ? 'down' : 'up'}">${opt.chg}</span>` : ''}</div>`;
+const stat = (label, to, opt = {}) => `<div class="stat"><span class="label muted">${label}</span><span class="n num" data-to="${to}" data-pre="${opt.pre || ''}" data-suf="${opt.suf || ''}" data-dec="${opt.dec || 0}">${opt.pre || ''}0${opt.suf || ''}</span>${opt.chg ? `<span class="chg ${opt.down ? 'down' : 'up'}">${opt.chg.replace(/^([↑↓]) /, (m, a) => icon(a === '↑' ? 'arrow-up' : 'arrow-down', 'width:var(--icon-sm);height:var(--icon-sm);stroke-width:var(--icon-stroke-sm)'))}</span>` : ''}</div>`;
 
 /* Home */
 $('#hero-rows').innerHTML = queue.map(q => `<div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:var(--color-surface-sunken)"><span class="small num" style="font-weight:var(--weight-medium)">#${q.id}</span><span class="small muted" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(q.who)} · ${esc(q.carrier)}</span><span class="badge ${q.st === 'ready' ? 'primary' : 'neutral'}">${q.st === 'ready' ? 'Ready' : 'Printed'}</span></div>`).join('');
@@ -109,10 +109,10 @@ else {
 }
 const feats = [
   ['truck', 'Cheapest on-time rate', 'Compares every carrier you connect, per parcel, against the delivery date you showed at checkout.', 'features'],
-  ['return', 'Returns without email', 'A returns page in your colours. Customers print their own label, you approve with one tap.', 'features'],
-  ['pin', 'Tracking that sounds like you', 'One page for every carrier, with emails that use your words instead of the carrier’s.', 'features']
+  ['undo-2', 'Returns without email', 'A returns page in your colours. Customers print their own label, you approve with one tap.', 'features'],
+  ['map-pin', 'Tracking that sounds like you', 'One page for every carrier, with emails that use your words instead of the carrier’s.', 'features']
 ];
-$('#feature-cards').innerHTML = feats.map(([i, h, p, href]) => `<a class="card" href="#${href}"><span class="icon-tile">${icon(i)}</span><h3 class="h4">${h}</h3><p class="small muted">${p}</p><span class="label" style="color:var(--color-primary-text);display:inline-flex;gap:var(--space-1);align-items:center">Try it ${icon('arrow', 'width:16px;height:16px')}</span></a>`).join('');
+$('#feature-cards').innerHTML = feats.map(([i, h, p, href]) => `<a class="card" href="#${href}"><span class="icon-tile">${icon(i)}</span><h3 class="h4">${h}</h3><p class="small muted">${p}</p><span class="label" style="color:var(--color-primary-text);display:inline-flex;gap:var(--space-1);align-items:center">Try it ${icon('arrow-right', 'width:16px;height:16px')}</span></a>`).join('');
 $('#band-stats').innerHTML = [
   stat('Labels printed', 1812),
   stat('Shipped the same day', 94, { suf: '%' }),
@@ -145,7 +145,7 @@ $('#buy-label').addEventListener('click', async e => {
   const b = e.currentTarget; const lbl = b.querySelector('span');
   b.disabled = true; b.setAttribute('aria-busy', 'true'); b.querySelector('svg').outerHTML = '<span class="spinner"></span>';
   await new Promise(r => setTimeout(r, 900));
-  b.disabled = false; b.removeAttribute('aria-busy'); b.querySelector('.spinner').outerHTML = icon('print');
+  b.disabled = false; b.removeAttribute('aria-busy'); b.querySelector('.spinner').outerHTML = icon('printer');
   toast(`Label for order 4482 printed. ${lbl.textContent === 'Buy and print' ? 'Pickup booked for 4 PM.' : ''}`);
 });
 const hold = $('#void'); let holdT;
@@ -161,7 +161,7 @@ function live(input, test, msgs) {
   let wrong = false;
   const check = show => {
     const err = test(input.value.trim());
-    if (err && show) { wrong = true; input.setAttribute('aria-invalid', 'true'); out.className = 'err'; out.innerHTML = icon('alert', 'width:14px;height:14px') + esc(err); }
+    if (err && show) { wrong = true; input.setAttribute('aria-invalid', 'true'); out.className = 'err'; out.innerHTML = icon('circle-alert', 'width:14px;height:14px') + esc(err); }
     else if (!err && wrong) { input.removeAttribute('aria-invalid'); out.className = 'ok'; out.textContent = msgs.ok; }
     return !err;
   };
@@ -256,7 +256,7 @@ function selbar() {
   $('.selbar')?.remove();
   if (!picked.size) return;
   const bar = document.createElement('div'); bar.className = 'selbar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Selected orders');
-  bar.innerHTML = `<span class="label num">${picked.size} selected</span><button class="btn btn-ghost" data-act="print">${icon('print')}Print</button><button class="btn btn-ghost" data-act="clear">Clear</button>`;
+  bar.innerHTML = `<span class="label num">${picked.size} selected</span><button class="btn btn-ghost" data-act="print">${icon('printer')}Print</button><button class="btn btn-ghost" data-act="clear">Clear</button>`;
   bar.addEventListener('click', e => { const a = e.target.closest('[data-act]')?.dataset.act; if (a === 'print') toast(`Printed ${picked.size} label${picked.size > 1 ? 's' : ''}.`); if (a) { picked.clear(); selbar(); drawDash(true); } });
   document.body.append(bar);
 }
@@ -293,17 +293,17 @@ function drawDash(fast) {
       <div class="seg sm" id="range" role="group" aria-label="Date range"><span class="glide"></span>${['7 days', '30 days', '12 weeks'].map((r, i) => `<button type="button" aria-pressed="${i === 2}">${r}</button>`).join('')}</div></div>
       <div class="stats4">${[stat('Orders shipped', 642, { chg: '↑ 5.2% vs last week' }), stat('Same-day rate', 94, { suf: '%', chg: '↑ 33 points since Oct 6' }), stat('Average label', 3.71, { pre: '$', dec: 2, chg: '↓ $0.42 vs October' }), stat('Late parcels', 3, { chg: '↑ 1 vs last week', down: true })].map(s => `<div class="card">${s}</div>`).join('')}</div>
       <div class="card chart-card"><div style="display:grid;gap:var(--space-1)"><h2 class="h4">Same-day shipping rose from 61% to 94% in twelve weeks</h2><p class="small muted">Weekly orders, all versus shipped the day they came in</p></div><svg id="chart" role="img" aria-label="Line chart: same-day shipments rose from 232 of 380 orders in the week of Oct 6 to 603 of 642 in the week of Dec 22."></svg></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap"><h2 class="h4">Latest orders</h2><button class="btn btn-ghost" data-go="orders">See all 142 ${icon('arrow')}</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap"><h2 class="h4">Latest orders</h2><button class="btn btn-ghost" data-go="orders">See all 142 ${icon('arrow-right')}</button></div>
       <div class="table-wrap" id="otable">${ordersTable(orders.slice(0, 5), !fast)}</div>`;
     const svg = $('#chart', d); chartRO = new ResizeObserver(() => drawChart(svg)); chartRO.observe(svg);
     watchCounts(d);
   } else if (dtab === 'orders') {
-    d.innerHTML = `<div class="main-head"><div style="display:grid;gap:var(--space-1)"><h1 class="h2">Orders</h1><p class="muted small">Tick orders to print their labels together.</p></div><div style="display:flex;gap:var(--space-2)"><button class="btn btn-secondary">Import CSV</button><button class="btn btn-primary" data-toast="Printed 1 label for order 4482.">${icon('print')}Print ready (1)</button></div></div>
+    d.innerHTML = `<div class="main-head"><div style="display:grid;gap:var(--space-1)"><h1 class="h2">Orders</h1><p class="muted small">Tick orders to print their labels together.</p></div><div style="display:flex;gap:var(--space-2)"><button class="btn btn-secondary">Import CSV</button><button class="btn btn-primary" data-toast="Printed 1 label for order 4482.">${icon('printer')}Print ready (1)</button></div></div>
       <div class="table-wrap" id="otable">${ordersTable(orders, !fast)}</div>`;
   } else if (dtab === 'returns') {
     d.innerHTML = `<div class="main-head"><h1 class="h2">Returns</h1></div>` + (returnsDone
-      ? `<div class="card loaded" style="grid-template-columns:auto minmax(0,1fr) auto;align-items:center"><span class="icon-tile">${icon('return')}</span><div><strong>Order 4471, Aiko Tanaka</strong><br><span class="small muted">Too small · label sent just now</span></div><span class="badge info">Awaiting parcel</span></div>`
-      : `<div class="empty"><span class="icon-tile">${icon('return', 'width:26px;height:26px')}</span><h2 class="h4">No returns yet</h2><p class="muted small" style="max-width:26rem">When a customer starts a return on your returns page, it shows up here with its label and status.</p><button class="btn btn-primary" id="mk-return">Make a test return</button></div>`);
+      ? `<div class="card loaded" style="grid-template-columns:auto minmax(0,1fr) auto;align-items:center"><span class="icon-tile">${icon('undo-2')}</span><div><strong>Order 4471, Aiko Tanaka</strong><br><span class="small muted">Too small · label sent just now</span></div><span class="badge info">Awaiting parcel</span></div>`
+      : `<div class="empty"><span class="icon-tile">${icon('undo-2', 'width:26px;height:26px')}</span><h2 class="h4">No returns yet</h2><p class="muted small" style="max-width:26rem">When a customer starts a return on your returns page, it shows up here with its label and status.</p><button class="btn btn-primary" id="mk-return">Make a test return</button></div>`);
     $('#mk-return', d)?.addEventListener('click', () => { returnsDone = true; drawDash(); });
   } else {
     d.innerHTML = `<div class="main-head"><h1 class="h2">Settings</h1></div>
@@ -312,7 +312,7 @@ function drawDash(fast) {
         <div class="field"><label for="st-cut">Same-day cut-off</label><select class="input" id="st-cut"><option>1 PM</option><option selected>2 PM</option><option>3 PM</option></select><span class="hint">Orders after this time ship the next working day</span></div>
         <label class="check" style="display:flex;justify-content:space-between"><span>Email me a daily summary</span><input type="checkbox" role="switch" class="switch" checked></label>
         <label class="check" style="display:flex;justify-content:space-between"><span>Ask before buying any rate over $10</span><input type="checkbox" role="switch" class="switch"></label>
-        <div class="banner info">${icon('alert')}<span>Changes save as you make them in this sample.</span></div>
+        <div class="banner info">${icon('circle-alert')}<span>Changes save as you make them in this sample.</span></div>
       </div>`;
   }
   $$('[data-go]', d).forEach(b => b.addEventListener('click', () => setDTab(b.dataset.go)));
@@ -328,7 +328,7 @@ function drawDash(fast) {
 const menuBtn = $('#menu-open');
 function openSheet() {
   const r = $('#sheet-root');
-  r.innerHTML = `<div class="overlay" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Menu"><span class="grab"></span>${[['features', 'Features'], ['pricing', 'Pricing'], ['dashboard', 'Dashboard'], ['sign-in', 'Sign in']].map(([h, l]) => `<a href="#${h}" data-close>${l}</a>`).join('')}<div class="seg" id="theme-m" role="group" aria-label="Theme" style="justify-self:start;margin-top:var(--space-4)"><span class="glide"></span>${['light', 'dark', 'system'].map(v => `<button type="button" data-v="${v}" aria-pressed="${theme === v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div><a class="btn btn-primary btn-lg" href="#pricing" data-close style="color:var(--color-on-primary);font-size:var(--text-body-size)">Start free</a></div>`;
+  r.innerHTML = `<div class="overlay" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Menu"><span class="grab"></span>${[['features', 'Features', 'sparkles'], ['pricing', 'Pricing', 'tag'], ['dashboard', 'Dashboard', 'layout-dashboard'], ['sign-in', 'Sign in', 'log-in']].map(([h, l, i]) => `<a href="#${h}" data-close>${icon(i)}${l}</a>`).join('')}<div class="seg" id="theme-m" role="group" aria-label="Theme" style="justify-self:start;margin-top:var(--space-4)"><span class="glide"></span>${['light', 'dark', 'system'].map(v => `<button type="button" data-v="${v}" aria-pressed="${theme === v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div><a class="btn btn-primary btn-lg" href="#pricing" data-close style="color:var(--color-on-primary);font-size:var(--text-body-size)">Start free</a></div>`;
   document.body.style.overflow = 'hidden'; menuBtn.setAttribute('aria-expanded', 'true');
   const tm = $('#theme-m'); glide(tm);
   tm.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; applyTheme(b.dataset.v); $$('button', tm).forEach(x => x.setAttribute('aria-pressed', x === b)); glide(tm); });

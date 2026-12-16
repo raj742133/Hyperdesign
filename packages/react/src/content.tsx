@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { IconButton } from "./controls.js";
+import { Icon } from "./icon.js";
 import { cx, prefersReducedMotion } from "./utils.js";
 
 /* -------------------------------------------------------------------- Card */
@@ -87,7 +88,7 @@ export function Stat({ label, value, format = (v) => Math.round(v).toLocaleStrin
       </p>
       {change !== undefined && (
         <p className={cx("hd-stat-change", good ? "is-good" : "is-bad")}>
-          <span aria-hidden="true">{change >= 0 ? "↑" : "↓"}</span> {changeLabel}
+          <Icon name={change >= 0 ? "arrow-up" : "arrow-down"} size="sm" /> {changeLabel}
         </p>
       )}
     </div>
@@ -267,7 +268,7 @@ export function Table<Row>({
                     >
                       {c.header}
                       <span aria-hidden="true" className="hd-table-arrow">
-                        {active ? (sort!.direction === "ascending" ? "↑" : "↓") : "↕"}
+                        <Icon size="sm" name={active ? (sort!.direction === "ascending" ? "arrow-up" : "arrow-down") : "chevrons-up-down"} />
                       </span>
                     </button>
                   ) : (
@@ -434,9 +435,7 @@ export function PricingCard({
       <ul className="hd-pricing-features">
         {features.map((f, i) => (
           <li key={i}>
-            <svg className="hd-icon hd-tick" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12.5l4.5 4.5L19 7.5" />
-            </svg>
+            <Icon name="check" size="sm" className="hd-tick" />
             {f}
           </li>
         ))}
@@ -466,9 +465,7 @@ export function Chip({ label, selected, onToggle, onRemove, className }: ChipPro
         onClick={() => onToggle(!selected)}
       >
         {selected && (
-          <svg className="hd-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
+          <Icon name="check" size="sm" />
         )}
         {label}
       </button>
@@ -479,7 +476,7 @@ export function Chip({ label, selected, onToggle, onRemove, className }: ChipPro
       {label}
       {onRemove && (
         <IconButton label={`Remove ${label}`} size="sm" className="hd-chip-remove" onClick={onRemove}>
-          <span aria-hidden="true">×</span>
+          <Icon name="x" size="sm" />
         </IconButton>
       )}
     </span>
@@ -538,9 +535,12 @@ export interface BannerProps {
   className?: string;
 }
 
+export const TONE_ICON = { info: "info", success: "circle-check", warning: "triangle-alert", danger: "circle-alert" } as const;
+
 export function Banner({ tone = "info", title, children, action, onDismiss, className }: BannerProps) {
   return (
     <div role={tone === "danger" ? "alert" : "status"} className={cx("hd-banner", `hd-banner-${tone}`, className)}>
+      <Icon name={TONE_ICON[tone]} className="hd-banner-icon" />
       <div className="hd-banner-text">
         {title && <strong>{title} </strong>}
         {children}
@@ -548,7 +548,7 @@ export function Banner({ tone = "info", title, children, action, onDismiss, clas
       {action}
       {onDismiss && (
         <IconButton label="Dismiss" size="sm" onClick={onDismiss}>
-          <span aria-hidden="true">×</span>
+          <Icon name="x" size="sm" />
         </IconButton>
       )}
     </div>

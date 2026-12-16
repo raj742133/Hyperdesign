@@ -12,6 +12,7 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
+import { Icon } from "./icon.js";
 import { cx, rovingIndex, useControllable, useIsoLayoutEffect } from "./utils.js";
 
 /* ------------------------------------------------------------------ Button */
@@ -738,7 +739,7 @@ export function FileUpload({
                     onRemove?.(item);
                   }}
                 >
-                  <span aria-hidden="true">×</span>
+                  <Icon name="x" size="sm" />
                 </IconButton>
                 {item.error ? (
                   <p className="hd-error">{item.error}</p>

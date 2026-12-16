@@ -1,6 +1,6 @@
 ---
 name: hyperdesign
-description: hyperdesign, a design system for agents and people - role-based colour tokens (light and dark), a 1.25 type scale, a 4px spacing grid, springs for motion, specs for 50 components (animated flows among them) and a gallery of them in every state, patterns for common flows, writing and accessibility guidance, in the DESIGN.md format. Use when designing a product, to write its tokens and DESIGN.md; when building its front end, as the only source of styles and components, to derive a palette from one brand colour, or to pull a credited reference from the Sitepeel DESIGN.md library.
+description: hyperdesign, a design system for agents and people - role-based colour tokens (light and dark), a 1.25 type scale, a 4px spacing grid, springs for motion, specs for 50 components (animated flows among them), an icon set of 79 and a gallery of them in every state, patterns for common flows, writing and accessibility guidance, in the DESIGN.md format. Use when designing a product, to write its tokens and DESIGN.md; when building its front end, as the only source of styles and components, to derive a palette from one brand colour, or to pull a credited reference from the Sitepeel DESIGN.md library.
 ---
 
 # hyperdesign
@@ -16,6 +16,7 @@ The base a front end is designed and built on, by an agent or a person. Its **ro
 | `references/components.md` | Every component: anatomy, states, motion, accessibility. |
 | `references/patterns.md` | Flows built from the components: forms, sign-in, onboarding, search, tables, settings, states, dashboards, marketing pages. |
 | `references/guidance.md` | Interface writing, accessibility rules, versioning. |
+| `references/icons.md` | The icon set: 79 Lucide shapes, sizes, when an icon needs a label, how to add one. |
 | `references/polish.md` | The ten-point polish pass before each gate. |
 | `references/sources.md` | Credit: the Sitepeel DESIGN.md library and the 29 saved design reels. |
 | `components/gallery.html` | Every component in every state, light and dark, built only from `tokens.css`. |
@@ -33,7 +34,7 @@ The base a front end is designed and built on, by an agent or a person. Its **ro
 
 ## When building the front end
 
-Import the project's `design/tokens.css` once, after the fonts: `tokens.css` names Geist and Geist Mono but does not load them, so add `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;650&family=Geist+Mono:wght@400&display=swap">` (or self-host them) first, or the page falls back to the system font. Build the base components from `references/components.md` before any screen, and put them on a `/design` page in every state (the gallery is the model). Components use only the `--color-*`, `--space-*`, `--radius-*`, `--text-*`, `--duration-*` and `--ease-*` variables; a value outside them is a bug. A change to the look goes into `design/tokens.json`, then `ds.py --project . build`, then `ds.py --project . contrast`.
+Import the project's `design/tokens.css` once, after the fonts: `tokens.css` names Geist and Geist Mono but does not load them, so add `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;650&family=Geist+Mono:wght@400&display=swap">` (or self-host them) first, or the page falls back to the system font. Build the base components from `references/components.md` before any screen, and put them on a `/design` page in every state (the gallery is the model). Components use only the `--color-*`, `--space-*`, `--radius-*`, `--text-*`, `--duration-*`, `--ease-*` and `--icon-*` variables, and icons only from `icons/` (inline the `sprite.svg` symbols, or use the React `Icon`); a value outside them is a bug. A change to the look goes into `design/tokens.json`, then `ds.py --project . build`, then `ds.py --project . contrast`.
 
 ## Commands
 

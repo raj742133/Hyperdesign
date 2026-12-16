@@ -654,6 +654,172 @@ def flows(c, theme, tok):
     return p.svg(1280, 840, "hyperdesign flows, animated, %s theme: steps, timeline, step flow, onboarding checklist, progress ring, task flow" % theme)
 
 
+# ---------------------------------------------------------------------------- Effects
+# The showy layer, drawn with the same CSS keyframes as the flows. In a product the loops pause off screen
+# and everything stands still under reduced motion; here the reduced-motion freeze is the Anim default.
+
+def effects(c, theme, tok):
+    p = Pen(c)
+    A = Anim(8, tok)
+    T, M, S = p.col("text"), p.col("text-muted"), p.col("text-subtle")
+    P, SURF, B = p.col("primary"), p.col("surface"), p.col("border")
+    RESET = 92
+    defs = []
+
+    def card(x, y, w, h, title, sub):
+        p.rect(x, y, w, h, SURF, 16, B)
+        p.text(x + 24, y + 34, title, 16, T, 650)
+        p.text(x + 24, y + 54, sub, 12, S, 400, MONO)
+
+    def g(cls, inner, origin="center"):
+        return '<g class="a %s" style="transform-origin:%s">%s</g>' % (cls, origin, inner)
+
+    p.text(48, 58, "EFFECTS, NEW IN 1.5.0", 12.5, S, 500, MONO, track=1.4)
+    p.text(48, 96, "The layer for landing pages, built from the same tokens", 28, T, 650, track=-0.6)
+    p.text(48, 124, "Text that arrives, light that drifts, numbers that roll, cards lit by the pointer. Loops pause off screen; reduced motion stills them.", 14, M)
+
+    cols, rows, W, H = (48, 448, 848), (150, 476), 384, 302
+
+    # 1. Text reveal: words rise in out of a blur, two of them painted.
+    x, y = cols[0], rows[0]
+    card(x, y, W, H, "Text reveal", '<TextReveal highlight="every order">')
+    defs.append('<linearGradient id="fxpaint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>'
+                % (P, p.col("chart-4")))
+    k = 0
+    for li, words in enumerate([["Ship", "every", "order"], ["the", "day", "it", "comes", "in."]]):
+        wx = x + 24
+        for w in words:
+            at = 6 + k * 3.2
+            hidden = "opacity:0;transform:translateY(16px);filter:blur(6px)"
+            shown = "opacity:1;transform:translateY(0);filter:blur(0)"
+            cls = A.frames([(0, hidden, None), (at, hidden, A.ease["spring"]), (at + A.pct(A.ms["spring"]), shown, None),
+                            (RESET, shown, A.ease["in"]), (RESET + 3, "opacity:0;transform:translateY(0);filter:blur(0)", None),
+                            (100, "opacity:0;transform:translateY(0);filter:blur(0)", None)])
+            fill = "url(#fxpaint)" if w in ("every", "order") else T
+            p.raw(g(cls, '<text x="%g" y="%g" font-family="%s" font-size="32" font-weight="650" letter-spacing="-1" fill="%s">%s</text>'
+                    % (wx, y + 140 + li * 46, SANS, fill, w)))
+            wx += len(w) * 17 + 11
+            k += 1
+    p.text(x + 24, y + 260, "Screen readers hear the sentence once, whole.", 13, M)
+
+    # 2. Aurora: three blurred lights drifting behind a headline.
+    x, y = cols[1], rows[0]
+    p.rect(x, y, W, H, p.col("background"), 16, B)
+    defs.append('<clipPath id="fxclip2"><rect x="%g" y="%g" width="%g" height="%g" rx="16"/></clipPath>' % (x, y, W, H))
+    defs.append('<filter id="fxblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>')
+    inner = []
+    for i, (role, cx, cy, dx, dy) in enumerate([("primary", x + 90, y + 90, 60, 40), ("accent", x + 300, y + 120, -70, 30), ("chart-3", x + 190, y + 270, 50, -60)]):
+        defs.append('<radialGradient id="fxa%d"><stop offset="0" stop-color="%s" stop-opacity=".75"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>'
+                    % (i, p.col(role), p.col(role)))
+        e = A.ease["in-out"]
+        cls = A.frames([(0, "transform:translate(0,0) scale(1)", e), (50, "transform:translate(%dpx,%dpx) scale(1.2)" % (dx, dy), e),
+                        (100, "transform:translate(0,0) scale(1)", None)])
+        inner.append(g(cls, '<circle cx="%g" cy="%g" r="120" fill="url(#fxa%d)"/>' % (cx, cy, i)))
+    p.raw('<g clip-path="url(#fxclip2)"><g filter="url(#fxblur)">%s</g></g>' % "".join(inner))
+    p.text(x + 24, y + 34, "Aurora", 16, T, 650)
+    p.text(x + 24, y + 54, "<Aurora /> <Grain />", 12, S, 400, MONO)
+    p.text(x + W / 2, y + 170, "Orders in, labels out", 26, T, 650, anchor="middle", track=-0.6)
+    p.text(x + W / 2, y + 198, "Colour roles, blurred, 22 s a cycle", 13, M, anchor="middle")
+
+    # 3. Rolling number and word cycle.
+    x, y = cols[2], rows[0]
+    card(x, y, W, H, "Rolling number", "<RollingNumber value={12840} />")
+    dy0, step = y + 112, 46
+    defs.append('<clipPath id="fxroll"><rect x="%g" y="%g" width="%g" height="%g"/></clipPath>' % (x + 24, dy0 - 4, W - 48, step + 8))
+    cx = x + 40
+    roll = []
+    for i, ch in enumerate("12,840"):
+        if ch == ",":
+            p.text(cx, dy0 + 38, ",", 48, T, 650)
+            cx += 16
+            continue
+        d = int(ch)
+        col = "".join('<text x="%g" y="%g" font-family="%s" font-size="48" font-weight="650" fill="%s">%d</text>' % (cx, dy0 + 38 + n * step, SANS, T, n) for n in range(10))
+        at = 8 + i * 2
+        to = "transform:translateY(-%dpx)" % (d * step)
+        cls = A.frames([(0, "transform:translateY(0)", None), (at, "transform:translateY(0)", A.ease["spring"]),
+                        (at + A.pct(A.ms["spring"]) * 1.4, to, None), (RESET, to, A.ease["in-out"]),
+                        (99, "transform:translateY(0)", None), (100, "transform:translateY(0)", None)])
+        roll.append(g(cls, col))
+        cx += 30
+    p.raw('<g clip-path="url(#fxroll)">%s</g>' % "".join(roll))
+    p.text(x + 40, y + 196, "orders shipped this month", 14, M)
+    p.rect(x + 24, y + 226, W - 48, 1, B)
+    p.text(x + 24, y + 260, "Word cycle: Shipping for", 15, M)
+    for i, w in enumerate(["shops", "brands", "makers"]):
+        a, b = i * 33.3, (i + 1) * 33.3
+        fr = [(0, "opacity:%d;transform:translateY(%dpx)" % ((1, 0) if i == 0 else (0, 14)), None)]
+        if i > 0:
+            fr += [(a, "opacity:0;transform:translateY(14px)", A.ease["spring"]), (a + 6, "opacity:1;transform:translateY(0)", None)]
+        if b < 100:
+            fr += [(b, "opacity:1;transform:translateY(0)", A.ease["in"]), (b + 3, "opacity:0;transform:translateY(-14px)", None)]
+        fr.append((100, "opacity:%d;transform:translateY(%dpx)" % ((1, 0) if i == 0 else (0, -14)), None))
+        p.raw(g(A.frames(fr), '<text x="%g" y="%g" font-family="%s" font-size="15" font-weight="650" fill="%s">%s</text>' % (x + 202, y + 260, SANS, P, w)))
+
+    # 4. Spotlight cards: one light carries across the group and lights the borders near it.
+    x, y = cols[0], rows[1]
+    card(x, y, W, H, "Spotlight cards", "<SpotlightGroup>")
+    defs.append('<radialGradient id="fxspot"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>'
+                % (p.col("primary-tint"), p.col("primary-tint")))
+    defs.append('<radialGradient id="fxlit"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>')
+    io = A.ease["in-out"]
+    path = A.frames([(0, "transform:translate(0,0)", io), (35, "transform:translate(250px,30px)", io),
+                     (70, "transform:translate(120px,-20px)", io), (100, "transform:translate(0,0)", None)])
+    cards = [(x + 24 + i * 116, y + 80, 104, 180) for i in range(3)]
+    p.raw("".join('<rect x="%g" y="%g" width="%g" height="%g" rx="12" fill="%s" stroke="%s"/>' % (r + (SURF, B)) for r in cards))
+    defs.append('<clipPath id="fxcards">%s</clipPath>' % "".join('<rect x="%g" y="%g" width="%g" height="%g" rx="12"/>' % r for r in cards))
+    p.raw('<g clip-path="url(#fxcards)">%s</g>' % g(path, '<circle cx="%g" cy="%g" r="110" fill="url(#fxspot)"/>' % (x + 70, y + 160)))
+    defs.append('<mask id="fxmask" maskUnits="userSpaceOnUse">%s</mask>' % g(path, '<circle cx="%g" cy="%g" r="90" fill="url(#fxlit)"/>' % (x + 70, y + 160)))
+    p.raw('<g mask="url(#fxmask)">%s</g>' % "".join('<rect x="%g" y="%g" width="%g" height="%g" rx="12" fill="none" stroke="%s" stroke-width="1.5"/>' % (r + (P,)) for r in cards))
+    for (cx_, cy_, cw, ch), (t, s) in zip(cards, [("Labels", "A day's at once"), ("Pickups", "Booked for you"), ("Tracking", "One page")]):
+        p.raw('<circle cx="%g" cy="%g" r="14" fill="%s"/><circle cx="%g" cy="%g" r="5" fill="%s"/>' % (cx_ + 26, cy_ + 32, p.col("primary-tint"), cx_ + 26, cy_ + 32, P))
+        p.text(cx_ + 14, cy_ + 82, t, 14, T, 650)
+        p.text(cx_ + 14, cy_ + 102, s, 11.5, M)
+    p.raw(g(path, '<path d="M%g %g l0 18 l5 -5 l4 8 l3 -1.5 l-4 -8 l7 0 z" fill="%s" stroke="%s" stroke-width="1.2"/>' % (x + 70, y + 160, T, SURF)))
+
+    # 5. Glow border: a light laps the edge of the one thing to look at.
+    x, y = cols[1], rows[1]
+    card(x, y, W, H, "Glow border", "<GlowBorder> around a plan")
+    bx, by, bw, bh = x + 48, y + 80, W - 96, 186
+    p.rect(bx, by, bw, bh, SURF, 16, B)
+    rect = '<rect x="%g" y="%g" width="%g" height="%g" rx="16" pathLength="100" fill="none" stroke-dasharray="22 78" stroke-linecap="round"' % (bx, by, bw, bh)
+    lap = A.frames([(0, "stroke-dashoffset:0", None), (100, "stroke-dashoffset:-200", None)])
+    defs.append('<linearGradient id="fxglow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>'
+                % (P, p.col("accent")))
+    defs.append('<filter id="fxsoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>')
+    p.raw('<g filter="url(#fxsoft)" opacity=".7">%s class="%s" stroke="url(#fxglow)" stroke-width="6"/></g>' % (rect, lap))
+    p.raw('%s class="%s" stroke="url(#fxglow)" stroke-width="2"/>' % (rect, lap))
+    p.text(bx + 24, by + 40, "Growth", 18, T, 650)
+    p.text(bx + 24, by + 64, "Unlimited labels and live tracking", 13, M)
+    p.text(bx + 24, by + 114, "$49", 32, T, 650, track=-0.8)
+    p.text(bx + 90, by + 114, "a month", 13, M)
+    p.rect(bx + 24, by + 134, bw - 48, 32, P, 10)
+    p.text(bx + bw / 2, by + 155, "Choose Growth", 13.5, p.col("on-primary"), 500, anchor="middle")
+
+    # 6. Marquee: rows that scroll without end, with a Pause button.
+    x, y = cols[2], rows[1]
+    card(x, y, W, H, "Marquee", '<Marquee label="Shops on Waybill">')
+    names = ["Northwind", "Field & Fern", "Lumen", "Oakline", "Parcelry", "Tidewater"]
+    slot = 118
+    gw = slot * len(names)
+    defs.append('<linearGradient id="fxfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".14" stop-color="white"/>'
+                '<stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>')
+    defs.append('<mask id="fxrow" maskUnits="userSpaceOnUse"><rect x="%g" y="%g" width="%g" height="140" fill="url(#fxfade)"/></mask>' % (x + 24, y + 88, W - 48))
+    for ri, (ry, rev, nm) in enumerate([(y + 128, False, names), (y + 188, True, names[::-1])]):
+        inner = "".join('<text x="%g" y="%g" font-family="%s" font-size="17" font-weight="650" fill="%s">%s</text>'
+                        % (x + 24 + j * slot + k_ * gw, ry, SANS, S if ri == 0 else M, escape(n)) for k_ in (0, 1) for j, n in enumerate(nm))
+        fr = [(0, "transform:translateX(%dpx)" % (-gw if rev else 0), None), (100, "transform:translateX(%dpx)" % (0 if rev else -gw), None)]
+        p.raw('<g mask="url(#fxrow)">%s</g>' % g(A.frames(fr), inner))
+    p.rect(x + W - 24 - 84, y + 236, 84, 32, SURF, 10, p.col("border-strong"))
+    p.raw('<rect x="%g" y="%g" width="3" height="11" rx="1" fill="%s"/><rect x="%g" y="%g" width="3" height="11" rx="1" fill="%s"/>'
+          % (x + W - 96, y + 246.5, T, x + W - 90, y + 246.5, T))
+    p.text(x + W - 80, y + 256.5, "Pause", 13, T, 500)
+    p.text(x + 24, y + 256.5, "Stops on hover and off screen", 13, M)
+
+    body = p.svg(1280, rows[1] + H + 40, "hyperdesign effects, animated, %s theme: text reveal, aurora, rolling number and word cycle, spotlight cards, glow border, marquee" % theme)
+    return body.replace("</title>", "</title><defs>%s</defs>%s" % ("".join(defs), A.style()), 1)
+
+
 # ---------------------------------------------------------------------------- More components
 def catalog(c, theme):
     p = Pen(c)
@@ -978,6 +1144,7 @@ def render():
         files["type-%s.svg" % theme] = type_scale(c, theme, tok)
         files["motion-%s.svg" % theme] = motion(c, theme, tok)
         files["flows-%s.svg" % theme] = flows(c, theme, tok)
+        files["effects-%s.svg" % theme] = effects(c, theme, tok)
         files["catalog-%s.svg" % theme] = catalog(c, theme)
         files["icons-%s.svg" % theme] = icons_sheet(c, theme)
     return files

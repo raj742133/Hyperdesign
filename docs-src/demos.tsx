@@ -1,13 +1,15 @@
 // Live examples for every component page. Each demo() is rendered on its page, and its source,
 // as written here, is the code shown under it (tools/build_docs.mjs reads it from this file).
 // Constants defined at the top level are shown with the demos that use them.
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   Accordion, Avatar, AvatarGroup, Badge, Band, Banner, BottomTabBar, Breadcrumbs, Button, Calendar, Card, ChartCard, Checkbox,
   Chip, CommandPalette, DatePicker, Drawer, EmptyState, ErrorState, FileUpload, Footer, HoldButton, Icon, IconButton, Kbd, Menu,
   Modal, OnboardingChecklist, Pagination, Popover, PricingCard, ProgressBar, ProgressRing, Radio, RadioGroup, SegmentedControl,
   Select, SelectionToolbar, Sidebar, Skeleton, Slider, Spinner, Stat, StepFlow, Steps, Switch, Table, Tabs, TaskFlow, TextField,
   ThemeSwitch, Timeline, Tooltip, TopBar, useCommandK, useToast, type Column, type Stage,
+  Aurora, GlowBorder, Grain, GradientText, GridPattern, Hero, Magnetic, Marquee, Particles, Reveal, RollingNumber, ScrambleText,
+  ScrollProgress, Spotlight, SpotlightCard, SpotlightGroup, TextReveal, TiltCard, WordCycle,
 } from "../packages/react/src/index.js";
 
 export interface Demo { title: string; render: () => ReactNode; frame: boolean }
@@ -642,4 +644,252 @@ demo("Icon", "Beside text, or carrying meaning", () => (
     <Button icon={<Icon name="download" />}>Download invoice</Button>
     <Icon name="triangle-alert" label="Delayed" />
   </>
+));
+
+/* --------------------------------------------------------------- Effects */
+
+demo("TextReveal", "Words rise in", () => (
+  <TextReveal as="h2" text="Ship every order the day it comes in" highlight="every order" className="docs-fx-title" />
+));
+demo("TextReveal", "Letters, blurred in", () => <TextReveal as="h2" text="Waybill" by="char" variant="blur" className="docs-fx-title" />);
+demo("TextReveal", "Plays each time it scrolls in", () => <TextReveal text="Labels, rates and tracking in one place." variant="fade" repeat />);
+
+demo("ScrambleText", "On view", () => <ScrambleText text="ORDER WB-20418" />);
+demo("ScrambleText", "On hover", () => (
+  <Button variant="secondary">
+    <ScrambleText text="Track parcel" trigger="hover" />
+  </Button>
+));
+
+demo("GradientText", "Drifting", () => (
+  <h2 className="docs-fx-title">
+    Labels for <GradientText>every carrier</GradientText>
+  </h2>
+));
+demo("GradientText", "Still, in two colours", () => (
+  <h2 className="docs-fx-title">
+    <GradientText colors={["success", "chart-2"]} animate={false}>
+      Delivered
+    </GradientText>
+  </h2>
+));
+
+demo("RollingNumber", "Rolls in on view", () => {
+  const [value, setValue] = useState(12840);
+  return (
+    <div className="docs-stack">
+      <div className="docs-fx-title">
+        <RollingNumber value={value} /> orders shipped
+      </div>
+      <Button variant="secondary" onClick={() => setValue((v) => v + 137)}>
+        Ship a batch
+      </Button>
+    </div>
+  );
+});
+demo("RollingNumber", "With a unit", () => <RollingNumber value={98.6} format={(n) => `${n.toFixed(1)}%`} />);
+
+demo("WordCycle", "In a headline", () => (
+  <h2 className="docs-fx-title">
+    Shipping for <WordCycle words={["shops", "brands", "makers"]} />
+  </h2>
+));
+
+demo("Aurora", "Behind a hero", () => (
+  <div className="docs-fx-stage">
+    <Aurora />
+    <h2 className="docs-fx-title">Orders in, labels out</h2>
+  </div>
+));
+demo("Aurora", "Bold, in other roles", () => (
+  <div className="docs-fx-stage">
+    <Aurora colors={["chart-2", "chart-4", "success"]} intensity="bold" />
+    <h2 className="docs-fx-title">Every parcel, tracked</h2>
+  </div>
+));
+
+demo("GridPattern", "Lines, with a glow under the pointer", () => (
+  <div className="docs-fx-stage">
+    <GridPattern spotlight />
+    <h2 className="docs-fx-title">Move the pointer over me</h2>
+  </div>
+));
+demo("GridPattern", "Dots, faded at the bottom", () => (
+  <div className="docs-fx-stage">
+    <GridPattern variant="dots" size={20} fade="bottom" />
+    <h2 className="docs-fx-title">One dashboard for every carrier</h2>
+  </div>
+));
+
+demo("Spotlight", "Follows the pointer", () => (
+  <div className="docs-fx-stage">
+    <Spotlight />
+    <h2 className="docs-fx-title">Move the pointer over me</h2>
+  </div>
+));
+
+demo("Grain", "Over an aurora", () => (
+  <div className="docs-fx-stage">
+    <Aurora intensity="bold" />
+    <Grain opacity={0.12} />
+    <h2 className="docs-fx-title">Less plastic, more paper</h2>
+  </div>
+));
+
+demo("Particles", "Joined dots that lean from the pointer", () => (
+  <div className="docs-fx-stage">
+    <Particles />
+    <h2 className="docs-fx-title">Every route, live</h2>
+  </div>
+));
+
+demo("TiltCard", "Leans towards the pointer", () => (
+  <div className="docs-grid-2">
+    <TiltCard>
+      <Card>
+        <h3 className="docs-h4">Print labels</h3>
+        <p className="docs-muted">All carriers, one click.</p>
+      </Card>
+    </TiltCard>
+    <TiltCard max={14} glare={false}>
+      <Card>
+        <h3 className="docs-h4">Track parcels</h3>
+        <p className="docs-muted">Live from pickup to door.</p>
+      </Card>
+    </TiltCard>
+  </div>
+));
+
+demo("SpotlightCard", "On its own", () => (
+  <SpotlightCard>
+    <h3 className="docs-h4">Rates</h3>
+    <p className="docs-muted">Compare every carrier at checkout.</p>
+  </SpotlightCard>
+));
+
+demo("SpotlightGroup", "The light carries across", () => (
+  <SpotlightGroup>
+    <SpotlightCard>
+      <Icon name="printer" />
+      <h3 className="docs-h4">Labels</h3>
+      <p className="docs-muted">Print a day's labels at once.</p>
+    </SpotlightCard>
+    <SpotlightCard>
+      <Icon name="truck" />
+      <h3 className="docs-h4">Pickups</h3>
+      <p className="docs-muted">Booked with the carrier for you.</p>
+    </SpotlightCard>
+    <SpotlightCard>
+      <Icon name="map-pin" />
+      <h3 className="docs-h4">Tracking</h3>
+      <p className="docs-muted">One page your customers can follow.</p>
+    </SpotlightCard>
+  </SpotlightGroup>
+));
+
+demo("Magnetic", "Around the main action", () => (
+  <Magnetic>
+    <Button size="lg" icon={<Icon name="arrow-right" />}>
+      Start shipping
+    </Button>
+  </Magnetic>
+));
+
+demo("GlowBorder", "On the recommended plan", () => (
+  <GlowBorder>
+    <Card>
+      <h3 className="docs-h4">Growth</h3>
+      <p className="docs-muted">Unlimited labels and live tracking.</p>
+      <Button>Choose Growth</Button>
+    </Card>
+  </GlowBorder>
+));
+
+demo("Reveal", "Children one after another", () => (
+  <Reveal stagger={90} className="docs-grid-3">
+    <Card>
+        <h3 className="docs-h4">Import</h3>
+        <p className="docs-muted">From your shop, every 5 minutes.</p>
+      </Card>
+    <Card>
+        <h3 className="docs-h4">Pick a rate</h3>
+        <p className="docs-muted">The cheapest that arrives on time.</p>
+      </Card>
+    <Card>
+        <h3 className="docs-h4">Print</h3>
+        <p className="docs-muted">One click for the whole day.</p>
+      </Card>
+  </Reveal>
+));
+demo("Reveal", "Scale in, every time", () => (
+  <Reveal variant="scale" repeat>
+    <Badge tone="success">Delivered</Badge>
+  </Reveal>
+));
+
+demo("Marquee", "Shops that use Waybill", () => (
+  <Marquee label="Shops that use Waybill">
+    {["Northwind", "Acme Goods", "Lumen", "Field & Co", "Parcelry", "Oakline", "Tidewater"].map((n) => (
+      <span key={n} className="docs-h4">
+        {n}
+      </span>
+    ))}
+  </Marquee>
+));
+demo("Marquee", "Chips, the other way", () => (
+  <Marquee label="Carriers" direction="right" speed={24} controls={false}>
+    {["DHL", "UPS", "FedEx", "Royal Mail", "DPD", "USPS"].map((n) => (
+      <Chip key={n} label={n} />
+    ))}
+  </Marquee>
+));
+
+demo("ScrollProgress", "Inside a scrolling panel", () => {
+  const panel = useRef<HTMLDivElement>(null);
+  return (
+    <div className="docs-fx-stage">
+      <ScrollProgress target={panel} />
+      <div ref={panel} className="docs-scroll">
+        {Array.from({ length: 12 }, (_, i) => (
+          <p key={i}>Order WB-{20400 + i} is on its way.</p>
+        ))}
+      </div>
+    </div>
+  );
+});
+
+demo("Hero", "Centred, on an aurora", () => (
+  <Hero
+    eyebrow="New: live tracking pages"
+    title="Ship every order the day it comes in"
+    highlight="every order"
+    description="Labels, rates and tracking for every carrier, in one place."
+    actions={
+      <>
+        <Button size="lg">Start free</Button>
+        <Button size="lg" variant="secondary">
+          Book a demo
+        </Button>
+      </>
+    }
+  />
+));
+demo("Hero", "With a product picture, on a grid", () => (
+  <Hero
+    background="grid"
+    title="Your shipping, on one screen"
+    highlight="one screen"
+    description="See every order, label and parcel as it moves."
+    actions={<Button>See it live</Button>}
+    visual={
+      <TiltCard>
+        <Card>
+          <h3 className="docs-h4">Today</h3>
+          <p className="docs-fx-title">
+            <RollingNumber value={312} /> orders shipped
+          </p>
+        </Card>
+      </TiltCard>
+    }
+  />
 ));

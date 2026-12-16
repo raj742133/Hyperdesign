@@ -51,6 +51,12 @@ const GROUPS = [
   ["Flows", "steps.tsx flows.tsx", [
     ["Steps", "Animated steps"], ["Timeline", "Timeline"], ["StepFlow", "Step flow"], ["OnboardingChecklist", "Onboarding checklist"],
     ["ProgressRing", "Progress ring"], ["TaskFlow", "Task flow"]]],
+  ["Effects", "effects.tsx", [
+    ["TextReveal", "Text reveal"], ["ScrambleText", "Scramble text"], ["GradientText", "Gradient text"], ["RollingNumber", "Rolling number"],
+    ["WordCycle", "Word cycle"], ["Aurora", "Aurora"], ["GridPattern", "Grid pattern"], ["Spotlight", "Spotlight"], ["Grain", "Grain"],
+    ["Particles", "Particles"], ["TiltCard", "Tilt card"], ["SpotlightCard", "Spotlight card"], ["SpotlightGroup", "Spotlight card"],
+    ["Magnetic", "Magnetic"], ["GlowBorder", "Glow border"], ["Reveal", "Reveal"], ["Marquee", "Marquee"],
+    ["ScrollProgress", "Scroll progress"], ["Hero", "Effects hero"]]],
   ["Icons", "icon.tsx", [["Icon", null]]],
 ];
 const TITLES = { ToastProvider: "Toast", useCommandK: "useCommandK" };
@@ -246,6 +252,9 @@ const DOC_CLASSES = {
   'className="docs-muted"': 'style={{ color: "var(--color-text-muted)" }}',
   ' className="docs-h4"': "",
   ' className="docs-demo-brand"': "",
+  'className="docs-fx-title"': 'style={{ font: "var(--weight-bold) var(--text-h2-size)/var(--text-h2-line) var(--font-display)", margin: 0 }}',
+  'className="docs-scroll"': 'style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--space-6)" }}',
+  'className="docs-fx-stage"': 'style={{ position: "relative", minHeight: 240, display: "grid", placeItems: "center", overflow: "hidden", borderRadius: "var(--radius-lg)" }}',
 };
 
 function demos(exportsList, typeNames) {
@@ -307,7 +316,7 @@ function siteData() {
   const icons = JSON.parse(read(SKILL, "icons", "icons.json"));
   const { map: spec, order: specOrder } = specs();
   const { comps, shapes } = props();
-  const exportsList = Object.keys(comps).concat(["ICON_NAMES", "ICONS", "cx", "TONE_ICON", "sortRows", "formatBytes", "matchCommands", "pageRange", "useTheme", "useToast", "useCountUp"]);
+  const exportsList = Object.keys(comps).concat(["ICON_NAMES", "ICONS", "cx", "TONE_ICON", "sortRows", "formatBytes", "matchCommands", "pageRange", "useTheme", "useToast", "useCountUp", "useInView", "useReducedMotion"]);
   const demo = demos(exportsList, new Set(Object.keys(shapes)));
   const pat = sections(path.join(SKILL, "references", "patterns.md"));
   const guidance = path.join(SKILL, "references", "guidance.md");

@@ -1,8 +1,8 @@
 // The Hyperdesign docs site, built from Hyperdesign itself. tools/build_docs.mjs renders it to docs/.
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
-  Badge, Banner, Breadcrumbs, Button, Card, CommandPalette, Icon, IconButton, Kbd, SegmentedControl, Sidebar, Stat,
-  Table, TextField, ThemeSwitch, ToastProvider, TopBar, useCommandK, useToast, type Column, type Command, type IconName,
+  Aurora, Badge, Banner, Breadcrumbs, Button, Card, CommandPalette, Icon, IconButton, Kbd, SegmentedControl, Sidebar, Stat,
+  Grain, Table, TextField, TextReveal, ThemeSwitch, ToastProvider, TopBar, useCommandK, useToast, type Column, type Command, type IconName,
 } from "../packages/react/src/index.js";
 import { DEMOS } from "./demos.js";
 
@@ -197,7 +197,7 @@ function Crumbs({ site }: { site: Site }) {
 
 /* ------------------------------------------------------------------ home */
 
-const SHOWCASE: Array<[string, string]> = [["Button", "Variants"], ["Steps", "Animated"], ["Switch", "On and off"], ["ProgressRing", "Sizes and tones"], ["Banner", "Tones"], ["Chip", "Filters"]];
+const SHOWCASE: Array<[string, string]> = [["Button", "Variants"], ["Steps", "Animated"], ["Switch", "On and off"], ["ProgressRing", "Sizes and tones"], ["Magnetic", "Around the main action"], ["WordCycle", "In a headline"]];
 
 function Home({ site }: { site: Site }) {
   const { counts } = site.meta;
@@ -205,8 +205,10 @@ function Home({ site }: { site: Site }) {
   return (
     <div className="docs-home">
       <section className="docs-hero">
+        <Aurora />
+        <Grain />
         <Badge tone="accent">Version {site.meta.version}</Badge>
-        <h1 className="docs-display">A design system you can read, run and ship.</h1>
+        <TextReveal as="h1" className="docs-display" text="A design system you can read, run and ship." highlight="read, run and ship." variant="blur" />
         <p className="docs-lead">Tokens, {counts.specs} component specs, {counts.icons} icons, {counts.patterns} patterns and a React library of {counts.components} components, every one shown live below with its props and code.</p>
         <div className="docs-actions">
           <Button size="lg" onClick={() => { location.href = href("start.html"); }} icon={<Icon name="arrow-right" />}>Get started</Button>
@@ -494,7 +496,7 @@ const PROP_COLUMNS: Column<PropRow>[] = [
 function ComponentPage({ site }: { site: Site }) {
   const p = site.page;
   const demos = DEMOS[p.name!] || [];
-  const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon" }[p.group!] || (["Steps"].includes(p.name!) ? "steps" : "flows");
+  const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon", Effects: "effects" }[p.group!] || (["Steps"].includes(p.name!) ? "steps" : "flows");
   const nativeEl = p.extends?.includes("InputLike") ? "input> or <textarea" : p.extends?.match(/HTMLAttributes<HTML(\w+)Element>/)?.[1]?.toLowerCase();
   return (
     <article>

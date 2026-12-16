@@ -266,6 +266,50 @@ class Flows(unittest.TestCase):
         self.assertIn('aria-live="polite"', html)
 
 
+class Effects(unittest.TestCase):
+    NAMES = ["text reveal", "scramble text", "gradient text", "rolling number", "word cycle", "aurora", "grid pattern",
+             "spotlight", "grain", "particles", "tilt card", "spotlight card", "magnetic", "glow border", "reveal",
+             "marquee", "scroll progress", "effects hero"]
+
+    def test_every_effect_has_a_spec_a_place_in_design_md_and_a_component(self):
+        specs = read(DS, "references", "components.md")
+        effects = specs[specs.index("## Effects"):specs.index("## Dates")].lower()
+        design = read(DS, "DESIGN.md").lower()
+        for name in self.NAMES:
+            self.assertIn("**" + name + "**", effects, name)
+            self.assertIn(name, design, name)
+        src = read(ROOT, "packages", "react", "src", "effects.tsx")
+        for comp in ("TextReveal", "ScrambleText", "GradientText", "RollingNumber", "WordCycle", "Aurora", "GridPattern",
+                     "Spotlight", "Grain", "Particles", "TiltCard", "SpotlightCard", "SpotlightGroup", "Magnetic",
+                     "GlowBorder", "Reveal", "Marquee", "ScrollProgress", "Hero"):
+            self.assertRegex(src, r"export function %s\b" % comp, comp)
+
+    def test_effects_use_no_raw_colours_and_still_under_reduced_motion(self):
+        css = read(ROOT, "packages", "react", "src", "styles.css")
+        fx = css[css.index("/* Effects"):]
+        self.assertNotRegex(fx, r"#[0-9a-fA-F]{3,8}\b")
+        self.assertNotRegex(fx, r"rgba?\(|hsla?\(")
+        reduced = fx[fx.index("@media (prefers-reduced-motion: reduce)"):]
+        for cls in (".hd-fx-aurora", ".hd-fx-marquee"):
+            self.assertIn(cls, reduced, cls)
+
+    def test_waybill_uses_effects_with_a_pause_and_reduced_motion(self):
+        html = read(ROOT, "examples", "website", "index.html")
+        css = read(ROOT, "examples", "website", "site.css")
+        js = read(ROOT, "examples", "website", "app.js")
+        for cls in ("fx-aurora", "fx-grid", "fx-tilt", "data-reveal", "marquee-toggle"):
+            self.assertIn(cls, html, cls)
+        self.assertIn("aria-pressed", js)
+        self.assertIn("prefers-reduced-motion", js)
+        self.assertIn(".fx-aurora", css[css.index("/* Effects"):])
+
+    def test_the_readme_shows_the_effects(self):
+        readme = read(ROOT, "README.md")
+        self.assertIn("## Effects", readme)
+        self.assertIn("assets/effects-light.svg", readme)
+        self.assertIn("assets/effects-dark.svg", readme)
+
+
 if __name__ == "__main__":
     unittest.main()
 

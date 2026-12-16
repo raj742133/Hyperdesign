@@ -42,11 +42,13 @@
 
 <!-- Home -->
 <div data-view="home">
-  <section class="hero">
+  <section class="hero" id="hero">
+    <div class="fx-bg fx-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="fx-bg fx-grid" aria-hidden="true"><span class="fx-grid-glow"></span></div>
     <div class="wrap">
       <div class="hero-copy">
         <span class="badge primary">For shops sending 50 to 5,000 parcels a month</span>
-        <h1 class="display">Ship every order the day it comes in.</h1>
+        <h1 class="display" data-reveal data-highlight="every order">Ship every order the day it comes in.</h1>
         <p class="lead muted">Waybill pulls in your orders, picks the cheapest carrier that still arrives on time, and prints the labels in one go. Returns and tracking handle themselves.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#pricing">Start free <svg class="icon"><use href="#i-arrow-right"/></svg></a>
@@ -54,7 +56,7 @@
         </div>
         <p class="caption subtle">Free for your first 100 labels. No card needed.</p>
       </div>
-      <div class="hero-art" aria-label="A preview of the Waybill dashboard">
+      <div class="hero-art fx-tilt" aria-label="A preview of the Waybill dashboard">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)">
             <span class="label">Today's queue</span><span class="badge success"><svg class="icon" style="width:12px;height:12px"><use href="#i-check"/></svg>All on time</span>
@@ -68,6 +70,21 @@
           <button class="btn btn-primary" data-toast="Printed 24 labels. Pickup booked for 4 PM."><svg class="icon"><use href="#i-printer"/></svg>Print 24 labels</button>
         </div>
         <div class="toast float" role="presentation"><span class="dot"></span><span><strong>Return received</strong><br><span class="muted">Order 4471, refund sent</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos" aria-label="Shops that ship with Waybill">
+    <div class="wrap">
+      <p class="caption subtle">Shops that ship with Waybill (made-up names)</p>
+      <div class="marquee" id="logos">
+        <div class="marquee-view">
+          <div class="marquee-track">
+            <ul class="marquee-row"><li>Northwind Tea</li><li>Field &amp; Fern</li><li>Lumen Candles</li><li>Oakline Goods</li><li>Parcelry</li><li>Tidewater Supply</li><li>Copper Kettle</li><li>Little Loom</li></ul>
+            <ul class="marquee-row" aria-hidden="true" inert><li>Northwind Tea</li><li>Field &amp; Fern</li><li>Lumen Candles</li><li>Oakline Goods</li><li>Parcelry</li><li>Tidewater Supply</li><li>Copper Kettle</li><li>Little Loom</li></ul>
+          </div>
+        </div>
+        <button class="btn btn-ghost marquee-toggle" type="button" aria-pressed="false">Pause</button>
       </div>
     </div>
   </section>

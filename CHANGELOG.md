@@ -2,6 +2,12 @@
 
 Versions follow `skills/hyperdesign/references/guidance.md`: major when something an app relies on changes, minor when something is added, patch when a value is tuned.
 
+## 1.4.0
+
+Added
+- A documentation site in `docs/`, built with hyperdesign itself and ready for GitHub Pages: getting started, foundations with every token in light and dark, all 79 icons with search, the 9 patterns, guidance, and a page for each of the 55 React components. Each component page runs its examples live next to a snippet to copy, and lists its props (read from the TypeScript source), its type shapes and its spec. Search with ⌘K, and a theme switch.
+- `tools/build_docs.mjs` builds the site from `packages/react/src`, the references and `docs-src/demos.tsx`; `--check` fails when `docs/` is out of date. 5 more tests open every page in jsdom and check that it renders, that every link resolves, that snippets carry their imports and that search finds pages and icons.
+
 ## 1.3.0
 
 Added

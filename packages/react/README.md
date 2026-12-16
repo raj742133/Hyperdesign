@@ -79,4 +79,4 @@ Not built yet, still spec only: the wallet card stack, the success receipt and t
 npm test
 ```
 
-66 tests run the components in a simulated browser (jsdom): keyboard paths, focus return, screen-reader names, sorting, file size errors, typed dates, steps that stagger and read out where you are, a wizard that keeps answers and moves focus, live stages that announce a failure. They also check that the styles use no raw colours, that every variable is a real token, that every class a component uses has a style, and that the package ships the current `tokens.css`.
+71 tests run the components in a simulated browser (jsdom): keyboard paths, focus return, screen-reader names, sorting, file size errors, typed dates, steps that stagger and read out where you are, a wizard that keeps answers and moves focus, live stages that announce a failure. They also check that the styles use no raw colours, that every variable is a real token, that every class a component uses has a style, and that the package ships the current `tokens.css`. Five of them open every page of the docs site and check it renders and its links resolve.

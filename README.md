@@ -12,7 +12,7 @@
 <img alt="Python 3, standard library only" src="https://img.shields.io/badge/python-stdlib%20only-16161A?style=flat-square">
 <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-C9D63B?style=flat-square&labelColor=16161A">
 
-**[Flows](#flows)** · **[Components](#components)** · **[Icons](#icons)** · **[Patterns](#patterns)** · **[React](#react)** · **[Waybill](#waybill-the-sample-site)** · **[Tokens](#tokens)** · **[Start](#start)**
+**[Docs](https://raj742133.github.io/Hyperdesign/)** · **[Flows](#flows)** · **[Components](#components)** · **[Icons](#icons)** · **[Patterns](#patterns)** · **[React](#react)** · **[Waybill](#waybill-the-sample-site)** · **[Tokens](#tokens)** · **[Start](#start)**
 
 </div>
 
@@ -24,7 +24,7 @@
 <tr>
 <td align="center" width="20%"><h3>50</h3><sub>components, each with states, keys and words</sub></td>
 <td align="center" width="20%"><h3>79</h3><sub>icons at three sizes, one weight</sub></td>
-<td align="center" width="20%"><h3>55</h3><sub>React components, 66 tests</sub></td>
+<td align="center" width="20%"><h3>55</h3><sub>React components, 71 tests</sub></td>
 <td align="center" width="20%"><h3>42</h3><sub>colour roles, light and dark</sub></td>
 <td align="center" width="20%"><h3>57</h3><sub>contrast pairs checked per theme</sub></td>
 </tr>
@@ -212,6 +212,19 @@ Clone the repo and open `examples/website/index.html` in a browser. No build ste
 </picture>
 
 <p align="center"><sub>Springs compiled to CSS <code>linear()</code>, so they run without JavaScript. Reduced motion turns every move into a short fade.</sub></p>
+
+<br>
+
+## Docs
+
+**[raj742133.github.io/Hyperdesign](https://raj742133.github.io/Hyperdesign/)** is the documentation site, built with hyperdesign itself. Every component and flow runs live on its page with its variants, states, props and a snippet to copy, next to its spec. It also has getting started, the tokens in light and dark, all 79 icons with search, and the 9 patterns. Press ⌘K (Ctrl K) to search, and switch the theme from the top bar.
+
+The site is static and lives in [`docs/`](docs/). It is built from the React source, the specs and the demos in [`docs-src/`](docs-src/):
+
+```bash
+node tools/build_docs.mjs          # needs npm install in packages/react first
+node tools/build_docs.mjs --check  # fails if docs/ is out of date
+```
 
 <br>
 

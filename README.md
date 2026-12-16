@@ -45,6 +45,8 @@ Every component has its anatomy, states, motion and accessibility notes in [`com
 
 [`patterns.md`](skills/hyperdesign/references/patterns.md) shows how they combine into forms, sign-in, onboarding, search, settings and dashboards, and [`guidance.md`](skills/hyperdesign/references/guidance.md) covers interface writing, accessibility and versions. [`examples/website`](examples/website) is a whole sample site built only from the system.
 
+**React:** [`packages/react`](packages/react) has the components as an installable React library, built from the same tokens and tested in a simulated browser.
+
 <br>
 
 ## Tokens
@@ -115,6 +117,7 @@ The [Sitepeel DESIGN.md library](https://github.com/Josephbadigar/design-md) mea
 | [`components/gallery.html`](skills/hyperdesign/components/gallery.html) | Every component in every state |
 | [`scripts/ds.py`](skills/hyperdesign/scripts/ds.py) | `build`, `contrast`, `palette`, `find`, `ref`, `init` |
 | [`examples/website`](examples/website) | Waybill, a sample site built only from the system |
+| [`packages/react`](packages/react) | `@hyperdesign/react`: the components for React, with tests (`npm test`) |
 | [`tools/readme_art.py`](tools/readme_art.py) | Draws every picture on this page from the tokens |
 | [`tests/`](tests) | `python3 -m unittest discover tests` |
 

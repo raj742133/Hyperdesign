@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waybill, built with Hyperdesign</title>
+<meta name="claude:search" content="A sample website for a made-up shipping app called Waybill, built only from the Hyperdesign design system to test it. It has a landing page, a features page with live demos, a pricing page, a sign-in form and an order dashboard with charts and a table. Warm off-white or near-black ground, cobalt blue and lime accents, Geist type, light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;650&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m8 14 3.5-4 3 2.5L20 6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Waybill home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="var(--color-primary)"/><path d="M10 11h12M10 16h12M10 21h7" stroke="var(--color-on-primary)" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="21" r="2.6" fill="var(--color-accent)"/></svg>
+      Waybill
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+    <div class="top-actions">
+      <div class="seg sm hide-sm" id="theme" role="group" aria-label="Theme">
+        <span class="glide"></span>
+        <button type="button" data-v="light" aria-label="Light"><svg class="icon"><use href="#i-sun"/></svg></button>
+        <button type="button" data-v="dark" aria-label="Dark"><svg class="icon"><use href="#i-moon"/></svg></button>
+        <button type="button" data-v="system" aria-label="System"><svg class="icon"><use href="#i-screen"/></svg></button>
+      </div>
+      <a class="btn btn-ghost hide-sm" href="#sign-in">Sign in</a>
+      <a class="btn btn-primary hide-sm" href="#pricing">Start free</a>
+      <button class="btn btn-secondary icon-btn menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="view">
+
+<!-- Home -->
+<div data-view="home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="badge primary">For shops sending 50 to 5,000 parcels a month</span>
+        <h1 class="display">Ship every order the day it comes in.</h1>
+        <p class="lead muted">Waybill pulls in your orders, picks the cheapest carrier that still arrives on time, and prints the labels in one go. Returns and tracking handle themselves.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#pricing">Start free <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-secondary btn-lg" href="#dashboard">See the dashboard</a>
+        </div>
+        <p class="caption subtle">Free for your first 100 labels. No card needed.</p>
+      </div>
+      <div class="hero-art" aria-label="A preview of the Waybill dashboard">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)">
+            <span class="label">Today's queue</span><span class="badge success"><svg class="icon" style="width:12px;height:12px"><use href="#i-check"/></svg>All on time</span>
+          </div>
+          <div class="stats4" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="stat"><span class="caption muted">To ship</span><span class="n num" style="font-size:var(--text-h3-size)">142</span></div>
+            <div class="stat"><span class="caption muted">Printed</span><span class="n num" style="font-size:var(--text-h3-size)">118</span></div>
+            <div class="stat"><span class="caption muted">Saved</span><span class="n num" style="font-size:var(--text-h3-size)">$212</span></div>
+          </div>
+          <div id="hero-rows" style="display:grid;gap:var(--space-2)"></div>
+          <button class="btn btn-primary" data-toast="Printed 24 labels. Pickup booked for 4 PM."><svg class="icon"><use href="#i-print"/></svg>Print 24 labels</button>
+        </div>
+        <div class="toast float" role="presentation"><span class="dot"></span><span><strong>Return received</strong><br><span class="muted">Order 4471, refund sent</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sunken">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">From checkout to doorstep in four steps</h2>
+        <p class="lead muted">Each step runs on its own once you've set it up. You step in only when something needs a decision.</p>
+      </div>
+      <ol class="steps" id="how"></ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">The parts of shipping nobody wants to do</h2>
+      </div>
+      <div class="grid3" id="feature-cards"></div>
+    </div>
+  </section>
+
+  <section class="band blue">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:var(--space-10)">
+        <h2 class="h2">What a month on Waybill looks like</h2>
+        <p class="muted">Sample figures for a shop sending about 1,800 parcels a month.</p>
+      </div>
+      <div class="stats4" id="band-stats"></div>
+    </div>
+  </section>
+
+  <section class="band lime">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:center;justify-content:space-between">
+      <h2 class="h2" style="max-width:32rem">Your first 100 labels are on us.</h2>
+      <a class="btn btn-lg" style="background:var(--color-text);color:var(--color-background)" href="#sign-in">Create your account <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</div>
+
+<!-- Features -->
+<div data-view="features" hidden>
+  <div class="wrap page-head">
+    <h1 class="h1">Everything after the order button</h1>
+    <p class="lead muted">Try each part below. These are the real controls, filled with sample orders.</p>
+    <div class="seg" role="tablist" id="ftabs" aria-label="Features">
+      <span class="glide"></span>
+      <button role="tab" id="t-labels" aria-controls="p-labels" aria-selected="true">Labels</button>
+      <button role="tab" id="t-returns" aria-controls="p-returns" aria-selected="false" tabindex="-1">Returns</button>
+      <button role="tab" id="t-tracking" aria-controls="p-tracking" aria-selected="false" tabindex="-1">Tracking</button>
+    </div>
+  </div>
+  <section class="band" style="padding-top:var(--space-6)">
+    <div class="wrap">
+      <div role="tabpanel" id="p-labels" aria-labelledby="t-labels" class="panel split">
+        <div style="display:grid;gap:var(--space-4)">
+          <h2 class="h3">Pick a rate and print</h2>
+          <p class="muted">Waybill quotes every carrier you've connected and marks the cheapest one that still meets the delivery date you promised at checkout.</p>
+          <p class="small subtle">Voiding a label is a hold, not a dialog: keep pressing until the fill reaches the end.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-3)">
+            <button class="btn btn-primary" id="buy-label"><svg class="icon"><use href="#i-print"/></svg><span>Buy and print</span></button>
+            <button class="btn btn-danger hold" id="void" aria-describedby="void-hint"><span>Hold to void last label</span></button>
+            <span id="void-hint" class="sr">Hold for a second to void</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;gap:var(--space-3);align-items:baseline;flex-wrap:wrap">
+            <span class="label">Order 4482 · 1.2 kg · Leeds to Bristol</span><span class="caption subtle">Deliver by Thu</span>
+          </div>
+          <fieldset class="rates" id="rates" style="border:0;padding:0;margin:0"><legend class="sr">Carrier rate</legend></fieldset>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-returns" aria-labelledby="t-returns" class="panel split" hidden>
+        <div style="display:grid;gap:var(--space-4)">
+          <h2 class="h3">Returns your customers can start themselves</h2>
+          <p class="muted">Customers enter their order number and email on your returns page. Waybill checks your rules, makes the return label and tells you when the parcel is back.</p>
+          <label class="check" style="gap:var(--space-4)"><input type="checkbox" role="switch" class="switch" checked> Refund as soon as the carrier scans the return</label>
+          <label class="check" style="gap:var(--space-4)"><input type="checkbox" role="switch" class="switch"> Offer store credit first</label>
+        </div>
+        <form class="card" id="return-form" novalidate>
+          <h3 class="h4">Start a return</h3>
+          <div class="field">
+            <label for="r-order">Order number</label>
+            <input class="input" id="r-order" inputmode="numeric" autocomplete="off" placeholder="4471" aria-describedby="r-order-msg">
+            <span class="hint" id="r-order-msg">Four digits, on your receipt</span>
+          </div>
+          <div class="field">
+            <label for="r-email">Email used at checkout</label>
+            <input class="input" id="r-email" type="email" autocomplete="off" aria-describedby="r-email-msg">
+            <span class="hint" id="r-email-msg">We'll send the return label here</span>
+          </div>
+          <div class="field">
+            <label for="r-why">Reason</label>
+            <select class="input" id="r-why"><option>Too small</option><option>Too big</option><option>Arrived damaged</option><option>Changed my mind</option></select>
+          </div>
+          <button class="btn btn-primary" type="submit">Get return label</button>
+        </form>
+      </div>
+
+      <div role="tabpanel" id="p-tracking" aria-labelledby="t-tracking" class="panel split" hidden>
+        <div style="display:grid;gap:var(--space-4)">
+          <h2 class="h3">One tracking page, every carrier</h2>
+          <p class="muted">Your customers see one page in your colours, whichever carrier took the parcel. Fewer "where is my order" emails reach you.</p>
+          <button class="btn btn-secondary" id="advance" style="justify-self:start">Move parcel forward</button>
+        </div>
+        <div class="card" style="gap:var(--space-6)">
+          <div style="display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap"><span class="label">Order 4479 to Priya, Bristol</span><span class="badge info" id="track-badge">In transit</span></div>
+          <ol class="steps" id="track"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Pricing -->
+<div data-view="pricing" hidden>
+  <div class="wrap page-head" style="justify-items:center;text-align:center">
+    <h1 class="h1">Pay for labels, not seats</h1>
+    <p class="lead muted">Every plan includes every carrier, returns and tracking. Plans differ in how many labels you print.</p>
+    <div class="seg" id="billing" role="group" aria-label="Billing period">
+      <span class="glide"></span>
+      <button type="button" data-v="m" aria-pressed="true">Monthly</button>
+      <button type="button" data-v="y" aria-pressed="false">Yearly <span class="badge accent" style="margin-inline-start:var(--space-1)">2 months free</span></button>
+    </div>
+  </div>
+  <section class="band" style="padding-top:var(--space-4)">
+    <div class="wrap" style="display:grid;gap:var(--space-20)">
+      <div class="plans" id="plans"></div>
+      <div style="display:grid;gap:var(--space-6)">
+        <h2 class="h3">Compare plans</h2>
+        <div class="table-wrap"><table class="cmp stack" id="cmp"></table></div>
+      </div>
+      <div style="display:grid;gap:var(--space-4)">
+        <h2 class="h3">Questions</h2>
+        <div class="faq" id="faq"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Sign in -->
+<div data-view="sign-in" hidden>
+  <div class="auth">
+    <div class="auth-side">
+      <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="var(--color-on-primary)"/><path d="M10 11h12M10 16h12M10 21h7" stroke="var(--color-primary)" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="21" r="2.6" fill="var(--color-accent)"/></svg>
+      <div style="display:grid;gap:var(--space-4)">
+        <p class="h2">142 orders waiting. Labels ready in one click.</p>
+        <p class="muted">Sign in to see today's queue.</p>
+      </div>
+      <p class="caption muted">Sample shop shown in the dashboard.</p>
+    </div>
+    <div class="auth-form">
+      <form id="signin" novalidate>
+        <div style="display:grid;gap:var(--space-2)">
+          <h1 class="h2">Sign in</h1>
+          <p class="muted small">New to Waybill? <a href="#pricing">Start free</a></p>
+        </div>
+        <div class="banner danger" id="signin-err" role="alert" hidden><svg class="icon"><use href="#i-alert"/></svg><span>That email and password don't match. Check for a typo, or reset your password.</span></div>
+        <div class="field">
+          <label for="s-email">Email</label>
+          <input class="input" id="s-email" type="email" autocomplete="off" aria-describedby="s-email-msg">
+          <span class="hint" id="s-email-msg">Any email works in this sample</span>
+        </div>
+        <div class="field">
+          <label for="s-pass">Password</label>
+          <input class="input" id="s-pass" type="password" autocomplete="off" aria-describedby="s-pass-msg">
+          <span class="hint" id="s-pass-msg">8 characters or more</span>
+        </div>
+        <label class="check small"><input type="checkbox" checked> Keep me signed in on this device</label>
+        <button class="btn btn-primary btn-lg" type="submit" id="s-go">Sign in</button>
+        <div class="divider">or</div>
+        <button class="btn btn-secondary btn-lg" type="button" id="s-demo">Open the sample shop</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div data-view="dashboard" hidden>
+  <div class="app">
+    <aside class="side" aria-label="Dashboard">
+      <button data-tab="overview" aria-current="page"><svg class="icon"><use href="#i-chart"/></svg>Overview</button>
+      <button data-tab="orders"><svg class="icon"><use href="#i-list"/></svg>Orders<span class="badge neutral count num">142</span></button>
+      <button data-tab="returns"><svg class="icon"><use href="#i-return"/></svg>Returns</button>
+      <button data-tab="settings"><svg class="icon"><use href="#i-gear"/></svg>Settings</button>
+    </aside>
+    <div class="main" id="dash"></div>
+  </div>
+  <nav class="tabbar" aria-label="Dashboard">
+    <button data-tab="overview" aria-current="page"><svg class="icon"><use href="#i-chart"/></svg>Overview</button>
+    <button data-tab="orders"><svg class="icon"><use href="#i-list"/></svg>Orders</button>
+    <button data-tab="returns"><svg class="icon"><use href="#i-return"/></svg>Returns</button>
+    <button data-tab="settings"><svg class="icon"><use href="#i-gear"/></svg>Settings</button>
+  </nav>
+</div>
+
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <div class="about" style="display:grid;gap:var(--space-3);align-content:start">
+      <a class="brand" href="#home">Waybill</a>
+      <p class="small muted" style="max-width:22rem">A sample site. Waybill is made up; every screen is built only from Hyperdesign's tokens and component specs to test the system.</p>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#dashboard">Dashboard</a></li></ul></div>
+    <div><h4>Account</h4><ul><li><a href="#sign-in">Sign in</a></li><li><a href="#pricing">Start free</a></li></ul></div>
+    <div><h4>Built with</h4><ul><li><a href="https://github.com/raj742133/Hyperdesign">Hyperdesign</a></li><li><span class="muted small">Geist type</span></li></ul></div>
+  </div>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="sheet-root"></div>
+<script src="app.js"></script>
+</body>
+</html>

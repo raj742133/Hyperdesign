@@ -178,5 +178,35 @@ class Wiring(unittest.TestCase):
                     self.assertNotIn("ui ux pro max", text.replace("ui ux pro max is not used anywhere", ""), name)
 
 
+class Example(unittest.TestCase):
+    SITE = os.path.join(ROOT, "examples", "website")
+
+    def test_the_sample_site_ships_the_current_tokens(self):
+        self.assertEqual(read(self.SITE, "tokens.css"), read(DS, "tokens", "tokens.css"),
+                         "copy skills/hyperdesign/tokens/tokens.css to examples/website/")
+
+    def test_the_sample_site_uses_no_raw_colours(self):
+        css = read(self.SITE, "site.css")
+        self.assertEqual(re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(", css), [])
+        tokens = read(DS, "tokens", "tokens.css")
+        for used in set(re.findall(r"var\((--[a-z0-9_-]+)\)", css)):
+            self.assertIn(used + ":", tokens, used)
+        for name in ("index.html", "app.js"):
+            text = read(self.SITE, name)
+            self.assertEqual(re.findall(r"(?<![&\w])#[0-9a-fA-F]{6}\b", text), [], name)
+
+    def test_the_sample_site_loads_the_fonts_before_the_tokens(self):
+        html = read(self.SITE, "index.html")
+        self.assertLess(html.index("fonts.googleapis.com/css2?family=Geist"), html.index('href="tokens.css"'))
+
+
+    def test_the_phone_menu_button_sits_at_the_right_edge(self):
+        css = read(self.SITE, "site.css")
+        block = css[css.index("@media (max-width: 860px)"):]
+        block = block[:block.index("\n}\n")]
+        # The links are hidden on phones, so the actions group has to push itself right.
+        self.assertRegex(block, r"\.top-actions\s*\{[^}]*margin-inline-start:\s*auto")
+
+
 if __name__ == "__main__":
     unittest.main()

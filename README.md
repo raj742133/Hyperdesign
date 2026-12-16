@@ -24,7 +24,7 @@
 <tr>
 <td align="center" width="20%"><h3>50</h3><sub>components, each with states, keys and words</sub></td>
 <td align="center" width="20%"><h3>79</h3><sub>icons at three sizes, one weight</sub></td>
-<td align="center" width="20%"><h3>55</h3><sub>React components, 71 tests</sub></td>
+<td align="center" width="20%"><h3>55</h3><sub>React components, 72 tests</sub></td>
 <td align="center" width="20%"><h3>42</h3><sub>colour roles, light and dark</sub></td>
 <td align="center" width="20%"><h3>57</h3><sub>contrast pairs checked per theme</sub></td>
 </tr>

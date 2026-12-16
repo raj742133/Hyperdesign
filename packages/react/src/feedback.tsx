@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button, IconButton, SegmentedControl } from "./controls.js";
+import { TONE_ICON } from "./content.js";
+import { Icon } from "./icon.js";
 import { cx } from "./utils.js";
 
 /* ------------------------------------------------------------------- Toast */
@@ -75,6 +77,7 @@ function Toast({ toast, onDone }: { toast: ToastEntry; onDone: () => void }) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
+      {toast.tone && <Icon name={TONE_ICON[toast.tone]} className="hd-toast-icon" />}
       <span>{toast.message}</span>
       {toast.action && (
         <Button
@@ -89,7 +92,7 @@ function Toast({ toast, onDone }: { toast: ToastEntry; onDone: () => void }) {
         </Button>
       )}
       <IconButton label="Dismiss" size="sm" onClick={onDone}>
-        <span aria-hidden="true">×</span>
+        <Icon name="x" size="sm" />
       </IconButton>
     </div>
   );

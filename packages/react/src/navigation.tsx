@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { IconButton, type NavItem } from "./controls.js";
+import { Icon } from "./icon.js";
 import { Drawer } from "./overlays.js";
 import { cx } from "./utils.js";
 
@@ -65,11 +66,7 @@ export function TopBar({ brand, links = [], actions, menuExtras, className }: To
 }
 
 function MenuIcon() {
-  return (
-    <svg className="hd-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
-  );
+  return <Icon name="menu" />;
 }
 
 /* ------------------------------------------------------------------ Sidebar */
@@ -126,7 +123,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
               {last ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}
               {!last && (
                 <span className="hd-crumbs-sep" aria-hidden="true">
-                  ›
+                  <Icon name="chevron-right" size="sm" />
                 </span>
               )}
             </li>

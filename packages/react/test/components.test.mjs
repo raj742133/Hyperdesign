@@ -31,7 +31,7 @@ describe("package", () => {
   test("every class the components use has a style", () => {
     const css = read(pkg, "src/styles.css");
     const notClasses = new Set(["hd-theme", "hd-hold-duration", "hd-file", "hd-delay", "hd-i", "hd-value", "hd-size"]);
-    for (const file of ["controls", "navigation", "overlays", "content", "feedback", "dates", "steps", "flows"]) {
+    for (const file of ["controls", "navigation", "overlays", "content", "feedback", "dates", "steps", "flows", "icon"]) {
       const js = read(pkg, `dist/${file}.js`);
       for (const [cls] of js.matchAll(/(?<![-\w])hd-[a-z0-9]+(?:-[a-z0-9]+)*/g)) {
         if (notClasses.has(cls)) continue;

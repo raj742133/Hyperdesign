@@ -928,6 +928,44 @@ def catalog(c, theme):
     return p.svg(1280, Y0 + 4 * H + 3 * G + 48, "hyperdesign components: navigation, overlays, dates and content, %s theme" % theme)
 
 
+# ---------------------------------------------------------------------------- Icons
+def icons_sheet(c, theme):
+    import json as _json
+    with open(os.path.join(os.path.dirname(ASSETS), "skills", "hyperdesign", "icons", "icons.json"), encoding="utf-8") as f:
+        data = _json.load(f)
+    p = Pen(c)
+    T, M, S, B = p.col("text"), p.col("text-muted"), p.col("text-subtle"), p.col("border")
+
+    def glyph(name, x, y, px, stroke, color):
+        k = px / 24.0
+        inner = "".join("<%s %s/>" % (tag, " ".join('%s="%s"' % kv for kv in attrs.items())) for tag, attrs in data["icons"][name])
+        p.raw('<g transform="translate(%g %g) scale(%g)" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round">%s</g>'
+              % (x, y, k, color, stroke, inner))
+
+    n = len(data["icons"])
+    p.text(48, 58, "ICONS, NEW IN 1.3.0", 12.5, S, 500, MONO, track=1.4)
+    p.text(48, 96, "%d icons, one weight at three sizes" % n, 28, T, 650, track=-0.6)
+    p.text(48, 124, "Lucide shapes on a 24 grid. Smaller sizes get a heavier stroke, so all three read the same.", 14, M)
+    sx = 900
+    for label, px, stroke in (("sm 16", 16, "2"), ("md 20", 20, "1.75"), ("lg 24", 24, "1.5")):
+        glyph("truck", sx, 84 - px / 2.0, px, stroke, T)
+        p.text(sx + px / 2.0, 118, label, 11, S, 400, MONO, "middle")
+        sx += 96
+    p.rect(48, 148, 1184, 1, B)
+    cols, cw, rh = 11, 1184 / 11.0, 84
+    y = 186
+    for group, names in data["groups"].items():
+        p.text(48, y, group.upper(), 11, S, 500, MONO, track=1.2)
+        y += 20
+        for i, name in enumerate(names):
+            cx = 48 + (i % cols) * cw + cw / 2
+            cy = y + (i // cols) * rh
+            glyph(name, cx - 14, cy, 28, "1.6", T)
+            p.text(cx, cy + 52, name, 9.5, M, 400, MONO, "middle")
+        y += ((len(names) - 1) // cols + 1) * rh + 22
+    return p.svg(1280, int(y + 14), "hyperdesign icon set, %d icons, %s theme" % (n, theme))
+
+
 def render():
     tok = ds.load()
     n = len(ds.measure(tok["color"]["light"]))
@@ -941,6 +979,7 @@ def render():
         files["motion-%s.svg" % theme] = motion(c, theme, tok)
         files["flows-%s.svg" % theme] = flows(c, theme, tok)
         files["catalog-%s.svg" % theme] = catalog(c, theme)
+        files["icons-%s.svg" % theme] = icons_sheet(c, theme)
     return files
 
 

@@ -2,6 +2,14 @@
 
 Versions follow `skills/hyperdesign/references/guidance.md`: major when something an app relies on changes, minor when something is added, patch when a value is tuned.
 
+## Unreleased
+
+Added
+- `packages/react`: `@hyperdesign/react` 0.1.0, the components as a React library built only from the tokens, with 46 tests run in jsdom. Not published to npm.
+
+Fixed
+- Top bar spec and Waybill: on phones the menu button stays at the right edge instead of sitting next to the brand.
+
 ## 1.1.0
 
 Added

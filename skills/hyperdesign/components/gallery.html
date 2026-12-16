@@ -97,6 +97,97 @@
   .done .dot { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
   [aria-current] .dot { border-color: var(--color-focus); color: var(--color-text); }
 
+  /* Checkbox and radio */
+  .check { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--touch-target); cursor: pointer; }
+  .check input { appearance: none; margin: 0; width: 20px; height: 20px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); display: grid; place-items: center; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out); }
+  .check input[type="radio"] { border-radius: 50%; }
+  .check input::after { content: ""; width: 10px; height: 6px; border: 2px solid var(--color-on-primary); border-top: 0; border-right: 0; rotate: -45deg; translate: 0 -1px; scale: 0; transition: scale var(--duration-fast) var(--ease-spring-snappy); }
+  .check input[type="radio"]::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--color-on-primary); rotate: 0deg; translate: 0; }
+  .check input:checked { background: var(--color-primary); border-color: var(--color-primary); }
+  .check input:checked::after { scale: 1; }
+  .check input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Slider, progress, file upload */
+  .slider { position: relative; height: 20px; max-width: 22rem; }
+  .slider .track { position: absolute; top: 8px; left: 0; right: 0; height: 4px; border-radius: var(--radius-pill); background: var(--color-border-strong); }
+  .slider .fill { position: absolute; top: 8px; left: 0; height: 4px; border-radius: var(--radius-pill); background: var(--color-primary); }
+  .slider .thumb { position: absolute; top: 0; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--color-surface); box-shadow: var(--shadow-2); border: 1px solid var(--color-border); }
+  .bar { height: 8px; border-radius: var(--radius-pill); background: var(--color-surface-sunken); overflow: hidden; max-width: 22rem; }
+  .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--color-primary); }
+  .drop { display: grid; gap: var(--space-1); justify-items: center; text-align: center; padding: var(--space-6); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-lg); background: var(--color-surface-sunken); max-width: 26rem; }
+  .drop.over { border-color: var(--color-primary); background: var(--color-primary-tint); }
+  .file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); align-items: center; max-width: 26rem; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--text-body-sm-size); }
+  .file .bar { grid-column: 1 / -1; height: 4px; }
+
+  /* Navigation */
+  .topbar { display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-4); min-height: 56px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-background); }
+  .topbar .links { display: flex; gap: var(--space-1); margin-inline-end: auto; }
+  .topbar .links a, .side a { color: var(--color-text-muted); text-decoration: none; font-size: var(--text-label-size); font-weight: var(--weight-medium); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+  .topbar .links a[aria-current] { color: var(--color-text); }
+  .side { display: grid; gap: var(--space-1); max-width: 15rem; padding: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+  .side a { display: flex; justify-content: space-between; min-height: 40px; align-items: center; border-radius: var(--radius-md); }
+  .side a[aria-current] { background: var(--color-primary-tint); color: var(--color-primary-text); }
+  .crumbs { display: flex; gap: var(--space-2); align-items: center; font-size: var(--text-body-sm-size); color: var(--color-text-subtle); }
+  .crumbs a { color: var(--color-text-muted); }
+  .pages { display: flex; gap: var(--space-1); align-items: center; flex-wrap: wrap; }
+  .pages a { min-width: 36px; min-height: 36px; display: grid; place-items: center; border-radius: var(--radius-md); color: var(--color-text-muted); text-decoration: none; font-size: var(--text-label-size); font-variant-numeric: tabular-nums; }
+  .pages a[aria-current] { background: var(--color-primary-tint); color: var(--color-primary-text); font-weight: var(--weight-medium); }
+  .foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-body-sm-size); }
+  .foot b { display: block; font-size: var(--text-caption-size); color: var(--color-text-subtle); font-weight: var(--weight-medium); margin-bottom: var(--space-1); }
+  .foot a { display: block; color: var(--color-text-muted); text-decoration: none; }
+
+  /* Overlays */
+  .menu { display: grid; padding: var(--space-1); width: 14rem; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-3); }
+  .menu div { display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-body-sm-size); }
+  .menu .on { background: var(--color-surface-sunken); }
+  .menu hr { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-1) 0; width: 100%; }
+  .menu .danger { color: var(--color-danger-text); }
+  kbd { font-family: var(--font-mono); font-size: var(--text-caption-size); padding: 1px var(--space-1); border-radius: var(--radius-sm); background: var(--color-surface-sunken); border: 1px solid var(--color-border); color: var(--color-text-subtle); }
+  .tip { display: inline-block; background: var(--color-text); color: var(--color-background); font-size: var(--text-caption-size); font-weight: var(--weight-medium); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); }
+  .pop, .drawer, .palette { background: var(--color-surface-raised); border: 1px solid var(--color-border); box-shadow: var(--shadow-3); }
+  .pop { border-radius: var(--radius-lg); padding: var(--space-4); display: grid; gap: var(--space-3); max-width: 18rem; }
+  .drawer { border-radius: var(--radius-lg) 0 0 var(--radius-lg); display: grid; grid-template-rows: auto 1fr auto; max-width: 22rem; margin-inline-start: auto; min-height: 14rem; }
+  .drawer > * { padding: var(--space-4); }
+  .drawer > :first-child, .drawer > :last-child { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+  .drawer > :first-child { border-bottom: 1px solid var(--color-border); }
+  .drawer > :last-child { border-top: 1px solid var(--color-border); justify-content: end; }
+  .palette { border-radius: var(--radius-lg); max-width: 30rem; overflow: hidden; }
+  .palette input { width: 100%; border: 0; border-bottom: 1px solid var(--color-border); background: transparent; color: var(--color-text); font: inherit; padding: var(--space-4); outline: none; }
+  .palette .grp { padding: var(--space-2); display: grid; }
+  .palette .grp b { font-size: var(--text-caption-size); color: var(--color-text-subtle); font-weight: var(--weight-medium); padding: var(--space-1) var(--space-2); }
+  .palette .item { display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-body-sm-size); }
+  .palette .item.on { background: var(--color-surface-sunken); }
+
+  /* Content */
+  .av { width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--color-primary-tint); color: var(--color-primary-text); font-size: var(--text-caption-size); font-weight: var(--weight-bold); position: relative; box-shadow: 0 0 0 2px var(--color-background); }
+  .av.sm { width: 24px; height: 24px; font-size: 10px; } .av.lg { width: 40px; height: 40px; font-size: var(--text-label-size); }
+  .av.on::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-success); box-shadow: 0 0 0 2px var(--color-surface); }
+  .avs { display: flex; } .avs .av + .av { margin-inline-start: -8px; }
+  .acc details { border-bottom: 1px solid var(--color-border); max-width: 30rem; }
+  .acc summary { min-height: 44px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; font-weight: var(--weight-medium); }
+  .acc summary::after { content: "+"; color: var(--color-text-subtle); transition: rotate var(--duration-base) var(--ease-spring-snappy); }
+  .acc details[open] summary::after { rotate: 45deg; }
+  .acc p { margin: 0 0 var(--space-3); color: var(--color-text-muted); }
+  .plan { max-width: 16rem; }
+  .plan.pick { border: 2px solid var(--color-primary); box-shadow: var(--shadow-2); }
+  .plan .price { font-family: var(--font-display); font-size: var(--text-h1-size); line-height: 1; font-weight: var(--weight-bold); letter-spacing: var(--text-h1-tracking); }
+  .chip { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--color-border-strong); font-size: var(--text-label-size); background: var(--color-surface); color: var(--color-text); }
+  .chip[aria-pressed="true"] { background: var(--color-primary-tint); color: var(--color-primary-text); border-color: transparent; }
+  .chip .x { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: var(--color-text-subtle); }
+  .band { background: var(--color-primary); color: var(--color-on-primary); border-radius: var(--radius-lg); padding: var(--space-6); display: grid; gap: var(--space-1); }
+  .band .sub { color: var(--color-on-primary-muted); }
+  .series { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: end; height: 72px; }
+  .series span { width: 28px; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+
+  /* Date picker */
+  .cal { display: grid; grid-template-columns: repeat(7, 36px); gap: 2px; padding: var(--space-3); background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-3); justify-self: start; font-size: var(--text-body-sm-size); font-variant-numeric: tabular-nums; }
+  .cal b { grid-column: 1 / -1; font-weight: var(--weight-medium); padding: var(--space-1) var(--space-2) var(--space-2); }
+  .cal span { height: 36px; display: grid; place-items: center; border-radius: var(--radius-md); }
+  .cal .h { color: var(--color-text-subtle); font-size: var(--text-caption-size); }
+  .cal .today { box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+  .cal .in { background: var(--color-primary-tint); color: var(--color-primary-text); border-radius: 0; }
+  .cal .pick { background: var(--color-primary); color: var(--color-on-primary); }
+
   @media (max-width: 640px) { .tabs { max-width: 100%; overflow-x: auto; } }
 </style>
 </head>
@@ -172,6 +263,62 @@
   <section class="stack" aria-label="Progress">
     <h2 class="t-label">Connected progress</h2>
     <ol class="steps"><li class="done"><span class="dot">&#10003;</span>Research</li><li class="done"><span class="dot">&#10003;</span>Plan</li><li aria-current="step"><span class="dot">3</span>Design</li><li><span class="dot">4</span>Build</li></ol>
+  </section>
+  <section class="stack" aria-label="Checkbox and radio">
+    <h2 class="t-label">Checkbox and radio</h2>
+    <div class="row"><label class="check"><input type="checkbox" checked> Checked</label><label class="check"><input type="checkbox"> Unchecked</label><label class="check"><input type="checkbox" disabled> Disabled</label></div>
+    <div class="row" role="radiogroup" aria-label="Plan"><label class="check"><input type="radio" name="r" checked> Monthly</label><label class="check"><input type="radio" name="r"> Yearly</label></div>
+  </section>
+
+  <section class="stack" aria-label="Slider, progress bar, file upload">
+    <h2 class="t-label">Slider, progress bar, file upload</h2>
+    <div class="field"><span class="t-label">Reminder lead time <span style="color:var(--color-text-subtle)">40 minutes</span></span><div class="slider" role="slider" aria-valuenow="40" aria-valuemin="0" aria-valuemax="120" aria-valuetext="40 minutes" tabindex="0"><span class="track"></span><span class="fill" style="width:33%"></span><span class="thumb" style="left:33%"></span></div></div>
+    <div class="field"><span class="t-label">3 of 5 steps</span><div class="bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span style="width:60%"></span></div></div>
+    <div class="drop" role="button" tabindex="0"><strong class="t-label">Drop files or choose</strong><span class="t-caption" style="color:var(--color-text-subtle)">PNG or PDF, up to 10 MB each</span></div>
+    <div class="drop over"><strong class="t-label">Drop to upload</strong></div>
+    <div class="file"><span>invoice-march.pdf <span style="color:var(--color-text-subtle)">2.1 MB</span></span><button class="btn btn-ghost" aria-label="Remove invoice-march.pdf">&#10005;</button><div class="bar"><span style="width:70%"></span></div></div>
+    <div class="file"><span>scan.png <span class="err" style="display:block">This file is 12 MB; the limit is 10 MB</span></span><button class="btn btn-ghost" aria-label="Remove scan.png">&#10005;</button></div>
+  </section>
+
+  <section class="stack" aria-label="Navigation">
+    <h2 class="t-label">Top bar, sidebar, breadcrumbs, pagination, footer</h2>
+    <div class="topbar"><strong>Acme</strong><nav class="links"><a href="#" aria-current="page">Projects</a><a href="#">Docs</a><a href="#">Pricing</a></nav><button class="btn btn-primary">Start free</button></div>
+    <nav class="side"><a href="#" aria-current="page">Overview</a><a href="#">Orders <span class="badge primary">142</span></a><a href="#">Returns</a><a href="#">Settings</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#">Projects</a><span aria-hidden="true">&#8250;</span><a href="#">Website</a><span aria-hidden="true">&#8250;</span><span aria-current="page" style="color:var(--color-text)">Design</span></nav>
+    <nav class="pages" aria-label="Pages"><a href="#">&#8249; Previous</a><a href="#">1</a><a href="#" aria-current="page">2</a><a href="#">3</a><span style="color:var(--color-text-subtle)">&#8230;</span><a href="#">16</a><a href="#">Next &#8250;</a><span class="t-caption" style="color:var(--color-text-subtle)">21 to 40 of 312</span></nav>
+    <footer class="foot"><div><b>Product</b><a href="#">Features</a><a href="#">Pricing</a></div><div><b>Company</b><a href="#">About</a><a href="#">Careers</a></div><div><b>Help</b><a href="#">Docs</a><a href="#">Contact</a></div></footer>
+  </section>
+
+  <section class="stack" aria-label="Overlays">
+    <h2 class="t-label">Dropdown menu, tooltip, popover, drawer, command palette</h2>
+    <div class="row" style="align-items:start">
+      <div class="menu" role="menu"><div role="menuitem">Rename <kbd>R</kbd></div><div role="menuitem" class="on">Duplicate <kbd>D</kbd></div><div role="menuitem">Move to&#8230;</div><hr><div role="menuitem" class="danger">Delete</div></div>
+      <div class="stack" style="gap:var(--space-2)"><span class="tip" role="tooltip">Copy link <kbd style="background:transparent;color:inherit;border-color:currentColor">&#8984;C</kbd></span><button class="btn btn-secondary" aria-label="Copy link">&#128279;</button></div>
+      <div class="pop" role="dialog" aria-label="Rename"><strong class="t-label">Rename project</strong><input class="input" value="Website"><div class="row" style="justify-content:end"><button class="btn btn-ghost">Cancel</button><button class="btn btn-primary">Save</button></div></div>
+    </div>
+    <aside class="drawer" aria-label="Order 4482"><div><strong>Order 4482</strong><button class="btn btn-ghost" aria-label="Close">&#10005;</button></div><div class="t-body-sm" style="color:var(--color-text-muted)">2 items to Leeds. Royal Mail Tracked 48, arrives Wednesday.</div><div><button class="btn btn-secondary">Edit</button><button class="btn btn-primary">Print label</button></div></aside>
+    <div class="palette" role="dialog" aria-label="Command palette"><input value="inv" aria-label="Search"><div class="grp"><b>Pages</b><div class="item on">Invoices <kbd>G I</kbd></div><div class="item">Inventory</div></div><div class="grp"><b>Actions</b><div class="item">Invite a teammate <kbd>&#8984;&#8679;I</kbd></div></div></div>
+  </section>
+
+  <section class="stack" aria-label="Avatar, accordion, chip, pricing card">
+    <h2 class="t-label">Avatar, chip, accordion, pricing card</h2>
+    <div class="row"><span class="av sm" aria-label="Ada Lovelace">AL</span><span class="av on" aria-label="Grace Hopper, online">GH</span><span class="av lg" aria-label="Alan Turing">AT</span><span class="avs"><span class="av">AL</span><span class="av">GH</span><span class="av">AT</span><span class="av" style="background:var(--color-surface-sunken);color:var(--color-text-muted)">+3</span></span></div>
+    <div class="row"><button class="chip" aria-pressed="true">&#10003; In stock</button><button class="chip" aria-pressed="false">On sale</button><span class="chip">Paris<button class="chip x" aria-label="Remove Paris" style="min-height:0;padding:0;border:0">&#10005;</button></span></div>
+    <div class="acc"><details open><summary>Can I change plans later?</summary><p>Yes, at any time. Moving up takes effect at once.</p></details><details><summary>What counts as a label?</summary><p>Any shipping or return label you print.</p></details></div>
+    <div class="row" style="align-items:stretch"><div class="card plan"><strong>Starter</strong><span class="price">$0</span><span class="t-body-sm" style="color:var(--color-text-muted)">For trying it out</span><button class="btn btn-secondary">Start free</button></div><div class="card plan pick"><span class="badge primary" style="justify-self:start">Most pick this</span><strong>Shop</strong><span class="price">$29</span><span class="t-body-sm" style="color:var(--color-text-muted)">Up to 2,000 a month</span><button class="btn btn-primary">Start trial</button></div></div>
+  </section>
+
+  <section class="stack" aria-label="Band and chart series">
+    <h2 class="t-label">Band, chart series, keyboard key</h2>
+    <div class="band"><strong class="t-h4">Your first 100 labels are free</strong><span class="sub t-body-sm">Secondary text uses on-primary-muted.</span></div>
+    <div class="series" aria-label="Chart series 1 to 5"><span style="height:100%;background:var(--color-chart-1)"></span><span style="height:80%;background:var(--color-chart-2)"></span><span style="height:64%;background:var(--color-chart-3)"></span><span style="height:48%;background:var(--color-chart-4)"></span><span style="height:36%;background:var(--color-chart-5)"></span></div>
+    <p class="t-body-sm" style="margin:0;color:var(--color-text-muted)">Open the command palette with <kbd>&#8984;K</kbd> or <kbd>Ctrl K</kbd>.</p>
+  </section>
+
+  <section class="stack" aria-label="Date picker">
+    <h2 class="t-label">Date picker (single date and range)</h2>
+    <div class="field"><label>Delivery date</label><input class="input" value="16 Dec 2026"><span class="hint">Type a date or pick one</span></div>
+    <div class="cal" role="grid" aria-label="December 2026"><b>December 2026</b><span class="h">M</span><span class="h">T</span><span class="h">W</span><span class="h">T</span><span class="h">F</span><span class="h">S</span><span class="h">S</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="today">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span class="pick">16</span><span class="in">17</span><span class="in">18</span><span class="in">19</span><span class="in">20</span><span class="in">21</span><span class="in">22</span><span class="pick">23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div>
   </section>
 </template>
 <div class="pane" data-theme="light"></div>

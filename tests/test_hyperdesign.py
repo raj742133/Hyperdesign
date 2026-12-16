@@ -199,13 +199,45 @@ class Example(unittest.TestCase):
         html = read(self.SITE, "index.html")
         self.assertLess(html.index("fonts.googleapis.com/css2?family=Geist"), html.index('href="tokens.css"'))
 
-
     def test_the_phone_menu_button_sits_at_the_right_edge(self):
         css = read(self.SITE, "site.css")
         block = css[css.index("@media (max-width: 860px)"):]
         block = block[:block.index("\n}\n")]
         # The links are hidden on phones, so the actions group has to push itself right.
         self.assertRegex(block, r"\.top-actions\s*\{[^}]*margin-inline-start:\s*auto")
+
+
+class Expansion(unittest.TestCase):
+    ADDED = ["slider", "file upload", "date picker (single date)", "top bar", "sidebar", "breadcrumbs", "pagination", "footer",
+             "dropdown menu", "tooltip", "popover", "drawer", "command palette", "avatar", "accordion", "pricing card", "chip",
+             "progress bar", "banner", "keyboard key", "band", "checkbox and radio"]
+
+    def test_every_added_component_has_a_spec_and_a_gallery_drawing(self):
+        specs = read(DS, "references", "components.md").lower()
+        gallery = read(DS, "components", "gallery.html").lower()
+        for name in self.ADDED:
+            self.assertIn("**" + name + "", specs, name)
+            self.assertIn(name.split(" (")[0].split()[-1], gallery, name)
+
+    def test_patterns_and_guidance_cover_what_they_promise(self):
+        patterns = read(DS, "references", "patterns.md")
+        for h in ("Forms", "Sign-in", "Onboarding", "Search", "Tables", "Settings", "Empty, loading and error", "Dashboards", "Marketing"):
+            self.assertIn("## " + h, patterns, h)
+        guidance = read(DS, "references", "guidance.md")
+        for h in ("## Writing", "## Accessibility", "## Versions"):
+            self.assertIn(h, guidance)
+
+    def test_versions_agree_and_are_in_the_changelog(self):
+        version = ds.load()["version"]
+        plugin = json.loads(read(ROOT, ".claude-plugin", "plugin.json"))
+        self.assertEqual(plugin["version"], version)
+        self.assertIn("## " + version, read(ROOT, "CHANGELOG.md"))
+
+    def test_chart_series_and_band_text_are_measured(self):
+        roles = ds.load()["color"]["light"]
+        for role in ["on-primary-muted"] + ["chart-%d" % i for i in range(1, 6)]:
+            self.assertIn(role, roles)
+            self.assertIn(role, [p[0] for p in ds.PAIRS])
 
 
 if __name__ == "__main__":

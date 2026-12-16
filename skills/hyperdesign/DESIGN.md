@@ -16,6 +16,7 @@ colors:
   primary-hover: "#2239BC"
   primary-pressed: "#1B2F9E"
   on-primary: "#FFFFFF"
+  on-primary-muted: "#FFFFFFD9"
   primary-tint: "#E8ECFD"
   primary-text: "#2339B8"
   accent: "#C9D63B"
@@ -39,6 +40,11 @@ colors:
   focus: "#2B45D8"
   overlay: "#16161A66"
   skeleton: "#16161A12"
+  chart-1: "#2B45D8"
+  chart-2: "#D2601F"
+  chart-3: "#11827B"
+  chart-4: "#B23A7C"
+  chart-5: "#7D7000"
 colors-dark:
   background: "#0E0E11"
   surface: "#16161A"
@@ -53,6 +59,7 @@ colors-dark:
   primary-hover: "#A3B0FF"
   primary-pressed: "#7486F5"
   on-primary: "#0E0E11"
+  on-primary-muted: "#0E0E11D9"
   primary-tint: "#1D2246"
   primary-text: "#A9B5FF"
   accent: "#D7E356"
@@ -76,6 +83,11 @@ colors-dark:
   focus: "#A3B0FF"
   overlay: "#000000A6"
   skeleton: "#FFFFFF14"
+  chart-1: "#8C9CFF"
+  chart-2: "#FF9A5C"
+  chart-3: "#4CC9BE"
+  chart-4: "#F07AB8"
+  chart-5: "#D4C34A"
 typography:
   display:
     fontFamily: Geist
@@ -201,7 +213,9 @@ The design system a front end starts from, written for agents and people alike. 
 
 Specs, states and motion for each are in `references/components.md`; every one of them is drawn, in every state, light and dark, in `components/gallery.html`.
 
-Button, icon button, hold-to-confirm button, input with live feedback, select, toggle switch, checkbox and radio, tabs with a sliding highlight, segmented control, bottom tab bar, card, stat with count-up, chart card, table, date-range picker with a comparison period, toast, modal and sheet, skeleton-to-content, empty state, error state, success receipt, connected progress steps, selection toolbar, theme switch.
+Button, icon button, hold-to-confirm button, input with live feedback, select, toggle switch, checkbox and radio, tabs with a sliding highlight, segmented control, bottom tab bar, card, stat with count-up, chart card, table, date-range picker with a comparison period, toast, modal and sheet, skeleton-to-content, empty state, error state, success receipt, connected progress steps, selection toolbar, theme switch, slider, file upload, single date picker, top bar, sidebar, breadcrumbs, pagination, footer, dropdown menu, tooltip, popover, drawer, command palette, avatar, accordion, pricing card, chip, progress bar, banner, keyboard key, band.
+
+How they combine into flows (forms, sign-in, onboarding, search, tables, settings, empty and error states, dashboards, marketing pages) is in `references/patterns.md`; interface writing, the accessibility rules and how versions change are in `references/guidance.md`.
 
 ## Do not
 

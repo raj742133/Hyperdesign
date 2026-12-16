@@ -1,0 +1,20 @@
+# Changelog
+
+Versions follow `skills/hyperdesign/references/guidance.md`: major when something an app relies on changes, minor when something is added, patch when a value is tuned.
+
+## 1.1.0
+
+Added
+- Colour roles `on-primary-muted` (secondary text on a primary band) and `chart-1` to `chart-5` (chart series), measured in both themes: 57 pairs per theme now pass.
+- Component specs: slider, file upload, single date picker, top bar, sidebar, breadcrumbs, pagination, footer, dropdown menu, tooltip, popover, drawer, command palette, avatar, accordion, pricing card, chip, progress bar, banner, keyboard key, band. All drawn in the gallery, with checkbox and radio styles that were missing.
+- `references/patterns.md`: forms, sign-in, onboarding, search, tables and bulk actions, settings, empty and error states, dashboards, marketing pages.
+- `references/guidance.md`: interface writing, accessibility rules, versioning.
+- `ds.py palette` now derives `on-primary-muted` and `chart-1` from the brand colour too.
+
+Changed
+- The chart card spec uses `chart-1` to `chart-5` instead of `primary` and `accent`.
+- `SKILL.md` and `DESIGN.md` say how to load the Geist fonts, which `tokens.css` names but does not load.
+
+## 1.0.0
+
+First release: tokens, DESIGN.md, 24 component specs, gallery, `ds.py`.

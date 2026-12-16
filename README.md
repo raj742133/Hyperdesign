@@ -18,7 +18,7 @@
 
 <br>
 
-**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 24 components in every state, and a contrast check that runs before anything ships.
+**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 45 components in every state, patterns for common flows, and a contrast check that runs before anything ships.
 
 <br>
 
@@ -41,7 +41,9 @@ Import `design/tokens.css` once and style only with its variables. As a Claude C
   <img alt="Buttons, inputs, toggles, tabs, badges, a toast, progress steps, a stat card and a skeleton, each in its states" src="assets/components-light.svg" width="100%">
 </picture>
 
-Every component has its anatomy, states, motion and accessibility notes in [`components.md`](skills/hyperdesign/references/components.md). Open [`gallery.html`](skills/hyperdesign/components/gallery.html) in a browser to see all 24 move, in both themes.
+Every component has its anatomy, states, motion and accessibility notes in [`components.md`](skills/hyperdesign/references/components.md). Open [`gallery.html`](skills/hyperdesign/components/gallery.html) in a browser to see them move, in both themes.
+
+[`patterns.md`](skills/hyperdesign/references/patterns.md) shows how they combine into forms, sign-in, onboarding, search, settings and dashboards, and [`guidance.md`](skills/hyperdesign/references/guidance.md) covers interface writing, accessibility and versions. [`examples/website`](examples/website) is a whole sample site built only from the system.
 
 <br>
 
@@ -51,12 +53,12 @@ Every component has its anatomy, states, motion and accessibility notes in [`com
 <tr>
 <td width="50%" valign="top">
 
-**Colour by role.** Components ask for `--color-primary`, never a hex. Light and dark define the same 36 roles, so a theme switch changes values, not code.
+**Colour by role.** Components ask for `--color-primary`, never a hex. Light and dark define the same 42 roles, so a theme switch changes values, not code.
 
 </td>
 <td width="50%" valign="top">
 
-**Measured, not eyeballed.** `contrast` checks 41 pairs per theme: 4.5:1 for text, 3:1 for controls and focus. Every pair passes today.
+**Measured, not eyeballed.** `contrast` checks 57 pairs per theme: 4.5:1 for text, 3:1 for controls, focus and chart series. Every pair passes today.
 
 </td>
 </tr>
@@ -109,9 +111,10 @@ The [Sitepeel DESIGN.md library](https://github.com/Josephbadigar/design-md) mea
 | --- | --- |
 | [`DESIGN.md`](skills/hyperdesign/DESIGN.md) | The system for agents: token block, twelve rules, a "do not" list |
 | [`tokens/`](skills/hyperdesign/tokens) | `tokens.json` (edit this) and the generated `tokens.css` |
-| [`references/`](skills/hyperdesign/references) | Components, foundations, the polish pass, sources |
+| [`references/`](skills/hyperdesign/references) | Components, patterns, guidance, foundations, the polish pass, sources |
 | [`components/gallery.html`](skills/hyperdesign/components/gallery.html) | Every component in every state |
 | [`scripts/ds.py`](skills/hyperdesign/scripts/ds.py) | `build`, `contrast`, `palette`, `find`, `ref`, `init` |
+| [`examples/website`](examples/website) | Waybill, a sample site built only from the system |
 | [`tools/readme_art.py`](tools/readme_art.py) | Draws every picture on this page from the tokens |
 | [`tests/`](tests) | `python3 -m unittest discover tests` |
 

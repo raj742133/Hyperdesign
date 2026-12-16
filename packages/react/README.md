@@ -57,8 +57,9 @@ Each component follows its spec in [`components.md`](../../skills/hyperdesign/re
 | Navigation | `TopBar` (folds into a menu sheet below 860px), `Sidebar`, `Breadcrumbs`, `Pagination`, `Footer`, `useCommandK` |
 | Overlays | `Modal` (a sheet on phones), `Drawer`, `Menu`, `Tooltip`, `Popover`, `CommandPalette` |
 | Content | `Card`, `Stat` (counts up once), `ChartCard`, `Table` (sorting, loading, empty), `Avatar`, `AvatarGroup`, `Accordion`, `PricingCard`, `Chip`, `ProgressBar`, `Banner`, `Badge`, `Kbd`, `Band` |
-| Feedback | `ToastProvider` and `useToast`, `Skeleton`, `EmptyState`, `ErrorState`, `SelectionToolbar`, `ThemeSwitch` and `useTheme`, `Steps` |
+| Feedback | `ToastProvider` and `useToast`, `Skeleton`, `EmptyState`, `ErrorState`, `SelectionToolbar`, `ThemeSwitch` and `useTheme` |
 | Dates | `Calendar`, `DatePicker` (takes typed dates in the person's own order) |
+| Flows | `Steps` (animated: the line fills with the spring, the check draws in, optional play-in), `Timeline`, `StepFlow`, `OnboardingChecklist`, `ProgressRing`, `TaskFlow` |
 
 Helpers are exported too: `pageRange`, `matchCommands`, `sortRows`, `initials`, `formatBytes`, `monthGrid`, `parseDate`, `formatDate`, `addDays`, `addMonths`.
 
@@ -77,4 +78,4 @@ Not built yet, still spec only: the wallet card stack, the success receipt and t
 npm test
 ```
 
-46 tests run the components in a simulated browser (jsdom): keyboard paths, focus return, screen-reader names, sorting, file size errors, typed dates. They also check that the styles use no raw colours, that every variable is a real token, that every class a component uses has a style, and that the package ships the current `tokens.css`.
+61 tests run the components in a simulated browser (jsdom): keyboard paths, focus return, screen-reader names, sorting, file size errors, typed dates, steps that stagger and read out where you are, a wizard that keeps answers and moves focus, live stages that announce a failure. They also check that the styles use no raw colours, that every variable is a real token, that every class a component uses has a style, and that the package ships the current `tokens.css`.

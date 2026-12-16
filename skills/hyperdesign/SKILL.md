@@ -1,6 +1,6 @@
 ---
 name: hyperdesign
-description: hyperdesign, a design system for agents and people - role-based colour tokens (light and dark), a 1.25 type scale, a 4px spacing grid, springs for motion, specs for 45 components and a gallery of them in every state, patterns for common flows, writing and accessibility guidance, in the DESIGN.md format. Use when designing a product, to write its tokens and DESIGN.md; when building its front end, as the only source of styles and components, to derive a palette from one brand colour, or to pull a credited reference from the Sitepeel DESIGN.md library.
+description: hyperdesign, a design system for agents and people - role-based colour tokens (light and dark), a 1.25 type scale, a 4px spacing grid, springs for motion, specs for 50 components (animated flows among them) and a gallery of them in every state, patterns for common flows, writing and accessibility guidance, in the DESIGN.md format. Use when designing a product, to write its tokens and DESIGN.md; when building its front end, as the only source of styles and components, to derive a palette from one brand colour, or to pull a credited reference from the Sitepeel DESIGN.md library.
 ---
 
 # hyperdesign

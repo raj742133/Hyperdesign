@@ -2,10 +2,14 @@
 
 Versions follow `skills/hyperdesign/references/guidance.md`: major when something an app relies on changes, minor when something is added, patch when a value is tuned.
 
-## Unreleased
+## 1.2.0
 
 Added
-- `packages/react`: `@hyperdesign/react` 0.1.0, the components as a React library built only from the tokens, with 46 tests run in jsdom. Not published to npm.
+- Flows, components that show something moving through stages, with specs and gallery drawings: animated steps (the line fills with the spring, the check draws in, the next ring grows), timeline (plays in once; live events slide in and pulse once), step flow (panels slide the way you're going, focus moves to the new heading), onboarding checklist (with a progress ring; folds away once done), progress ring, task flow (live stages, with Retry on a failure). Motion runs only on a change of state or once on first view, and drops to a fade under reduced motion.
+- `packages/react`: `@hyperdesign/react` 0.2.0, the components as a React library built only from the tokens, now with the flows: `Steps` (animated), `Timeline`, `StepFlow`, `OnboardingChecklist`, `ProgressRing`, `TaskFlow`. 61 tests run in jsdom. Not published to npm.
+
+Changed
+- The onboarding pattern uses a step flow and an onboarding checklist.
 
 Fixed
 - Top bar spec and Waybill: on phones the menu button stays at the right edge instead of sitting next to the brand.

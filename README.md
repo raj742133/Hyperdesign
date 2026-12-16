@@ -18,7 +18,7 @@
 
 <br>
 
-**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 45 components in every state, patterns for common flows, and a contrast check that runs before anything ships.
+**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 50 components in every state, patterns for common flows, and a contrast check that runs before anything ships.
 
 <br>
 

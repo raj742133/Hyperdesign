@@ -1,143 +1,128 @@
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img alt="hyperdesign: a card built from the system's own button, input, toggle and badge" src="assets/hero-light.svg" width="100%">
+  <img alt="hyperdesign: the same invite card built from the system, in its light and dark themes" src="assets/hero-light.svg" width="100%">
 </picture>
 
 <br>
 
-**hyperdesign is a design system that an agent can follow as exactly as a person can.** One `tokens.json` becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 24 components in every state, and a script that measures every colour pair before anything ships.
+<a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2B45D8?style=flat-square"></a>
+<a href="skills/hyperdesign/library/NOTICE.md"><img alt="Library index under CC BY 4.0" src="https://img.shields.io/badge/library-CC%20BY%204.0-17804B?style=flat-square"></a>
+<img alt="Python 3, standard library only" src="https://img.shields.io/badge/python-stdlib%20only-16161A?style=flat-square">
+<img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-C9D63B?style=flat-square&labelColor=16161A">
 
-It is the design layer of [HyperSkill](https://github.com/raj742133/HyperSkill), and it works on its own in any project.
+**[Start](#start)** · **[Components](#components)** · **[Tokens](#tokens)** · **[With HyperSkill](#with-hyperskill)** · **[Credits](#credits)**
+
+</div>
+
+<br>
+
+**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 24 components in every state, and a contrast check that runs before anything ships.
 
 <br>
 
 ## Start
 
 ```bash
-python3 skills/hyperdesign/scripts/ds.py init path/to/your-app
+python3 skills/hyperdesign/scripts/ds.py init ./my-app            # DESIGN.md + design/tokens.css
+python3 skills/hyperdesign/scripts/ds.py palette --brand '#E4572E' # your colour, every role derived
+python3 skills/hyperdesign/scripts/ds.py --project ./my-app contrast
 ```
 
-That puts `DESIGN.md` at the root of your app and `tokens.json` + `tokens.css` in `design/`. Import `design/tokens.css` once, then style only with its variables.
-
-Make it yours from one brand colour: `palette` prints every brand role, derived and measured. Paste the ones you keep into `design/tokens.json`, then rebuild and check:
-
-```bash
-python3 skills/hyperdesign/scripts/ds.py palette --brand '#E4572E'
-python3 skills/hyperdesign/scripts/ds.py --project path/to/your-app build
-python3 skills/hyperdesign/scripts/ds.py --project path/to/your-app contrast
-```
-
-As a Claude Code plugin:
-
-```text
-/plugin marketplace add raj742133/hyperdesign
-/plugin install hyperdesign@hyperdesign
-```
-
-Python 3 standard library only. Nothing to install.
-
-<br>
-
-## Colour, by role
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/palette-dark.svg">
-  <img alt="Colour roles in groups: surfaces, text, brand and status, each with its hex and its contrast against the page" src="assets/palette-light.svg" width="100%">
-</picture>
-
-Components ask for a role (`--color-primary`, `--color-text-muted`), never a hex. Light and dark define the same 36 roles, so a theme switch changes values and nothing else. Borders are the text colour at low opacity, so they sit right on every surface. `ds.py contrast` measures 41 pairs per theme against WCAG: 4.5:1 for text, 3:1 for controls and focus. Today every pair passes in both.
-
-`data-theme="dark"` or `"light"` on any element makes an island of that theme; without it, the system follows the operating system.
-
-<br>
-
-## Type
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/type-dark.svg">
-  <img alt="Eleven type steps on a 1.25 ratio from a 16px body, display down to caption" src="assets/type-light.svg" width="100%">
-</picture>
-
-Eleven steps on a 1.25 ratio from a 16px body. Display, h1 and h2 scale fluidly between phone and desktop. Three weights: 400, 500, 650. Use a step, never a one-off size.
-
-<br>
-
-## Motion
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/motion-dark.svg">
-  <img alt="Three spring curves: default, snappy and bouncy, with the time each takes to settle" src="assets/motion-light.svg" width="100%">
-</picture>
-
-Interface moves use short durations with an ease-out. Anything that follows a finger or settles into place uses a spring, sampled into a CSS `linear()` curve so it runs without JavaScript. Under reduced motion, every move becomes a short fade.
+Import `design/tokens.css` once and style only with its variables. As a Claude Code plugin: `/plugin marketplace add raj742133/hyperdesign`, then `/plugin install hyperdesign@hyperdesign`. Nothing to install beyond Python 3.
 
 <br>
 
 ## Components
 
-Each one has its anatomy, every state, its motion and its accessibility notes in [`components.md`](skills/hyperdesign/references/components.md), and is drawn in light and dark in [`gallery.html`](skills/hyperdesign/components/gallery.html). Open the gallery in a browser to see them move.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/components-dark.svg">
+  <img alt="Buttons, inputs, toggles, tabs, badges, a toast, progress steps, a stat card and a skeleton, each in its states" src="assets/components-light.svg" width="100%">
+</picture>
 
-| Controls | Content | Feedback |
-| --- | --- | --- |
-| Button, icon button | Card | Toast |
-| Hold-to-confirm button | Stat with count-up | Modal and sheet |
-| Input with live feedback | Chart card | Skeleton to content |
-| Select | Table | Empty state, error state |
-| Toggle switch | Date-range picker with a comparison period | Success receipt |
-| Checkbox and radio | | Connected progress steps |
-| Tabs with a sliding highlight | | Selection toolbar |
-| Segmented control, bottom tab bar | | Theme switch |
+Every component has its anatomy, states, motion and accessibility notes in [`components.md`](skills/hyperdesign/references/components.md). Open [`gallery.html`](skills/hyperdesign/components/gallery.html) in a browser to see all 24 move, in both themes.
 
 <br>
 
-## How an agent uses it
+## Tokens
 
-`DESIGN.md` opens with the tokens as YAML, then twelve short rules and a "do not" list. An agent reads it before touching UI, and the rules are written to be checked, not admired:
+<table>
+<tr>
+<td width="50%" valign="top">
 
-- **Roles are fixed, values are not.** A project's direction changes colour, font, radius and motion values. It never renames a role, so every component spec keeps working.
-- **Every state is designed.** Loading, empty, error and success; default, hover, focus-visible, pressed, disabled and loading for controls.
-- **Focus is always visible** and touch targets are at least 44px.
-- **A value outside the tokens is a bug.**
+**Colour by role.** Components ask for `--color-primary`, never a hex. Light and dark define the same 36 roles, so a theme switch changes values, not code.
 
-In HyperSkill, the design phase runs `init`, fills the values from the chosen direction, and keeps the `contrast` output as the evidence for its gate. The front-end phase imports `tokens.css` and builds the components from the specs before any screen.
+</td>
+<td width="50%" valign="top">
+
+**Measured, not eyeballed.** `contrast` checks 41 pairs per theme: 4.5:1 for text, 3:1 for controls and focus. Every pair passes today.
+
+</td>
+</tr>
+</table>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/palette-dark.svg">
+  <img alt="Colour roles in four groups, each with its hex and its contrast against the page" src="assets/palette-light.svg" width="100%">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/type-dark.svg">
+  <img alt="Eleven type steps on a 1.25 ratio, display down to caption" src="assets/type-light.svg" width="100%">
+</picture>
+
+<p align="center"><sub>Eleven steps on a 1.25 ratio from a 16px body. Display, h1 and h2 scale fluidly. Three weights.</sub></p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/motion-dark.svg">
+  <img alt="Three spring curves with the time each takes to settle" src="assets/motion-light.svg" width="100%">
+</picture>
+
+<p align="center"><sub>Springs compiled to CSS <code>linear()</code>, so they run without JavaScript. Reduced motion turns every move into a short fade.</sub></p>
 
 <br>
 
-## Borrow from real products, with credit
+## With HyperSkill
 
-The [Sitepeel DESIGN.md library](https://github.com/Josephbadigar/design-md) measures 409 public sites. Its index ships here, so you can find a reference by font, theme or a colour you like and save it with its credit on top:
+hyperdesign is the design layer of [HyperSkill](https://github.com/raj742133/HyperSkill), and it works the same in any project.
 
-```bash
-python3 skills/hyperdesign/scripts/ds.py find --near '#E4572E' --theme light
-python3 skills/hyperdesign/scripts/ds.py ref linear.app --out docs/design-reference
-```
+- **Design phase:** `init`, fill the values from the chosen direction, keep the `contrast` output as the gate's evidence.
+- **Front-end phase:** import `tokens.css`, build the components from the specs before any screen.
+- **The one rule:** roles are fixed, values are not. A value outside the tokens is a bug.
 
-Borrow structure and ratios from a reference: scale, density, how surfaces step. Not a brand's colours, fonts or logo.
-
+<details>
+<summary><b>Borrow from real products, with credit</b></summary>
 <br>
 
-## What's in the repo
+The [Sitepeel DESIGN.md library](https://github.com/Josephbadigar/design-md) measures 409 public sites, and its index ships here. `ds.py find --near '#E4572E'` finds sites with a close accent; `ds.py ref linear.app` saves one with its credit on top. Borrow structure and ratios, never a brand's colours, fonts or logo.
+
+</details>
+
+<details>
+<summary><b>What's in the repo</b></summary>
+<br>
 
 | Path | What it is |
 | --- | --- |
-| [`skills/hyperdesign/DESIGN.md`](skills/hyperdesign/DESIGN.md) | The system as a DESIGN.md: generated token block, then the rules |
-| [`skills/hyperdesign/tokens/tokens.json`](skills/hyperdesign/tokens/tokens.json) | The source of truth. Edit this, then `ds.py build` |
-| [`skills/hyperdesign/tokens/tokens.css`](skills/hyperdesign/tokens/tokens.css) | Generated. Light, dark, theme islands, reduced motion, type classes |
-| [`skills/hyperdesign/references/`](skills/hyperdesign/references) | Components, foundations, the ten-point polish pass, sources |
-| [`skills/hyperdesign/components/gallery.html`](skills/hyperdesign/components/gallery.html) | Every component in every state, built only from `tokens.css` |
-| [`skills/hyperdesign/scripts/ds.py`](skills/hyperdesign/scripts/ds.py) | `build`, `contrast`, `palette`, `find`, `ref`, `init` |
-| [`skills/hyperdesign/library/`](skills/hyperdesign/library) | The Sitepeel index, its licence and its notice |
-| [`tools/readme_art.py`](tools/readme_art.py) | Draws the pictures on this page from the tokens |
+| [`DESIGN.md`](skills/hyperdesign/DESIGN.md) | The system for agents: token block, twelve rules, a "do not" list |
+| [`tokens/`](skills/hyperdesign/tokens) | `tokens.json` (edit this) and the generated `tokens.css` |
+| [`references/`](skills/hyperdesign/references) | Components, foundations, the polish pass, sources |
+| [`components/gallery.html`](skills/hyperdesign/components/gallery.html) | Every component in every state |
+| [`scripts/ds.py`](skills/hyperdesign/scripts/ds.py) | `build`, `contrast`, `palette`, `find`, `ref`, `init` |
+| [`tools/readme_art.py`](tools/readme_art.py) | Draws every picture on this page from the tokens |
 | [`tests/`](tests) | `python3 -m unittest discover tests` |
 
-The pictures above are drawn from `tokens.json` by `tools/readme_art.py`, so they change when the system does.
+</details>
 
 <br>
 
-## Credits and licence
+## Credits
 
-hyperdesign is MIT licensed ([`LICENSE`](LICENSE)).
+MIT licensed. The library index in `skills/hyperdesign/library/` is by **Sitepeel ([sitepeel.dev](https://sitepeel.dev))**, maintained at [Josephbadigar/design-md](https://github.com/Josephbadigar/design-md), used unmodified under [CC BY 4.0](skills/hyperdesign/library/LICENSE-CC-BY-4.0) ([notice](skills/hyperdesign/library/NOTICE.md)); brand names belong to their owners. The DESIGN.md format follows Google's Stitch. Component and motion ideas came from 29 saved design posts, listed in [`sources.md`](skills/hyperdesign/references/sources.md); no code was copied from them.
 
-The DESIGN.md library index in `skills/hyperdesign/library/` is by **Sitepeel ([sitepeel.dev](https://sitepeel.dev))**, maintained at [Josephbadigar/design-md](https://github.com/Josephbadigar/design-md), and used under [CC BY 4.0](skills/hyperdesign/library/LICENSE-CC-BY-4.0). It is copied unmodified; see its [`NOTICE.md`](skills/hyperdesign/library/NOTICE.md). Brand names belong to their owners, and each library file measures a public site rather than that brand's official system.
+<br>
 
-The DESIGN.md format follows the one Google published with Stitch. The component and motion ideas came from 29 saved design posts, each listed with what it gave in [`sources.md`](skills/hyperdesign/references/sources.md); no code was copied from any of them.
+<p align="center"><sub>Every picture on this page is drawn from <code>tokens.json</code>, so it changes when the system does.</sub></p>

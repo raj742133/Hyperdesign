@@ -200,6 +200,7 @@ class Example(unittest.TestCase):
         self.assertLess(html.index("fonts.googleapis.com/css2?family=Geist"), html.index('href="tokens.css"'))
 
 
+<<<<<<< HEAD
 class Expansion(unittest.TestCase):
     ADDED = ["slider", "file upload", "date picker (single date)", "top bar", "sidebar", "breadcrumbs", "pagination", "footer",
              "dropdown menu", "tooltip", "popover", "drawer", "command palette", "avatar", "accordion", "pricing card", "chip",
@@ -231,6 +232,14 @@ class Expansion(unittest.TestCase):
         for role in ["on-primary-muted"] + ["chart-%d" % i for i in range(1, 6)]:
             self.assertIn(role, roles)
             self.assertIn(role, [p[0] for p in ds.PAIRS])
+=======
+    def test_the_phone_menu_button_sits_at_the_right_edge(self):
+        css = read(self.SITE, "site.css")
+        block = css[css.index("@media (max-width: 860px)"):]
+        block = block[:block.index("\n}\n")]
+        # The links are hidden on phones, so the actions group has to push itself right.
+        self.assertRegex(block, r"\.top-actions\s*\{[^}]*margin-inline-start:\s*auto")
+>>>>>>> examples/website
 
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@ States: empty, hover (`border-strong`), focus (ring), filled, error, disabled, r
 
 ## Navigation
 
-**Top bar.** Sticky, 64px, `background` at 88% with a 12px blur and a bottom `border`. Brand on the left, 3 to 5 links, then the actions: at most one primary button. The current page's link is `text`, the rest `text-muted`, with a `surface-sunken` hover. Below 860px the links fold into a menu button (icon button, `aria-expanded`) that opens a bottom sheet holding the links, the theme switch and the primary action.
+**Top bar.** Sticky, 64px, `background` at 88% with a 12px blur and a bottom `border`. Brand on the left, 3 to 5 links, then the actions: at most one primary button. The current page's link is `text`, the rest `text-muted`, with a `surface-sunken` hover. Below 860px the links fold into a menu button (icon button, `aria-expanded`) that stays at the right edge (the actions group takes the free space once the links are hidden, so the button never sits beside the brand) and opens a bottom sheet holding the links, the theme switch and the primary action.
 
 **Sidebar.** 232px on `surface` with a right `border`, a list of 4 to 8 items (icon plus label, 40px tall). The current item: `primary-tint` fill and `primary-text`, `aria-current="page"`. Counts sit at the end as neutral badges. Groups get a `caption` heading in `text-subtle`. Below 860px it becomes the bottom tab bar (up to 5 items) or moves into the menu sheet.
 

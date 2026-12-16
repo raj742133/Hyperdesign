@@ -1,6 +1,6 @@
 ---
 name: hyperdesign
-description: hyperdesign, a design system for agents and people - role-based colour tokens (light and dark), a 1.25 type scale, a 4px spacing grid, springs for motion, specs for every core component and a gallery of them in every state, in the DESIGN.md format. Use when designing a product, to write its tokens and DESIGN.md; when building its front end, as the only source of styles and components, to derive a palette from one brand colour, or to pull a credited reference from the Sitepeel DESIGN.md library.
+description: hyperdesign, a design system for agents and people - role-based colour tokens (light and dark), a 1.25 type scale, a 4px spacing grid, springs for motion, specs for 45 components and a gallery of them in every state, patterns for common flows, writing and accessibility guidance, in the DESIGN.md format. Use when designing a product, to write its tokens and DESIGN.md; when building its front end, as the only source of styles and components, to derive a palette from one brand colour, or to pull a credited reference from the Sitepeel DESIGN.md library.
 ---
 
 # hyperdesign
@@ -14,6 +14,8 @@ The base a front end is designed and built on, by an agent or a person. Its **ro
 | `tokens/tokens.css` | Generated. The one file the build imports: light, dark (system or `data-theme`), reduced motion, type classes. |
 | `references/foundations.md` | Colour, type and motion: the reasoning and where it came from. |
 | `references/components.md` | Every component: anatomy, states, motion, accessibility. |
+| `references/patterns.md` | Flows built from the components: forms, sign-in, onboarding, search, tables, settings, states, dashboards, marketing pages. |
+| `references/guidance.md` | Interface writing, accessibility rules, versioning. |
 | `references/polish.md` | The ten-point polish pass before each gate. |
 | `references/sources.md` | Credit: the Sitepeel DESIGN.md library and the 29 saved design reels. |
 | `components/gallery.html` | Every component in every state, light and dark, built only from `tokens.css`. |

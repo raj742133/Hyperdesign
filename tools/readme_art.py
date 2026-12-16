@@ -87,7 +87,7 @@ def hero(c, theme, n_pairs, tok):
     p.text(58, 226, "hyperdesign", 92, T, 650, track=-4)
     p.text(64, 286, "One file of tokens. Every component,", 23, M)
     p.text(64, 318, "every state, light and dark, measured.", 23, M)
-    facts = ["%d pairs pass AA" % n_pairs, "24 components", "spring motion"]
+    facts = ["%d pairs pass AA" % n_pairs, "45 components", "spring motion"]
     x = 64
     for f in facts:
         w = 8.4 * len(f) + 32

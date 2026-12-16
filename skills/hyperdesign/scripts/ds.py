@@ -88,6 +88,7 @@ PAIRS = [
     ("text-subtle", ["background", "surface", "surface-raised"], TEXT, "hints and captions"),
     ("primary-text", ["background", "surface", "primary-tint"], TEXT, "links and text in the brand colour"),
     ("on-primary", ["primary", "primary-hover", "primary-pressed"], TEXT, "label on a primary button"),
+    ("on-primary-muted", ["primary"], TEXT, "secondary text on a primary band"),
     ("on-accent", ["accent"], TEXT, "text on the accent"),
     ("on-success", ["success"], TEXT, "text on a success fill"),
     ("on-warning", ["warning"], TEXT, "text on a warning fill"),
@@ -100,6 +101,11 @@ PAIRS = [
     ("primary", ["background", "surface"], UI, "primary fill against the page (a control)"),
     ("border-strong", ["background", "surface"], UI, "input and control borders"),
     ("focus", ["background", "surface", "surface-raised"], UI, "focus ring"),
+    ("chart-1", ["background", "surface", "surface-raised"], UI, "chart series 1"),
+    ("chart-2", ["background", "surface", "surface-raised"], UI, "chart series 2"),
+    ("chart-3", ["background", "surface", "surface-raised"], UI, "chart series 3"),
+    ("chart-4", ["background", "surface", "surface-raised"], UI, "chart series 4"),
+    ("chart-5", ["background", "surface", "surface-raised"], UI, "chart series 5"),
 ]
 
 
@@ -316,6 +322,8 @@ def cmd_palette(a):
         "primary-hover": from_hsv(h, s, v * 0.88),
         "primary-pressed": from_hsv(h, s, v * 0.76),
         "on-primary": white,
+        "on-primary-muted": white + "D9" if ratio(white + "D9", primary) >= TEXT else white,
+        "chart-1": primary,
         "primary-tint": from_hsv(h, s * 0.12, 0.99),
         "primary-text": darken_until(darken_until(primary, light["background"], TEXT), from_hsv(h, s * 0.12, 0.99), TEXT),
         "focus": primary,
@@ -329,13 +337,15 @@ def cmd_palette(a):
         "primary-hover": lighten_until(dprim, dark["surface"], ratio(dprim, dark["surface"]) + 0.8),
         "primary-pressed": from_hsv(dh, ds, dv * 0.92),
         "on-primary": dark["background"],
+        "on-primary-muted": dark["background"] + "D9" if ratio(dark["background"] + "D9", dprim) >= TEXT else dark["background"],
+        "chart-1": dprim,
         "primary-tint": from_hsv(dh, ds * 0.5, 0.22),
         "primary-text": lighten_until(dprim, from_hsv(dh, ds * 0.5, 0.22), TEXT),
         "focus": lighten_until(dprim, dark["surface"], 7.0),
         "accent": lighten_until(g["accent"], dark["background"], 9.0),
         "on-accent": dark["background"],
     })
-    keys = ["primary", "primary-hover", "primary-pressed", "on-primary", "primary-tint", "primary-text", "focus", "accent", "on-accent"]
+    keys = ["primary", "primary-hover", "primary-pressed", "on-primary", "on-primary-muted", "chart-1", "primary-tint", "primary-text", "focus", "accent", "on-accent"]
     result = {"brand": a.brand.upper(), "golden": g,
               "light": {k: light[k] for k in keys}, "dark": {k: dark[k] for k in keys},
               "contrast": {"light": [r for r in measure(light) if not r["ok"]], "dark": [r for r in measure(dark) if not r["ok"]]}}

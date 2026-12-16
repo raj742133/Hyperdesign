@@ -26,17 +26,65 @@ States: empty, hover (`border-strong`), focus (ring), filled, error, disabled, r
 
 **Bottom tab bar** (reel: elevate your tab bar). Phone only, 3 to 5 items, icon and short label always shown, active item gets the `primary-text` colour and a small pill behind the icon; bar sits on `surface` with a top `border`, respects `env(safe-area-inset-bottom)`. No floating, blurred bar unless the direction asks for it.
 
+**Slider.** Track 4px in `border-strong`, filled part in `primary`, thumb 20px `surface` with `shadow-2` and a 44px hit area. Shows its value beside it or in a tooltip while dragging; arrow keys step, Page Up/Down step by ten, Home/End jump. `role="slider"` with `aria-valuenow` and a `aria-valuetext` that reads as words ("40 minutes"). The thumb follows the finger directly and settles with `--ease-spring-snappy` on release.
+
+**File upload.** A dropzone (`surface-sunken`, 1px dashed `border-strong`, `radius-lg`) that is also a button: click or Enter opens the picker. Says what it takes and the size limit before anything is dropped. Drag over: `primary` dashed border and `primary-tint` fill. Each file becomes a row with name, size, a progress bar, and a remove button; errors sit on the row in `danger-text` ("This file is 12 MB; the limit is 10 MB") and keep the other files.
+
+**Date picker (single date).** A text field that takes typed dates in the user's format plus a calendar button; the calendar opens in a popover, today ringed, the picked day filled in `primary`. Keyboard as in the range picker below.
+
+## Navigation
+
+**Top bar.** Sticky, 64px, `background` at 88% with a 12px blur and a bottom `border`. Brand on the left, 3 to 5 links, then the actions: at most one primary button. The current page's link is `text`, the rest `text-muted`, with a `surface-sunken` hover. Below 860px the links fold into a menu button (icon button, `aria-expanded`) that opens a bottom sheet holding the links, the theme switch and the primary action.
+
+**Sidebar.** 232px on `surface` with a right `border`, a list of 4 to 8 items (icon plus label, 40px tall). The current item: `primary-tint` fill and `primary-text`, `aria-current="page"`. Counts sit at the end as neutral badges. Groups get a `caption` heading in `text-subtle`. Below 860px it becomes the bottom tab bar (up to 5 items) or moves into the menu sheet.
+
+**Breadcrumbs.** A `nav` with `aria-label="Breadcrumb"`; links in `text-muted`, the current page in `text` with `aria-current="page"`, separated by a `text-subtle` chevron. On phones only the parent shows, as a back link.
+
+**Pagination.** Previous and Next as buttons, page numbers between them (first, last, current and its neighbours, with an ellipsis); the current page is a `primary-tint` square with `aria-current="page"`. Shows "41 to 60 of 312". On phones: Previous, "Page 3 of 16", Next. For feeds, a Load more button beats infinite scroll.
+
+**Footer.** Top `border`, `space-12` padding. Brand and one line about the product, then 2 to 4 columns of links under `label` headings in `text-subtle`; links in `text-muted`. Two columns on phones, the brand block across both.
+
+## Overlays
+
+Every overlay sits on `surface-raised` with `shadow-3` (in dark, the lighter surface and its edge give the depth), uses the `--z-*` scale, closes on Esc and returns focus to what opened it.
+
+**Dropdown menu.** Opens under its button (flips above near the screen edge), `radius-md`, `space-1` padding, items 36px tall with an optional icon and shortcut hint. Arrow keys move, type-ahead jumps, Enter picks; a destructive item sits last in `danger-text` behind a divider. Appears with a 4px rise and fade over `--duration-fast` with `--ease-out`, from its origin corner. `role="menu"` with `menuitem`s.
+
+**Tooltip.** Only for an icon's name or a shortcut, never for anything the user must read to proceed. Shows after 500ms on hover and at once on keyboard focus; `text` inverted (`text` fill, `background` label), `caption` step, `radius-sm`, an 8px gap. Linked with `aria-describedby`. On touch, a long press shows it.
+
+**Popover.** Like a menu but holds content (a mini form, details, the date picker): `radius-lg`, `space-4` padding, a heading, focus moves into it. Clicking outside closes it unless it holds unsaved input.
+
+**Drawer.** A side panel for details or editing without leaving the list: from the right, 420px (full width on phones, where it becomes the bottom sheet), slides in with `--ease-spring`, overlay behind on phones only. Header with title and close button, body scrolls, footer holds the actions. The list behind stays usable on desktop when the drawer is non-modal.
+
+**Command palette.** Opens on Cmd/Ctrl+K and from a search button in the top bar. A centred dialog, 560px wide, with an input on top and grouped results (Pages, Actions, Recent) under `caption` headings; the highlighted row is `surface-sunken`, shortcut hints at the end in `text-subtle`. Arrow keys move, Enter runs, Esc closes. Empty query shows recent items; no result says so and offers to search everywhere. Scales from 0.98 and fades over `--duration-fast`.
+
 ## Content
 
 **Card.** `surface`, 1px `border`, `radius-lg`, padding `space-5` or `space-6`, `shadow-1` at rest. A clickable card raises to `shadow-2` and `translateY(-2px)` on hover; the whole card is one link, not a card with three. Cards grow from their origin when opened (reel: microinteractions part 1).
 
 **Stat with count-up** (reel: microinteractions part 1). Label, big number (`h2` step, tabular numbers), change vs. last period in `success-text` or `danger-text` with an arrow and the period named. The number counts up once, on first view, over `--duration-page`; never on every re-render, and not under reduced motion.
 
-**Chart card** (reel: dashboard dataviz set). Title says the finding, not the metric name ("Signups doubled after launch"). One series in `primary`, comparison in `border-strong` or `accent`; gridlines in `border`; direct labels instead of a legend where possible; a table view for screen readers.
+**Chart card** (reel: dashboard dataviz set). Title says the finding, not the metric name ("Signups doubled after launch"). One series in `chart-1`, a comparison in `border-strong` (dashed); several series take `chart-1` to `chart-5` in order, never more than five (group the rest as Other); gridlines in `border`; direct labels instead of a legend where possible; a table view for screen readers.
 
 **Table.** Header row on `surface-sunken`, `label` step; rows 44px, numbers right-aligned and tabular; sticky header on scroll; states: loading (skeleton rows), empty, sorted (arrow on the sorted column, `aria-sort`), paginated.
 
 **Wallet card stack** (reel: Billetera). Stacked cards offset by `space-2` and scaled 0.96 per layer; pulling one out springs it forward with `--ease-spring-bouncy`; the rest close the gap. Every card is reachable by keyboard and listed for screen readers.
+
+**Avatar.** A circle in three sizes (24, 32, 40px) showing a photo or initials on `primary-tint` with `primary-text`. A group overlaps by a quarter with a 2px `background` ring and ends with "+3". Presence is an 8px dot in `success` with a `surface` ring. The person's name is always in text nearby or in `aria-label`.
+
+**Accordion.** Rows with a 44px header button (`aria-expanded`), a `+` that turns to `x` with `--ease-spring-snappy`, the panel below separated by a `border`. Opens with height and fade over `--duration-base`. Several may stay open; `details`/`summary` is the default build.
+
+**Pricing card.** A card per plan: name, price in `h1` with the period in `body-sm`, one line on who it suits, the main action, then ticks in `success`. The recommended plan gets a 2px `primary` border, `shadow-2` and one badge; never more than one. A Monthly/Yearly segmented control above changes the prices in place.
+
+**Chip.** For filters and tags: 32px tall, `radius-pill`, `border-strong` outline; selected fills `primary-tint` with `primary-text` and a check. Removable chips end with a 24px x button that has its own label ("Remove Paris").
+
+**Progress bar.** 8px track in `surface-sunken`, fill in `primary` (or a status colour when it measures something good or bad), `radius-pill`; with a label and the value as words ("3 of 5 steps", "72%"). `role="progressbar"`. Indeterminate only when there is truly no measure.
+
+**Banner.** Inline, across the content it is about: `*-tint` fill, `*-text`, an icon, one or two sentences and at most one action. `role="status"`, or `role="alert"` for errors. Dismissible only if nothing is lost by dismissing.
+
+**Keyboard key.** `kbd` in `font-mono`, `caption` step, `surface-sunken` fill and a 1px `border`, for shortcuts in menus, tooltips and the command palette.
+
+**Band.** A full-width section in a brand fill for one message on a marketing page: `primary` with `on-primary` text and `on-primary-muted` for the secondary line, or `accent` with `on-accent`. One band per page; the rest of the page stays on `background` and `surface-sunken`.
 
 ## Feedback
 

@@ -1,6 +1,6 @@
 {
   "name": "hyperdesign",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A design system for agents and people: role-based tokens for light and dark, a type scale, spacing, spring motion, 24 component specs, a gallery and a DESIGN.md.",
   "keywords": ["design", "design-system", "tokens", "design-md", "accessibility"],
   "author": { "name": "raj742133" }

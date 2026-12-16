@@ -146,7 +146,7 @@ section.band { padding-block: clamp(var(--space-16), 9vw, var(--space-24)); }
 .up { color: var(--color-success-text); font-size: var(--text-body-sm-size); }
 .down { color: var(--color-danger-text); font-size: var(--text-body-sm-size); }
 .band.blue .stat .n { font-size: var(--text-h1-size); }
-.band.blue .muted { color: inherit; opacity: 0.86; }
+.band.blue .muted { color: var(--color-on-primary-muted); }
 
 /* Connected progress */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); list-style: none; padding: 0; margin: 0; }
@@ -222,8 +222,7 @@ th button:focus-visible { outline: var(--focus-width) solid var(--color-focus); 
 /* Sign in */
 .auth { min-height: calc(100dvh - 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .auth-side { background: var(--color-primary); color: var(--color-on-primary); padding: clamp(var(--space-8), 6vw, var(--space-20)); display: grid; align-content: space-between; gap: var(--space-10); }
-/* muted text on a coloured band keeps the band's own text colour */
-.auth-side .muted, .band.lime .muted { color: inherit; opacity: 0.86; }
+.auth-side .muted { color: var(--color-on-primary-muted); }
 .auth-form { display: grid; place-items: center; padding: var(--space-10) var(--gutter); }
 .auth-form form { width: min(100%, 24rem); display: grid; gap: var(--space-5); }
 @media (max-width: 860px) { .auth { grid-template-columns: minmax(0, 1fr); } .auth-side { display: none; } }

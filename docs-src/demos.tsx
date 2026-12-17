@@ -10,6 +10,8 @@ import {
   ThemeSwitch, Timeline, Tooltip, TopBar, useCommandK, useToast, type Column, type Stage,
   Aurora, GlowBorder, Grain, GradientText, GridPattern, Hero, Magnetic, Marquee, Particles, Reveal, RollingNumber, ScrambleText,
   ScrollProgress, Spotlight, SpotlightCard, SpotlightGroup, TextReveal, TiltCard, WordCycle,
+  ClickSpark, ShinyText, Typewriter, DotField, FlowLines, LightRays, MeshGradient,
+  AnimatedList, BentoCard, BentoGrid, CardStack, Carousel, DeviceFrame, Dock, Terminal,
 } from "../packages/react/src/index.js";
 
 export interface Demo { title: string; render: () => ReactNode; frame: boolean }
@@ -892,4 +894,262 @@ demo("Hero", "With a product picture, on a grid", () => (
       </TiltCard>
     }
   />
+));
+
+demo("Hero", "On a mesh gradient", () => (
+  <Hero
+    background="mesh"
+    eyebrow={<ShinyText>New: returns that run themselves</ShinyText>}
+    title="Every parcel, every carrier, one place"
+    highlight="one place"
+    description="Waybill prints the labels, books the pickups and answers where's my order."
+    actions={<Button size="lg">Start free</Button>}
+  />
+));
+
+demo("ShinyText", "On an eyebrow", () => (
+  <Badge>
+    <ShinyText>New: live tracking pages</ShinyText>
+  </Badge>
+));
+demo("ShinyText", "On a heading, in another role", () => (
+  <h2 className="docs-fx-title">
+    <ShinyText color="chart-3" duration={4}>Delivered on time</ShinyText>
+  </h2>
+));
+
+demo("Typewriter", "In a headline", () => (
+  <h2 className="docs-fx-title">
+    Waybill handles <Typewriter phrases={["labels", "returns", "tracking emails"]} />
+  </h2>
+));
+
+demo("ClickSpark", "Round a main action", () => (
+  <ClickSpark>
+    <Button icon={<Icon name="printer" />}>Print 24 labels</Button>
+  </ClickSpark>
+));
+demo("ClickSpark", "Bigger, in another role", () => (
+  <ClickSpark color="chart-3" count={12} size={28}>
+    <Button variant="secondary">Mark as delivered</Button>
+  </ClickSpark>
+));
+
+/* ------------------------------------------------------------ Backgrounds */
+
+demo("MeshGradient", "Behind a hero", () => (
+  <div className="docs-fx-stage docs-fx-tall">
+    <MeshGradient />
+    <h2 className="docs-fx-title">Orders in, labels out</h2>
+  </div>
+));
+demo("MeshGradient", "Bold, in three roles", () => (
+  <div className="docs-fx-stage docs-fx-tall">
+    <MeshGradient colors={["chart-2", "chart-4", "primary"]} softness={0.1} warp={1.3} />
+    <h2 className="docs-fx-title">Every parcel, tracked</h2>
+  </div>
+));
+
+demo("LightRays", "On a dark band", () => (
+  <div className="docs-fx-stage docs-fx-tall" data-theme="dark">
+    <LightRays color="primary" intensity={0.8} />
+    <h2 className="docs-fx-title">Ship tonight</h2>
+  </div>
+));
+demo("LightRays", "From the corner, over the page", () => (
+  <div className="docs-fx-stage docs-fx-tall">
+    <LightRays color="chart-3" origin="top-left" intensity={0.45} />
+    <h2 className="docs-fx-title">Bright, not loud</h2>
+  </div>
+));
+
+demo("FlowLines", "Lines that follow the pointer", () => (
+  <div className="docs-fx-stage docs-fx-tall">
+    <FlowLines />
+    <h2 className="docs-fx-title">Every shop, in sync</h2>
+  </div>
+));
+demo("FlowLines", "Fewer, wider, on a dark band", () => (
+  <div className="docs-fx-stage docs-fx-tall" data-theme="dark">
+    <FlowLines colors={["accent", "chart-3"]} lines={8} width={2} amplitude={0.18} />
+    <h2 className="docs-fx-title">From cart to doorstep</h2>
+  </div>
+));
+
+demo("DotField", "Glows under the pointer, ripples on a click", () => (
+  <div className="docs-fx-stage docs-fx-tall">
+    <DotField />
+    <h2 className="docs-fx-title">Click anywhere</h2>
+  </div>
+));
+
+/* --------------------------------------------------------------- Showcase */
+
+const DOCK_ITEMS = [
+  { label: "Orders", icon: <Icon name="package" />, active: true },
+  { label: "Labels", icon: <Icon name="printer" /> },
+  { label: "Pickups", icon: <Icon name="truck" /> },
+  { label: "Tracking", icon: <Icon name="map-pin" /> },
+  { label: "Returns", icon: <Icon name="rotate-ccw" /> },
+  { label: "Reports", icon: <Icon name="chart-column" /> },
+  { label: "Settings", icon: <Icon name="settings" /> },
+];
+
+demo("Dock", "Swells under the pointer", () => <Dock items={DOCK_ITEMS} label="Waybill" />);
+demo("Dock", "Smaller, swelling more", () => <Dock items={DOCK_ITEMS.slice(0, 4)} size={40} magnify={2} label="Quick actions" />);
+
+demo("BentoGrid", "Features of mixed sizes", () => (
+  <BentoGrid>
+    <BentoCard
+      size="lg"
+      href="#rates"
+      title="The cheapest rate that still arrives on time"
+      description="Every carrier you connect, checked against the date you promised at checkout."
+      visual={<ChartCard title="Saved this month" categories={["W1", "W2", "W3", "W4"]} series={[{ name: "Saved", values: [84, 132, 118, 176] }]} format={(v) => `$${v}`} />}
+    />
+    <BentoCard icon={<Icon name="printer" />} href="#labels" title="One click, every label" description="Print the whole day's batch at once." />
+    <BentoCard icon={<Icon name="rotate-ccw" />} href="#returns" title="Returns without email" description="Customers print their own label." />
+    <BentoCard
+      size="wide"
+      href="#tracking"
+      title="Tracking that sounds like you"
+      description="One page for every carrier, in your colours and your words."
+      visual={
+        <div className="docs-bento-pills">
+          <Badge tone="success">Delivered</Badge>
+          <Badge tone="primary">Out for delivery</Badge>
+          <Badge>In transit</Badge>
+        </div>
+      }
+    />
+    <BentoCard icon={<Icon name="zap" />} title="Pickups booked for you" description="Booked with the carrier as soon as labels print." />
+  </BentoGrid>
+));
+
+const STORIES = [
+  { shop: "Oakline Goods", quote: "We used to lose an afternoon a week to labels. Now it's ten minutes.", who: "Mara, founder" },
+  { shop: "Lumen Candles", quote: "Returns went from a dozen emails each to none at all.", who: "Theo, operations" },
+  { shop: "Field & Fern", quote: "The tracking page is the first one customers have ever complimented.", who: "Ines, support" },
+  { shop: "Copper Kettle", quote: "Picking the cheapest on-time carrier paid for Waybill in a month.", who: "Sam, finance" },
+];
+
+demo("Carousel", "One at a time", () => (
+  <Carousel label="Customer stories">
+    {STORIES.map((s) => (
+      <Card key={s.shop}>
+        <p className="docs-quote">“{s.quote}”</p>
+        <p className="docs-muted">
+          {s.who}, {s.shop}
+        </p>
+      </Card>
+    ))}
+  </Carousel>
+));
+demo("Carousel", "Two in view, playing on its own", () => (
+  <Carousel label="More customer stories" perView={2} autoplay={4000}>
+    {STORIES.map((s) => (
+      <Card key={s.shop}>
+        <h3 className="docs-h4">{s.shop}</h3>
+        <p className="docs-muted">{s.quote}</p>
+      </Card>
+    ))}
+  </Carousel>
+));
+
+demo("CardStack", "Flick through", () => (
+  <CardStack label="What customers say">
+    {STORIES.map((s) => (
+      <Card key={s.shop}>
+        <h3 className="docs-h4">{s.shop}</h3>
+        <p className="docs-quote">“{s.quote}”</p>
+        <p className="docs-muted">{s.who}</p>
+      </Card>
+    ))}
+  </CardStack>
+));
+
+const EVENTS = [
+  { icon: "package", title: "Order #4482 came in", meta: "Shopify, just now" },
+  { icon: "printer", title: "24 labels printed", meta: "Royal Mail, 1 min ago" },
+  { icon: "truck", title: "Pickup booked for 4 pm", meta: "Evri, 2 min ago" },
+  { icon: "circle-check", title: "Order #4471 delivered", meta: "DPD, 5 min ago" },
+  { icon: "rotate-ccw", title: "Return received, refund sent", meta: "Order #4466, 8 min ago" },
+] as const;
+
+demo("AnimatedList", "A feed that fills in", () => (
+  <div className="docs-stack">
+    <AnimatedList
+      label="Activity"
+      items={EVENTS.map((e) => (
+        <div className="docs-note">
+          <Icon name={e.icon} />
+          <div>
+            <strong>{e.title}</strong>
+            <span className="docs-muted">{e.meta}</span>
+          </div>
+        </div>
+      ))}
+    />
+  </div>
+));
+demo("AnimatedList", "Rows added live", () => {
+  const [rows, setRows] = useState(["Order #4490 came in"]);
+  return (
+    <div className="docs-stack">
+      <Button variant="secondary" onClick={() => setRows((list) => [...list, `Order #${4490 + list.length} came in`])}>
+        Add an order
+      </Button>
+      <AnimatedList label="New orders" items={rows.map((text) => <div className="docs-note">{text}</div>)} />
+    </div>
+  );
+});
+
+demo("Terminal", "Install and first run", () => (
+  <div className="docs-stack docs-wide">
+    <Terminal
+      title="~/shop"
+      lines={[
+        "$ npm install @waybill/cli",
+        { text: "added 1 package in 2s", kind: "muted" },
+        "$ waybill print --today",
+        "Found 24 orders ready to ship",
+        "Picking the cheapest on-time carrier for each…",
+        { text: "✓ 24 labels printed, pickup booked for 4 pm", kind: "success" },
+      ]}
+    />
+  </div>
+));
+
+demo("DeviceFrame", "A browser", () => (
+  <div className="docs-stack docs-wide">
+    <DeviceFrame url="waybill.app/orders">
+      <div className="docs-device-demo">
+        <Stat label="To ship" value={142} />
+        <Stat label="Printed" value={118} />
+        <Stat label="Saved" value={212} format={(v) => `$${Math.round(v)}`} />
+      </div>
+    </DeviceFrame>
+  </div>
+));
+demo("DeviceFrame", "A phone", () => (
+  <DeviceFrame variant="phone">
+    <div className="docs-device-phone">
+      <p className="docs-muted">Order #4482</p>
+      <h3 className="docs-h4">Out for delivery</h3>
+      <Steps steps={[{ label: "Booked" }, { label: "Picked up" }, { label: "Out" }, { label: "Here" }]} current={2} orientation="vertical" />
+    </div>
+  </DeviceFrame>
+));
+
+demo("BentoCard", "One card, linked", () => (
+  <BentoGrid>
+    <BentoCard
+      size="wide"
+      icon={<Icon name="package" />}
+      title="Returns in two taps"
+      description="Customers print a label from the tracking page. You approve it from your phone."
+      href="#"
+    />
+    <BentoCard icon={<Icon name="bell" />} title="Quiet alerts" description="Only the parcels that need you." />
+  </BentoGrid>
 ));

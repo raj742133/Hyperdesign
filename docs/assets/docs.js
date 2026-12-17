@@ -19982,7 +19982,7 @@ function Crumbs({ site }) {
     return (0, jsx_runtime_1.jsx)(index_js_1.Breadcrumbs, { items: [...items.map((i) => (i.href ? i : { label: i.label })), { label: p.title }] });
 }
 /* ------------------------------------------------------------------ home */
-const SHOWCASE = [["Button", "Variants"], ["Steps", "Animated"], ["Switch", "On and off"], ["ProgressRing", "Sizes and tones"], ["Magnetic", "Around the main action"], ["WordCycle", "In a headline"]];
+const SHOWCASE = [["Button", "Variants"], ["Steps", "Animated"], ["Switch", "On and off"], ["Dock", "Smaller, swelling more"], ["AnimatedList", "A feed that fills in"], ["Typewriter", "In a headline"]];
 function Home({ site }) {
     const { counts } = site.meta;
     const href = (p) => site.root + p;
@@ -20077,7 +20077,7 @@ const PROP_COLUMNS = [
 function ComponentPage({ site }) {
     const p = site.page;
     const demos = demos_js_1.DEMOS[p.name] || [];
-    const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon", Effects: "effects" }[p.group] || (["Steps"].includes(p.name) ? "steps" : "flows");
+    const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon", Effects: "effects", Backgrounds: "shaders", Showcase: "showcase" }[p.group] || (["Steps"].includes(p.name) ? "steps" : "flows");
     const nativeEl = p.extends?.includes("InputLike") ? "input> or <textarea" : p.extends?.match(/HTMLAttributes<HTML(\w+)Element>/)?.[1]?.toLowerCase();
     return ((0, jsx_runtime_1.jsxs)("article", { children: [(0, jsx_runtime_1.jsx)(Crumbs, { site: site }), (0, jsx_runtime_1.jsxs)("div", { className: "docs-title-row", children: [(0, jsx_runtime_1.jsx)("h1", { className: "docs-h1", children: p.title }), (0, jsx_runtime_1.jsx)(index_js_1.Badge, { children: p.group })] }), p.description && (0, jsx_runtime_1.jsx)("p", { className: "docs-lead", children: p.description }), (0, jsx_runtime_1.jsxs)("nav", { className: "docs-toc", "aria-label": "On this page", children: [(0, jsx_runtime_1.jsx)("a", { href: "#examples", children: "Examples" }), (p.props?.length || p.signature) && (0, jsx_runtime_1.jsx)("a", { href: "#props", children: p.signature ? "Signature" : "Props" }), p.spec && (0, jsx_runtime_1.jsx)("a", { href: "#spec", children: "Spec" }), (0, jsx_runtime_1.jsxs)("a", { href: `${site.meta.repo}/blob/main/packages/react/src/${file}.tsx`, children: ["Source ", (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "external-link", size: "sm" })] })] }), (0, jsx_runtime_1.jsx)(H2, { id: "examples", children: "Examples" }), demos.map((d, i) => {
                 const C = d.render;
@@ -20086,7 +20086,7 @@ function ComponentPage({ site }) {
             }), p.signature && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(H2, { id: "props", children: "Signature" }), (0, jsx_runtime_1.jsx)(Code, { code: p.signature, label: "Signature" })] })), !!p.props?.length && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(H2, { id: "props", children: "Props" }), (0, jsx_runtime_1.jsx)(index_js_1.Table, { caption: `${p.title} props`, columns: PROP_COLUMNS, rows: p.props, rowKey: (r) => r.name }), nativeEl && (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["Also takes every attribute of a native ", (0, jsx_runtime_1.jsx)("code", { children: `<${nativeEl}>` }), ", such as ", (0, jsx_runtime_1.jsx)("code", { children: "disabled" }), ", ", (0, jsx_runtime_1.jsx)("code", { children: "name" }), " and ", (0, jsx_runtime_1.jsx)("code", { children: "onClick" }), "."] }), p.extends && !nativeEl && (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["Also takes the props of ", (0, jsx_runtime_1.jsx)("code", { children: p.extends }), "."] }), p.shapes?.map((s) => (0, jsx_runtime_1.jsx)(Code, { code: s, label: "Type" }, s))] })), p.spec && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(H2, { id: "spec", children: "Spec" }), (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["From ", (0, jsx_runtime_1.jsx)("a", { href: `${site.meta.repo}/blob/main/skills/hyperdesign/references/components.md`, children: "components.md" }), ", the rules every Hyperdesign ", p.specName?.toLowerCase(), " keeps in any stack."] }), (0, jsx_runtime_1.jsx)(Html, { html: p.spec, className: "docs-prose docs-spec" })] }))] }));
 }
 
-}, {"react/jsx-runtime":1,"react":7,"../packages/react/src/index.js":12,"./demos.js":25}],
+}, {"react/jsx-runtime":1,"react":7,"../packages/react/src/index.js":12,"./demos.js":27}],
 /* 12 */ [function (module, exports, require) {
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -20114,11 +20114,13 @@ __exportStar(require("./dates.js"), exports);
 __exportStar(require("./steps.js"), exports);
 __exportStar(require("./flows.js"), exports);
 __exportStar(require("./effects.js"), exports);
+__exportStar(require("./shaders.js"), exports);
+__exportStar(require("./showcase.js"), exports);
 __exportStar(require("./icon.js"), exports);
 var utils_js_1 = require("./utils.js");
 Object.defineProperty(exports, "cx", { enumerable: true, get: function () { return utils_js_1.cx; } });
 
-}, {"./controls.js":13,"./navigation.js":17,"./overlays.js":18,"./content.js":19,"./feedback.js":20,"./dates.js":21,"./steps.js":22,"./flows.js":23,"./effects.js":24,"./icon.js":14,"./utils.js":16}],
+}, {"./controls.js":13,"./navigation.js":17,"./overlays.js":18,"./content.js":19,"./feedback.js":20,"./dates.js":21,"./steps.js":22,"./flows.js":23,"./effects.js":24,"./shaders.js":25,"./showcase.js":26,"./icon.js":14,"./utils.js":16}],
 /* 13 */ [function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -21662,6 +21664,8 @@ function TaskFlow({ stages, onRetry, onCancel, label = "Progress", className }) 
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.useReducedMotion = useReducedMotion;
 exports.useInView = useInView;
+exports.usePlayIn = usePlayIn;
+exports.usePauseOffscreen = usePauseOffscreen;
 exports.TextReveal = TextReveal;
 exports.ScrambleText = ScrambleText;
 exports.GradientText = GradientText;
@@ -21681,9 +21685,13 @@ exports.Reveal = Reveal;
 exports.Marquee = Marquee;
 exports.ScrollProgress = ScrollProgress;
 exports.Hero = Hero;
+exports.ShinyText = ShinyText;
+exports.Typewriter = Typewriter;
+exports.ClickSpark = ClickSpark;
 const jsx_runtime_1 = require("react/jsx-runtime");
 const react_1 = require("react");
 const controls_js_1 = require("./controls.js");
+const shaders_js_1 = require("./shaders.js");
 const utils_js_1 = require("./utils.js");
 /*
  * Effects: the showy layer for landing pages and heroes. Every colour is a token role ("primary",
@@ -22232,14 +22240,898 @@ function ScrollProgress({ target, color = "primary", className }) {
 /** A landing-page hero built from the effects: a background, a headline that rises in, and the actions. */
 function Hero({ title, highlight, eyebrow, description, actions, visual, background = "aurora", align = "center", grain = true, className }) {
     const bg = background === "aurora" ? (0, jsx_runtime_1.jsx)(Aurora, {}) :
-        background === "grid" ? (0, jsx_runtime_1.jsx)(GridPattern, { spotlight: true }) :
-            background === "particles" ? (0, jsx_runtime_1.jsx)(Particles, { density: 0.8 }) :
-                background === "spotlight" ? (0, jsx_runtime_1.jsx)(Spotlight, {}) : null;
+        background === "mesh" ? (0, jsx_runtime_1.jsx)(shaders_js_1.MeshGradient, { softness: 0.55 }) :
+            background === "rays" ? (0, jsx_runtime_1.jsx)(shaders_js_1.LightRays, {}) :
+                background === "flow" ? (0, jsx_runtime_1.jsx)(shaders_js_1.FlowLines, {}) :
+                    background === "dots" ? (0, jsx_runtime_1.jsx)(shaders_js_1.DotField, {}) :
+                        background === "grid" ? (0, jsx_runtime_1.jsx)(GridPattern, { spotlight: true }) :
+                            background === "particles" ? (0, jsx_runtime_1.jsx)(Particles, { density: 0.8 }) :
+                                background === "spotlight" ? (0, jsx_runtime_1.jsx)(Spotlight, {}) : null;
     return ((0, jsx_runtime_1.jsxs)("section", { className: (0, utils_js_1.cx)("hd-fx-hero", `is-${visual ? "start" : align}`, !!visual && "has-visual", className), children: [bg, grain && background !== "none" && (0, jsx_runtime_1.jsx)(Grain, {}), (0, jsx_runtime_1.jsxs)("div", { className: "hd-fx-hero-inner", children: [(0, jsx_runtime_1.jsxs)("div", { className: "hd-fx-hero-copy", children: [eyebrow && (0, jsx_runtime_1.jsx)(Reveal, { variant: "fade", className: "hd-fx-hero-eyebrow", children: eyebrow }), (0, jsx_runtime_1.jsx)(TextReveal, { as: "h1", text: title, highlight: highlight, variant: "blur", className: "hd-fx-hero-title" }), description && (0, jsx_runtime_1.jsx)(Reveal, { as: "p", delay: 240, className: "hd-fx-hero-lead", children: description }), actions && (0, jsx_runtime_1.jsx)(Reveal, { delay: 360, className: "hd-fx-hero-actions", children: actions })] }), visual && (0, jsx_runtime_1.jsx)(Reveal, { variant: "scale", delay: 300, className: "hd-fx-hero-visual", children: visual })] })] }));
 }
+/**
+ * A band of light that sweeps across a short line now and then, like a sheen on metal. The words keep
+ * their colour, so they read the same with the sheen or without it. For a badge or an eyebrow.
+ */
+function ShinyText({ children, color = "primary", duration = 3.2, as: Tag = "span", className }) {
+    const ref = (0, react_1.useRef)(null);
+    usePauseOffscreen(ref);
+    return ((0, jsx_runtime_1.jsx)(Tag, { ref: ref, className: (0, utils_js_1.cx)("hd-fx-shiny", className), style: { "--hd-fx-c": role(color), "--hd-fx-dur": `${duration}s` }, children: children }));
+}
+/**
+ * Types a phrase letter by letter behind a blinking caret, deletes it and types the next. It stops after a
+ * few rounds, pauses off screen, and under reduced motion shows the first phrase with no caret.
+ */
+function Typewriter({ phrases, typeSpeed = 55, deleteSpeed = 28, hold = 1600, loops = 2, label, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const first = phrases[0] ?? "";
+    const [text, setText] = (0, react_1.useState)(first);
+    const [live, setLive] = (0, react_1.useState)(false);
+    const inView = useInView(ref, { once: false });
+    const reduced = useReducedMotion();
+    const state = (0, react_1.useRef)({ phrase: 0, len: first.length, deleting: false, rounds: 0, done: false, started: false });
+    (0, react_1.useEffect)(() => {
+        if (reduced || !inView || document.hidden || state.current.done || phrases.length === 0)
+            return;
+        const st = state.current;
+        if (!st.started) {
+            st.started = true;
+            st.len = 0;
+            setText("");
+        }
+        setLive(true);
+        let timer = 0;
+        const tick = () => {
+            const target = phrases[st.phrase] ?? "";
+            let wait = typeSpeed;
+            if (!st.deleting) {
+                if (st.len < target.length) {
+                    st.len++;
+                    wait = typeSpeed * (0.7 + Math.random() * 0.6);
+                }
+                else {
+                    const last = st.phrase === phrases.length - 1;
+                    if (last)
+                        st.rounds++;
+                    if ((last && st.rounds >= Math.max(1, loops)) || (loops === 0 && st.phrase === 0) || phrases.length === 1) {
+                        st.done = true;
+                        setLive(false);
+                        return;
+                    }
+                    st.deleting = true;
+                    wait = hold;
+                }
+            }
+            else if (st.len > 0) {
+                st.len--;
+                wait = deleteSpeed;
+            }
+            else {
+                st.deleting = false;
+                st.phrase = (st.phrase + 1) % phrases.length;
+                wait = typeSpeed * 4;
+            }
+            setText((phrases[st.phrase] ?? "").slice(0, st.len));
+            timer = window.setTimeout(tick, wait);
+        };
+        timer = window.setTimeout(tick, typeSpeed * 4);
+        return () => window.clearTimeout(timer);
+    }, [inView, reduced, phrases.join("\u0000"), typeSpeed, deleteSpeed, hold, loops]);
+    return ((0, jsx_runtime_1.jsxs)("span", { ref: ref, className: (0, utils_js_1.cx)("hd-fx-type", live && "is-live", className), children: [(0, jsx_runtime_1.jsx)("span", { className: "hd-visually-hidden", children: label ?? phrases.join(" or ") }), (0, jsx_runtime_1.jsx)("span", { "aria-hidden": "true", children: (0, jsx_runtime_1.jsxs)("span", { className: "hd-fx-type-stage", children: [(0, jsx_runtime_1.jsx)("span", { className: "hd-fx-type-size", children: phrases.reduce((a, b) => (b.length > a.length ? b : a), "") }), (0, jsx_runtime_1.jsxs)("span", { className: "hd-fx-type-live", children: [reduced ? first : text, !reduced && (0, jsx_runtime_1.jsx)("span", { className: "hd-fx-type-caret" })] })] }) })] }));
+}
+/**
+ * Short sparks that burst from where a click lands inside it (from the middle of the focused control for
+ * a key press). A small reward for a click that matters, such as a first label printed. Nothing under
+ * reduced motion.
+ */
+function ClickSpark({ children, color = "primary", count = 8, size = 18, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const onClick = (0, react_1.useCallback)((e) => {
+        const host = ref.current;
+        if (!host || (0, utils_js_1.prefersReducedMotion)())
+            return;
+        const r = host.getBoundingClientRect();
+        let x = e.clientX - r.left, y = e.clientY - r.top;
+        if (e.detail === 0) {
+            const t = e.target.getBoundingClientRect();
+            x = t.left + t.width / 2 - r.left;
+            y = t.top + t.height / 2 - r.top;
+        }
+        const burst = document.createElement("span");
+        burst.className = "hd-fx-spark";
+        burst.setAttribute("aria-hidden", "true");
+        burst.style.left = `${x}px`;
+        burst.style.top = `${y}px`;
+        for (let i = 0; i < count; i++) {
+            const s = document.createElement("i");
+            s.style.setProperty("--hd-a", `${(360 / count) * i}deg`);
+            s.style.setProperty("--hd-d", `${size}px`);
+            burst.appendChild(s);
+        }
+        host.appendChild(burst);
+        window.setTimeout(() => burst.remove(), 600);
+    }, [count, size]);
+    return ((0, jsx_runtime_1.jsx)("span", { ref: ref, className: (0, utils_js_1.cx)("hd-fx-sparkhost", className), style: { "--hd-fx-c": role(color) }, onClick: onClick, children: children }));
+}
 
-}, {"react/jsx-runtime":1,"react":7,"./controls.js":13,"./utils.js":16}],
+}, {"react/jsx-runtime":1,"react":7,"./controls.js":13,"./shaders.js":25,"./utils.js":16}],
 /* 25 */ [function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.readRole = readRole;
+exports.parseColor = parseColor;
+exports.MeshGradient = MeshGradient;
+exports.LightRays = LightRays;
+exports.FlowLines = FlowLines;
+exports.DotField = DotField;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = require("react");
+const utils_js_1 = require("./utils.js");
+/* ------------------------------------------------------------ colour roles */
+let probe = null;
+/** Reads a colour role off an element as 0 to 1 RGB, whatever format the token is written in. */
+function readRole(el, role, fallback = [0.5, 0.5, 0.5]) {
+    const raw = getComputedStyle(el).getPropertyValue(`--color-${role}`).trim();
+    if (!raw)
+        return fallback;
+    return parseColor(raw) ?? fallback;
+}
+/** Parses #rgb, #rrggbb and rgb()/rgba(); anything else goes through a canvas to become one of those. */
+function parseColor(input) {
+    let s = input.trim();
+    const hex = (h) => {
+        if (h.length === 3 || h.length === 4)
+            h = h.slice(0, 3).split("").map((c) => c + c).join("");
+        else if (h.length === 8)
+            h = h.slice(0, 6);
+        if (!/^[0-9a-f]{6}$/i.test(h))
+            return null;
+        const n = parseInt(h, 16);
+        return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    };
+    if (s.startsWith("#"))
+        return hex(s.slice(1));
+    const m = s.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+    if (m)
+        return [Number(m[1]) / 255, Number(m[2]) / 255, Number(m[3]) / 255];
+    if (typeof document === "undefined")
+        return null;
+    probe || (probe = document.createElement("canvas").getContext("2d"));
+    if (!probe)
+        return null;
+    probe.fillStyle = "#000";
+    probe.fillStyle = s;
+    s = String(probe.fillStyle);
+    if (s.startsWith("#"))
+        return hex(s.slice(1));
+    const m2 = s.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+    return m2 ? [Number(m2[1]) / 255, Number(m2[2]) / 255, Number(m2[3]) / 255] : null;
+}
+/**
+ * Runs a painter on a canvas: sizes it to its box at up to 2x, follows the pointer over the parent,
+ * draws only while on screen and the tab is visible, re-reads colours every second for theme changes,
+ * and with reduced motion draws one still frame at `stillAt` seconds.
+ */
+function useCanvasPainter(ref, make, deps, { stillAt = 6, maxDpr = 2 } = {}) {
+    (0, react_1.useEffect)(() => {
+        const canvas = ref.current;
+        if (!canvas || typeof IntersectionObserver === "undefined")
+            return;
+        // The canvas sits in a layer that takes no pointer events; the pointer is followed over what it's behind.
+        const layer = canvas.closest(".hd-fx-bg");
+        const host = (layer ?? canvas).parentElement;
+        const still = (0, utils_js_1.prefersReducedMotion)();
+        const painter = make();
+        const s = { w: 0, h: 0, dpr: 1, pointer: { x: 0.5, y: 0.5, inside: false } };
+        let started = false, failed = false, onScreen = false, raf = 0, lastColor = 0, t0 = 0, asleep = false;
+        const fail = () => {
+            failed = true;
+            canvas.parentElement?.setAttribute("data-fallback", "true");
+        };
+        const size = () => {
+            const r = canvas.getBoundingClientRect();
+            s.dpr = Math.min(maxDpr, window.devicePixelRatio || 1);
+            s.w = Math.max(1, r.width);
+            s.h = Math.max(1, r.height);
+            canvas.width = Math.round(s.w * s.dpr);
+            canvas.height = Math.round(s.h * s.dpr);
+            if (started)
+                painter.resize(s);
+        };
+        const now = () => (still ? stillAt : (performance.now() - t0) / 1000);
+        const frame = () => {
+            raf = 0;
+            if (!onScreen || document.hidden || failed)
+                return;
+            const t = now();
+            if (performance.now() - lastColor > 1000) {
+                painter.colors();
+                lastColor = performance.now();
+            }
+            const moving = painter.draw(t, s);
+            asleep = moving === false;
+            if (!still && !asleep)
+                raf = requestAnimationFrame(frame);
+        };
+        const wake = () => {
+            if (!raf && onScreen && !document.hidden && started && !failed)
+                raf = requestAnimationFrame(frame);
+        };
+        const sync = () => {
+            cancelAnimationFrame(raf);
+            raf = 0;
+            if (!onScreen || document.hidden || failed)
+                return;
+            if (!started) {
+                size();
+                if (!painter.start(canvas))
+                    return fail();
+                started = true;
+                t0 = performance.now() - Math.random() * 8000;
+                painter.colors();
+                lastColor = performance.now();
+                painter.resize(s);
+            }
+            raf = requestAnimationFrame(frame);
+        };
+        const io = new IntersectionObserver((entries) => {
+            onScreen = entries.some((e) => e.isIntersecting);
+            sync();
+        });
+        io.observe(canvas);
+        const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { size(); wake(); }) : null;
+        ro?.observe(canvas);
+        const onMove = (e) => {
+            if (e.pointerType === "touch")
+                return;
+            const r = canvas.getBoundingClientRect();
+            s.pointer.x = (e.clientX - r.left) / Math.max(1, r.width);
+            s.pointer.y = (e.clientY - r.top) / Math.max(1, r.height);
+            s.pointer.inside = true;
+            if (asleep)
+                wake();
+        };
+        const onLeave = () => {
+            s.pointer.inside = false;
+            wake();
+        };
+        const onDown = (e) => {
+            if (!painter.click || still)
+                return;
+            const r = canvas.getBoundingClientRect();
+            painter.click(e.clientX - r.left, e.clientY - r.top, now());
+            wake();
+        };
+        const onLost = (e) => {
+            e.preventDefault();
+            cancelAnimationFrame(raf);
+            fail();
+        };
+        if (!still) {
+            host?.addEventListener("pointermove", onMove);
+            host?.addEventListener("pointerleave", onLeave);
+            host?.addEventListener("pointerdown", onDown);
+        }
+        canvas.addEventListener("webglcontextlost", onLost);
+        document.addEventListener("visibilitychange", sync);
+        return () => {
+            cancelAnimationFrame(raf);
+            io.disconnect();
+            ro?.disconnect();
+            host?.removeEventListener("pointermove", onMove);
+            host?.removeEventListener("pointerleave", onLeave);
+            host?.removeEventListener("pointerdown", onDown);
+            canvas.removeEventListener("webglcontextlost", onLost);
+            document.removeEventListener("visibilitychange", sync);
+            if (started)
+                painter.stop();
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, deps);
+}
+/* ----------------------------------------------------------------- WebGL */
+const VERTEX = `attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+/** Shared GLSL: value noise, fbm and a hash for dithering, so gradients don't band. */
+const COMMON = `
+precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec3 u_mouse;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.1; a *= 0.5; }
+  return v;
+}
+float dither() { return (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0; }
+`;
+function glPainter(canvas, setup) {
+    let gl = null;
+    let prog = null;
+    const loc = {};
+    const rgb = {};
+    const mouse = { x: 0.5, y: 0.5, a: 0 };
+    return {
+        start(c) {
+            gl = c.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false, powerPreference: "low-power" });
+            if (!gl)
+                return false;
+            const compile = (type, src) => {
+                const sh = gl.createShader(type);
+                gl.shaderSource(sh, src);
+                gl.compileShader(sh);
+                if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+                    console.warn("hyperdesign shader:", gl.getShaderInfoLog(sh));
+                    return null;
+                }
+                return sh;
+            };
+            const vs = compile(gl.VERTEX_SHADER, VERTEX);
+            const fs = compile(gl.FRAGMENT_SHADER, COMMON + setup.frag);
+            if (!vs || !fs)
+                return false;
+            prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
+                return false;
+            gl.useProgram(prog);
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            // One triangle that covers the screen.
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+            const a = gl.getAttribLocation(prog, "a_pos");
+            gl.enableVertexAttribArray(a);
+            gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+            for (const n of ["u_res", "u_time", "u_mouse", ...Object.keys(setup.colors), ...Object.keys(setup.floats)])
+                loc[n] = gl.getUniformLocation(prog, n);
+            return true;
+        },
+        resize(s) {
+            gl?.viewport(0, 0, Math.round(s.w * s.dpr), Math.round(s.h * s.dpr));
+        },
+        colors() {
+            const c = canvas();
+            if (!c)
+                return;
+            for (const [n, role] of Object.entries(setup.colors))
+                rgb[n] = readRole(c, role());
+        },
+        draw(t, s) {
+            if (!gl || !prog)
+                return false;
+            const k = setup.follow ?? 0.08;
+            const tx = s.pointer.inside ? s.pointer.x : 0.5, ty = s.pointer.inside ? s.pointer.y : 0.5;
+            mouse.x += (tx - mouse.x) * k;
+            mouse.y += (ty - mouse.y) * k;
+            mouse.a += ((s.pointer.inside ? 1 : 0) - mouse.a) * k;
+            gl.uniform2f(loc.u_res, s.w * s.dpr, s.h * s.dpr);
+            gl.uniform1f(loc.u_time, t);
+            gl.uniform3f(loc.u_mouse, mouse.x, 1 - mouse.y, mouse.a);
+            for (const n of Object.keys(setup.colors))
+                gl.uniform3fv(loc[n], rgb[n] ?? [0.5, 0.5, 0.5]);
+            for (const [n, f] of Object.entries(setup.floats))
+                gl.uniform1f(loc[n], f());
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            return setup.moving ? setup.moving() : true;
+        },
+        stop() {
+            gl?.getExtension("WEBGL_lose_context")?.loseContext();
+            gl = null;
+        },
+    };
+}
+/** The layer every shader background renders: a box for the fallback gradient and the canvas in it. */
+function ShaderLayer({ name, canvasRef, colors, className, style }) {
+    const vars = { ...style };
+    colors.forEach((c, i) => (vars[`--hd-fx-c${i}`] = `var(--color-${c})`));
+    return ((0, jsx_runtime_1.jsx)("div", { "aria-hidden": "true", className: (0, utils_js_1.cx)("hd-fx-bg", "hd-fx-shader", `hd-fx-${name}`, className), style: vars, children: (0, jsx_runtime_1.jsx)("canvas", { ref: canvasRef, className: "hd-fx-shader-canvas" }) }));
+}
+const MESH = `
+uniform vec3 u_c0; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3; uniform vec3 u_bg;
+uniform float u_speed; uniform float u_warp; uniform float u_soft;
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;
+  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+  float t = u_time * 0.05 * u_speed;
+  p += (u_mouse.xy - 0.5) * 0.35 * u_mouse.z;
+  vec2 q = vec2(fbm(p * 1.1 + vec2(0.0, t)), fbm(p * 1.1 + vec2(5.2, -t)));
+  vec2 r = vec2(fbm(p * 1.3 + 3.0 * q + vec2(1.7, 9.2) + t), fbm(p * 1.3 + 3.0 * q + vec2(8.3, 2.8) - t));
+  vec2 s = clamp(uv + (r - 0.5) * 1.6 * u_warp, 0.0, 1.0);
+  s = s * s * (3.0 - 2.0 * s);
+  vec3 top = mix(u_c0, u_c1, s.x);
+  vec3 bottom = mix(u_c3, u_c2, s.x);
+  vec3 col = mix(bottom, top, s.y);
+  float shade = fbm(p * 2.0 + 4.0 * r);
+  col *= 0.86 + 0.28 * shade;
+  col = mix(col, u_bg, u_soft * (0.55 + 0.45 * (1.0 - shade)));
+  gl_FragColor = vec4(col + dither(), 1.0);
+}`;
+/**
+ * Four colour roles folded into each other like silk, drifting slowly. A full background for a hero or
+ * a band; with softness it fades into the page.
+ */
+function MeshGradient({ colors = ["primary", "chart-4", "chart-3", "background"], speed = 1, warp = 1, softness = 0.35, interactive = true, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const roles = [0, 1, 2, 3].map((i) => colors[i % colors.length]);
+    const props = (0, react_1.useRef)({ speed, warp, softness, interactive });
+    props.current = { speed, warp, softness, interactive };
+    useCanvasPainter(ref, () => glPainter(() => ref.current, {
+        frag: MESH,
+        colors: { u_c0: () => roles[0], u_c1: () => roles[1], u_c2: () => roles[2], u_c3: () => roles[3], u_bg: () => "background" },
+        floats: { u_speed: () => props.current.speed, u_warp: () => props.current.warp, u_soft: () => Math.min(1, Math.max(0, props.current.softness)) },
+        follow: interactive ? 0.04 : 0,
+        moving: () => props.current.speed > 0,
+    }), [roles.join(), interactive], { maxDpr: 1 });
+    return (0, jsx_runtime_1.jsx)(ShaderLayer, { name: "mesh", canvasRef: ref, colors: roles, className: className, style: { "--hd-fx-soft": softness } });
+}
+const RAYS = `
+uniform vec3 u_c0; uniform float u_ox; uniform float u_intensity; uniform float u_reach; uniform float u_speed; uniform float u_follow;
+void main() {
+  vec2 frag = gl_FragCoord.xy;
+  float ox = mix(u_ox, u_mouse.x, 0.45 * u_follow * u_mouse.z);
+  vec2 o = vec2(ox * u_res.x, u_res.y * 1.12);
+  vec2 d = frag - o;
+  float ang = atan(d.x, -d.y);
+  float dist = length(d) / u_res.y;
+  float t = u_time * 0.12 * u_speed;
+  float rays = 0.0;
+  rays += pow(noise(vec2(ang * 9.0, t)), 3.0) * 0.9;
+  rays += pow(noise(vec2(ang * 23.0 + 4.0, t * 1.7)), 4.0) * 0.6;
+  rays += 0.5 + 0.5 * sin(ang * 31.0 + t * 2.0) * 0.25;
+  float cone = smoothstep(1.25, 0.15, abs(ang));
+  float fall = smoothstep(u_reach + 0.1, 0.0, dist) * smoothstep(0.0, 0.08, dist + 0.02);
+  float glow = exp(-dist * 5.0) * 0.6;
+  float a = clamp((rays * cone * fall + glow * cone) * u_intensity, 0.0, 1.0);
+  a = clamp(a + dither() * 2.0, 0.0, 1.0);
+  gl_FragColor = vec4(u_c0 * a, a);
+}`;
+/** Shafts of light falling from the top of the box, slowly shimmering. Over a dark band they glow; over light, they tint. */
+function LightRays({ color = "primary", origin = "top", intensity = 0.6, reach = 1, speed = 1, follow = true, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const props = (0, react_1.useRef)({ origin, intensity, reach, speed, follow });
+    props.current = { origin, intensity, reach, speed, follow };
+    useCanvasPainter(ref, () => glPainter(() => ref.current, {
+        frag: RAYS,
+        colors: { u_c0: () => color },
+        floats: {
+            u_ox: () => (props.current.origin === "top-left" ? 0.12 : props.current.origin === "top-right" ? 0.88 : 0.5),
+            u_intensity: () => props.current.intensity,
+            u_reach: () => props.current.reach,
+            u_speed: () => props.current.speed,
+            u_follow: () => (props.current.follow ? 1 : 0),
+        },
+        follow: 0.05,
+    }), [color], { maxDpr: 1 });
+    return (0, jsx_runtime_1.jsx)(ShaderLayer, { name: "rays", canvasRef: ref, colors: [color], className: className });
+}
+const FLOW = `
+uniform vec3 u_c0; uniform vec3 u_c1; uniform vec3 u_c2;
+uniform float u_count; uniform float u_amp; uniform float u_width; uniform float u_speed; uniform float u_dpr;
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;
+  float t = u_time * 0.25 * u_speed;
+  vec3 acc = vec3(0.0);
+  float alpha = 0.0;
+  float edge = smoothstep(0.0, 0.18, uv.x) * smoothstep(1.0, 0.82, uv.x);
+  for (int i = 0; i < 32; i++) {
+    float fi = float(i);
+    if (fi >= u_count) break;
+    float k = fi / max(1.0, u_count - 1.0);
+    float y = mix(0.3, 0.7, k);
+    y += u_amp * sin(uv.x * 3.2 + t + k * 2.6) * (0.6 + 0.4 * sin(t * 0.7 + k * 5.0));
+    y += u_amp * 0.8 * (noise(vec2(uv.x * 2.2 - t * 0.6, k * 3.0 + t * 0.2)) - 0.5);
+    float pull = exp(-pow((uv.x - u_mouse.x) * 4.0, 2.0)) * u_mouse.z;
+    y = mix(y, u_mouse.y + (k - 0.5) * 0.12, pull * 0.55);
+    float d = abs(uv.y - y) * u_res.y;
+    float w = u_width * u_dpr;
+    float line = smoothstep(w + 1.0, w * 0.25, d);
+    float glow = exp(-d / (w * 6.0)) * 0.18;
+    vec3 c = k < 0.5 ? mix(u_c0, u_c1, k * 2.0) : mix(u_c1, u_c2, k * 2.0 - 1.0);
+    float a = (line * 0.85 + glow) * edge;
+    acc += c * a;
+    alpha += a;
+  }
+  // acc is already premultiplied; where lines overlap past full cover, scale back so nothing blows out.
+  gl_FragColor = vec4(acc / max(alpha, 1.0), min(alpha, 1.0));
+}`;
+/** A bundle of thin lines that flow across the box like threads in a current, and gather where the pointer is. */
+function FlowLines({ colors = ["primary", "chart-5", "chart-3"], lines = 14, amplitude = 0.12, width = 1.2, speed = 1, interactive = true, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const roles = [0, 1, 2].map((i) => colors[Math.min(i, colors.length - 1)]);
+    const props = (0, react_1.useRef)({ lines, amplitude, width, speed });
+    props.current = { lines, amplitude, width, speed };
+    useCanvasPainter(ref, () => glPainter(() => ref.current, {
+        frag: FLOW,
+        colors: { u_c0: () => roles[0], u_c1: () => roles[1], u_c2: () => roles[2] },
+        floats: {
+            u_count: () => Math.max(1, Math.min(32, Math.round(props.current.lines))),
+            u_amp: () => props.current.amplitude,
+            u_width: () => props.current.width,
+            u_speed: () => props.current.speed,
+            u_dpr: () => Math.min(2, window.devicePixelRatio || 1),
+        },
+        follow: interactive ? 0.06 : 0,
+    }), [roles.join(), interactive]);
+    return (0, jsx_runtime_1.jsx)(ShaderLayer, { name: "flow", canvasRef: ref, colors: roles, className: className });
+}
+/**
+ * A grid of dots that swell and take a colour around the pointer, and ripple out from a click. Drawn on
+ * a 2D canvas; it sleeps whenever nothing is moving, so a still field costs nothing.
+ */
+function DotField({ color = "primary", gap = 22, size = 1.4, radius = 140, ripple = true, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const props = (0, react_1.useRef)({ gap, size, radius, ripple });
+    props.current = { gap, size, radius, ripple };
+    useCanvasPainter(ref, () => {
+        let ctx = null;
+        let rest = [0.5, 0.5, 0.5], hot = [0.2, 0.3, 0.9];
+        let ripples = [];
+        const glow = { x: 0, y: 0, a: 0 };
+        const css = (c, a) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a.toFixed(3)})`;
+        return {
+            start(c) {
+                ctx = c.getContext("2d");
+                return !!ctx;
+            },
+            resize(s) {
+                ctx?.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+            },
+            colors() {
+                const c = ref.current;
+                if (!c)
+                    return;
+                rest = readRole(c, "border-strong");
+                hot = readRole(c, color);
+            },
+            click(x, y, t) {
+                if (!props.current.ripple)
+                    return;
+                ripples.push({ x, y, t });
+                if (ripples.length > 4)
+                    ripples.shift();
+            },
+            draw(t, s) {
+                if (!ctx)
+                    return false;
+                const { gap: g, size: r0, radius: R } = props.current;
+                const px = s.pointer.x * s.w, py = s.pointer.y * s.h;
+                glow.x += (px - glow.x) * 0.25;
+                glow.y += (py - glow.y) * 0.25;
+                glow.a += ((s.pointer.inside ? 1 : 0) - glow.a) * 0.15;
+                ripples = ripples.filter((rp) => t - rp.t < 1.6);
+                ctx.clearRect(0, 0, s.w, s.h);
+                const ox = ((s.w % g) / 2) + g / 2, oy = ((s.h % g) / 2) + g / 2;
+                for (let y = oy - g; y < s.h + g; y += g) {
+                    for (let x = ox - g; x < s.w + g; x += g) {
+                        let dx = 0, dy = 0, heat = 0;
+                        if (glow.a > 0.01) {
+                            const d = Math.hypot(x - glow.x, y - glow.y);
+                            if (d < R)
+                                heat = (1 - d / R) ** 2 * glow.a;
+                        }
+                        for (const rp of ripples) {
+                            const age = t - rp.t;
+                            const front = age * 520;
+                            const d = Math.hypot(x - rp.x, y - rp.y);
+                            const band = Math.exp(-(((d - front) / 34) ** 2)) * (1 - age / 1.6);
+                            if (band > 0.01 && d > 0.1) {
+                                dx += ((x - rp.x) / d) * band * 7;
+                                dy += ((y - rp.y) / d) * band * 7;
+                                heat = Math.max(heat, band);
+                            }
+                        }
+                        const rad = r0 * (1 + heat * 1.4);
+                        ctx.fillStyle = heat > 0.02 ? css([rest[0] + (hot[0] - rest[0]) * heat, rest[1] + (hot[1] - rest[1]) * heat, rest[2] + (hot[2] - rest[2]) * heat], 0.55 + 0.45 * heat) : css(rest, 0.55);
+                        ctx.beginPath();
+                        ctx.arc(x + dx, y + dy, rad, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                return ripples.length > 0 || glow.a > 0.01 || s.pointer.inside;
+            },
+            stop() {
+                ctx = null;
+            },
+        };
+    }, [color]);
+    return ((0, jsx_runtime_1.jsx)("div", { "aria-hidden": "true", className: (0, utils_js_1.cx)("hd-fx-bg", "hd-fx-dots", className), style: { "--hd-fx-c0": `var(--color-${color})` }, children: (0, jsx_runtime_1.jsx)("canvas", { ref: ref, className: "hd-fx-shader-canvas" }) }));
+}
+
+}, {"react/jsx-runtime":1,"react":7,"./utils.js":16}],
+/* 26 */ [function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Dock = Dock;
+exports.BentoGrid = BentoGrid;
+exports.BentoCard = BentoCard;
+exports.Carousel = Carousel;
+exports.CardStack = CardStack;
+exports.AnimatedList = AnimatedList;
+exports.Terminal = Terminal;
+exports.DeviceFrame = DeviceFrame;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = require("react");
+const controls_js_1 = require("./controls.js");
+const effects_js_1 = require("./effects.js");
+const icon_js_1 = require("./icon.js");
+const utils_js_1 = require("./utils.js");
+/**
+ * A row of app icons that swell as the pointer passes over them, the nearest most, and push their
+ * neighbours aside. Each shows its name above it on hover or focus. Mouse and pen only; touch, keyboard
+ * and reduced motion get a plain row.
+ */
+function Dock({ items, label = "Apps", magnify = 1.6, size = 48, className }) {
+    const list = (0, react_1.useRef)(null);
+    const reduced = (0, effects_js_1.useReducedMotion)();
+    const raf = (0, react_1.useRef)(0);
+    const reset = () => {
+        cancelAnimationFrame(raf.current);
+        list.current?.querySelectorAll(".hd-dock-item").forEach((li) => li.style.setProperty("--hd-dock-s", "1"));
+        list.current?.removeAttribute("data-hover");
+    };
+    const onMove = (e) => {
+        if (e.pointerType === "touch" || reduced || magnify <= 1)
+            return;
+        const x = e.clientX;
+        cancelAnimationFrame(raf.current);
+        raf.current = requestAnimationFrame(() => {
+            const ul = list.current;
+            if (!ul)
+                return;
+            ul.setAttribute("data-hover", "true");
+            ul.querySelectorAll(".hd-dock-item").forEach((li) => {
+                const r = li.getBoundingClientRect();
+                const d = Math.abs(x - (r.left + r.width / 2)) / (size * 2.6);
+                const s = 1 + (magnify - 1) * Math.max(0, 1 - d * d);
+                li.style.setProperty("--hd-dock-s", s.toFixed(3));
+            });
+        });
+    };
+    (0, react_1.useEffect)(() => () => cancelAnimationFrame(raf.current), []);
+    return ((0, jsx_runtime_1.jsx)("nav", { "aria-label": label, className: (0, utils_js_1.cx)("hd-dock", className), style: { "--hd-dock-size": `${size}px` }, children: (0, jsx_runtime_1.jsx)("ul", { ref: list, className: "hd-dock-list", onPointerMove: onMove, onPointerLeave: reset, children: items.map((it) => {
+                const inner = ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("span", { className: "hd-dock-icon", "aria-hidden": "true", children: it.icon }), (0, jsx_runtime_1.jsx)("span", { className: "hd-dock-label", "aria-hidden": "true", children: it.label })] }));
+                return ((0, jsx_runtime_1.jsx)("li", { className: (0, utils_js_1.cx)("hd-dock-item", it.active && "is-active"), children: it.href ? ((0, jsx_runtime_1.jsx)("a", { className: "hd-dock-target", href: it.href, "aria-label": it.label, "aria-current": it.active ? "page" : undefined, children: inner })) : ((0, jsx_runtime_1.jsx)("button", { type: "button", className: "hd-dock-target", "aria-label": it.label, "aria-pressed": it.active || undefined, onClick: it.onClick, children: inner })) }, it.label));
+            }) }) }));
+}
+/** A grid of feature cards of mixed sizes, for the "what it does" section of a landing page. */
+function BentoGrid({ children, columns = 3, className }) {
+    return (0, jsx_runtime_1.jsx)("div", { className: (0, utils_js_1.cx)("hd-bento", columns === 4 && "is-4", className), children: children });
+}
+/**
+ * One cell of a bento grid: a visual on top, then a title and a line. With a link the whole card is one
+ * link; on hover it lifts, the visual leans in and the arrow moves on.
+ */
+function BentoCard({ title, description, size = "sm", visual, icon, href, cta = "Learn more", className }) {
+    const body = ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [visual && (0, jsx_runtime_1.jsx)("div", { className: "hd-bento-visual", "aria-hidden": "true", children: visual }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-bento-copy", children: [icon && (0, jsx_runtime_1.jsx)("span", { className: "hd-bento-icon", "aria-hidden": "true", children: icon }), (0, jsx_runtime_1.jsx)("h3", { className: "hd-bento-title", children: title }), description && (0, jsx_runtime_1.jsx)("p", { className: "hd-bento-text", children: description }), href && ((0, jsx_runtime_1.jsxs)("span", { className: "hd-bento-cta", "aria-hidden": "true", children: [cta, " ", (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "arrow-right", size: "sm" })] }))] })] }));
+    const cls = (0, utils_js_1.cx)("hd-bento-card", `is-${size}`, !!visual && "has-visual", !!href && "is-link", className);
+    return href ? ((0, jsx_runtime_1.jsx)("a", { className: cls, href: href, children: body })) : ((0, jsx_runtime_1.jsx)("article", { className: cls, children: body }));
+}
+/**
+ * Slides that snap into place as you swipe or scroll, with Previous and Next buttons and a dot for each
+ * slide. When it plays by itself it pauses on hover, on focus, off screen and for good with its Pause
+ * button, and never under reduced motion.
+ */
+function Carousel({ children, label, perView = 1, autoplay = 0, dots = true, className }) {
+    const slides = react_1.Children.toArray(children);
+    const n = slides.length;
+    const root = (0, react_1.useRef)(null);
+    const track = (0, react_1.useRef)(null);
+    const [index, setIndex] = (0, react_1.useState)(0);
+    const [paused, setPaused] = (0, react_1.useState)(false);
+    const [held, setHeld] = (0, react_1.useState)(false);
+    const reduced = (0, effects_js_1.useReducedMotion)();
+    const inView = (0, effects_js_1.useInView)(root, { once: false, rootMargin: "0px" });
+    const visible = (0, react_1.useRef)(1);
+    const go = (0, react_1.useCallback)((i) => {
+        const t = track.current;
+        if (!t)
+            return;
+        const max = Math.max(0, n - visible.current);
+        const next = i > max ? 0 : i < 0 ? max : i;
+        const slide = t.children[next];
+        const left = slide ? slide.offsetLeft - t.offsetLeft : 0;
+        if (typeof t.scrollTo === "function")
+            t.scrollTo({ left, behavior: (0, utils_js_1.prefersReducedMotion)() ? "auto" : "smooth" });
+        else
+            t.scrollLeft = left;
+        setIndex(next);
+    }, [n]);
+    // Follow the scroll position, so a swipe or a scroll moves the dots too.
+    (0, react_1.useEffect)(() => {
+        const t = track.current;
+        if (!t)
+            return;
+        let raf = 0;
+        const read = () => {
+            raf = 0;
+            const first = t.children[0];
+            const w = first?.offsetWidth || t.clientWidth || 1;
+            const gap = parseFloat(getComputedStyle(t).columnGap) || 0;
+            visible.current = Math.max(1, Math.round((t.clientWidth + gap) / (w + gap)));
+            setIndex(Math.max(0, Math.min(n - 1, Math.round(t.scrollLeft / (w + gap)))));
+        };
+        const onScroll = () => { if (!raf)
+            raf = requestAnimationFrame(read); };
+        read();
+        t.addEventListener("scroll", onScroll, { passive: true });
+        return () => {
+            cancelAnimationFrame(raf);
+            t.removeEventListener("scroll", onScroll);
+        };
+    }, [n]);
+    const playing = autoplay > 0 && !reduced && !paused && !held && inView;
+    (0, react_1.useEffect)(() => {
+        if (!playing)
+            return;
+        const id = window.setInterval(() => go(index + 1), autoplay);
+        return () => window.clearInterval(id);
+    }, [playing, autoplay, index, go]);
+    const onKey = (e) => {
+        if (e.target !== track.current)
+            return;
+        if (e.key === "ArrowRight") {
+            e.preventDefault();
+            go(index + 1);
+        }
+        else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            go(index - 1);
+        }
+    };
+    const pages = Math.max(1, n - visible.current + 1);
+    return ((0, jsx_runtime_1.jsxs)("section", { ref: root, "aria-roledescription": "carousel", "aria-label": label, className: (0, utils_js_1.cx)("hd-carousel", className), style: { "--hd-per-view": Math.max(1, perView) }, onPointerEnter: (e) => e.pointerType !== "touch" && setHeld(true), onPointerLeave: () => setHeld(false), onFocus: () => setHeld(true), onBlur: (e) => !e.currentTarget.contains(e.relatedTarget) && setHeld(false), children: [(0, jsx_runtime_1.jsx)("div", { ref: track, className: "hd-carousel-track", tabIndex: 0, "aria-label": `${label}, slides`, onKeyDown: onKey, "aria-live": playing ? "off" : "polite", children: slides.map((s, i) => ((0, jsx_runtime_1.jsx)("div", { className: "hd-carousel-slide", role: "group", "aria-roledescription": "slide", "aria-label": `${i + 1} of ${n}`, children: s }, i))) }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-carousel-controls", children: [autoplay > 0 && !reduced && ((0, jsx_runtime_1.jsx)(controls_js_1.IconButton, { size: "sm", variant: "secondary", label: paused ? "Play slides" : "Pause slides", "aria-pressed": paused, onClick: () => setPaused((p) => !p), children: (0, jsx_runtime_1.jsx)("svg", { className: "hd-icon hd-icon-sm", viewBox: "0 0 24 24", "aria-hidden": "true", children: paused ? (0, jsx_runtime_1.jsx)("path", { d: "M7 5v14l11-7z", fill: "currentColor", stroke: "none" }) : (0, jsx_runtime_1.jsx)("path", { d: "M8 5v14M16 5v14", strokeWidth: "2.5" }) }) })), dots && pages > 1 && ((0, jsx_runtime_1.jsx)("div", { className: "hd-carousel-dots", children: Array.from({ length: pages }, (_, i) => ((0, jsx_runtime_1.jsx)("button", { type: "button", className: "hd-carousel-dot", "aria-label": `Go to slide ${i + 1}`, "aria-current": i === Math.min(index, pages - 1) ? "true" : undefined, onClick: () => go(i) }, i))) })), (0, jsx_runtime_1.jsxs)("div", { className: "hd-carousel-arrows", children: [(0, jsx_runtime_1.jsx)(controls_js_1.IconButton, { size: "sm", variant: "secondary", label: "Previous slide", onClick: () => go(index - 1), children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "chevron-left", size: "sm" }) }), (0, jsx_runtime_1.jsx)(controls_js_1.IconButton, { size: "sm", variant: "secondary", label: "Next slide", onClick: () => go(index + 1), children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "chevron-right", size: "sm" }) })] })] })] }));
+}
+/**
+ * Cards stacked with the next two peeking out behind. Next sends the top card off to the side and round
+ * to the back; it can also be flicked away with a mouse, pen or finger. Only the top card is read out.
+ */
+function CardStack({ children, label, autoplay = 0, className }) {
+    const cards = react_1.Children.toArray(children);
+    const n = cards.length;
+    const root = (0, react_1.useRef)(null);
+    const [top, setTop] = (0, react_1.useState)(0);
+    const [leaving, setLeaving] = (0, react_1.useState)(null);
+    const [drag, setDrag] = (0, react_1.useState)(0);
+    const [held, setHeld] = (0, react_1.useState)(false);
+    const start = (0, react_1.useRef)(null);
+    const reduced = (0, effects_js_1.useReducedMotion)();
+    const inView = (0, effects_js_1.useInView)(root, { once: false, rootMargin: "0px" });
+    const next = (0, react_1.useCallback)((dir = 1) => {
+        if (n < 2 || leaving)
+            return;
+        if ((0, utils_js_1.prefersReducedMotion)() || dir === -1) {
+            setTop((t) => (t + dir + n) % n);
+            return;
+        }
+        setLeaving(dir);
+        window.setTimeout(() => {
+            setTop((t) => (t + 1) % n);
+            setLeaving(null);
+            setDrag(0);
+        }, 280);
+    }, [n, leaving]);
+    (0, react_1.useEffect)(() => {
+        if (!autoplay || reduced || held || !inView || n < 2)
+            return;
+        const id = window.setInterval(() => next(1), autoplay);
+        return () => window.clearInterval(id);
+    }, [autoplay, reduced, held, inView, next, n]);
+    const onDown = (e) => {
+        if (reduced || e.target.closest("a, button, input, select, textarea"))
+            return;
+        start.current = e.clientX;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+    };
+    const onMove = (e) => {
+        if (start.current !== null)
+            setDrag(e.clientX - start.current);
+    };
+    const onUp = () => {
+        if (start.current === null)
+            return;
+        start.current = null;
+        if (Math.abs(drag) > 80)
+            next(1);
+        else
+            setDrag(0);
+    };
+    return ((0, jsx_runtime_1.jsxs)("section", { ref: root, "aria-roledescription": "card stack", "aria-label": label, className: (0, utils_js_1.cx)("hd-stack", className), onPointerEnter: () => setHeld(true), onPointerLeave: () => setHeld(false), children: [(0, jsx_runtime_1.jsx)("div", { className: "hd-stack-deck", children: cards.map((c, i) => {
+                    const pos = (i - top + n) % n;
+                    const front = pos === 0;
+                    const style = { "--hd-pos": pos, zIndex: n - pos };
+                    if (front && drag)
+                        style["--hd-drag"] = `${drag}px`;
+                    return ((0, jsx_runtime_1.jsx)("div", { className: (0, utils_js_1.cx)("hd-stack-card", front && "is-front", front && leaving && "is-leaving", front && !!drag && "is-dragging", pos > 2 && "is-hidden"), style: style, "aria-hidden": !front || undefined, inert: !front || undefined, onPointerDown: front ? onDown : undefined, onPointerMove: front ? onMove : undefined, onPointerUp: front ? onUp : undefined, onPointerCancel: front ? onUp : undefined, children: c }, i));
+                }) }), n > 1 && ((0, jsx_runtime_1.jsxs)("div", { className: "hd-stack-controls", children: [(0, jsx_runtime_1.jsx)(controls_js_1.IconButton, { size: "sm", variant: "secondary", label: "Previous card", onClick: () => next(-1), children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "chevron-left", size: "sm" }) }), (0, jsx_runtime_1.jsxs)("span", { className: "hd-stack-count", "aria-live": "polite", children: [top + 1, " of ", n] }), (0, jsx_runtime_1.jsx)(controls_js_1.IconButton, { size: "sm", variant: "secondary", label: "Next card", onClick: () => next(1), children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "chevron-right", size: "sm" }) })] }))] }));
+}
+/**
+ * A list that fills itself in one row at a time when it first scrolls into view, and slides each new row
+ * in after that, pushing the others along. For a feed of events beside a hero. Under reduced motion,
+ * and before the script runs, every row is there at once.
+ */
+function AnimatedList({ items, interval = 900, newestFirst = true, label, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const [shown, setShown] = (0, react_1.useState)(items.length);
+    const [armed, setArmed] = (0, react_1.useState)(false);
+    const inView = (0, effects_js_1.useInView)(ref);
+    (0, utils_js_1.useIsoLayoutEffect)(() => {
+        if ((0, utils_js_1.prefersReducedMotion)() || typeof IntersectionObserver === "undefined")
+            return;
+        setArmed(true);
+        setShown(0);
+    }, []);
+    (0, react_1.useEffect)(() => {
+        if (!armed || !inView || shown >= items.length)
+            return;
+        const id = window.setTimeout(() => setShown((s) => s + 1), shown === 0 ? 120 : interval);
+        return () => window.clearTimeout(id);
+    }, [armed, inView, shown, items.length, interval]);
+    const rows = items.slice(0, armed ? shown : items.length).map((node, i) => ({ node, i }));
+    if (newestFirst)
+        rows.reverse();
+    return ((0, jsx_runtime_1.jsx)("ul", { ref: ref, "aria-label": label, className: (0, utils_js_1.cx)("hd-alist", armed && "is-armed", className), children: rows.map(({ node, i }) => ((0, jsx_runtime_1.jsx)("li", { className: "hd-alist-row", children: (0, jsx_runtime_1.jsx)("div", { className: "hd-alist-inner", children: node }) }, i))) }));
+}
+const toLine = (l) => typeof l === "string" ? (l.startsWith("$ ") ? { text: l.slice(2), kind: "command" } : { text: l, kind: "output" }) : { text: l.text, kind: l.kind ?? "output" };
+/**
+ * A terminal window that types its commands and prints their output, once, when it scrolls into view;
+ * Replay runs it again. Screen readers get the whole session as text. Under reduced motion it is all
+ * there at once.
+ */
+function Terminal({ lines, title = "Terminal", typeSpeed = 34, lineDelay = 420, className }) {
+    const all = lines.map(toLine);
+    const ref = (0, react_1.useRef)(null);
+    const inView = (0, effects_js_1.useInView)(ref);
+    const [run, setRun] = (0, react_1.useState)(0);
+    const [pos, setPos] = (0, react_1.useState)({ line: all.length, chars: 0 });
+    const [armed, setArmed] = (0, react_1.useState)(false);
+    (0, utils_js_1.useIsoLayoutEffect)(() => {
+        if ((0, utils_js_1.prefersReducedMotion)() || typeof IntersectionObserver === "undefined")
+            return;
+        setArmed(true);
+        setPos({ line: 0, chars: 0 });
+    }, []);
+    (0, react_1.useEffect)(() => {
+        if (!armed || !inView)
+            return;
+        if (pos.line >= all.length)
+            return;
+        const cur = all[pos.line];
+        let id = 0;
+        if (cur.kind === "command" && pos.chars < cur.text.length) {
+            id = window.setTimeout(() => setPos((p) => ({ ...p, chars: p.chars + 1 })), typeSpeed * (0.6 + Math.random() * 0.8));
+        }
+        else {
+            id = window.setTimeout(() => setPos((p) => ({ line: p.line + 1, chars: 0 })), cur.kind === "command" ? lineDelay * 1.4 : lineDelay);
+        }
+        return () => window.clearTimeout(id);
+    }, [armed, inView, pos, run, all.length, typeSpeed, lineDelay]);
+    const done = pos.line >= all.length;
+    const transcript = all.map((l) => (l.kind === "command" ? `$ ${l.text}` : l.text)).join("\n");
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, className: (0, utils_js_1.cx)("hd-term", className), "data-theme": "dark", children: [(0, jsx_runtime_1.jsxs)("div", { className: "hd-term-bar", children: [(0, jsx_runtime_1.jsxs)("span", { className: "hd-term-lights", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("i", {}), (0, jsx_runtime_1.jsx)("i", {}), (0, jsx_runtime_1.jsx)("i", {})] }), (0, jsx_runtime_1.jsx)("span", { className: "hd-term-title", children: title }), armed && ((0, jsx_runtime_1.jsxs)("button", { type: "button", className: "hd-term-replay", disabled: !done, onClick: () => { setPos({ line: 0, chars: 0 }); setRun((r) => r + 1); }, children: [(0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "rotate-ccw", size: "sm" }), " Replay"] }))] }), (0, jsx_runtime_1.jsx)("pre", { className: "hd-visually-hidden", children: transcript }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-term-body", "aria-hidden": "true", children: [all.map((l, i) => {
+                        if (i > pos.line || (i === pos.line && l.kind !== "command"))
+                            return null;
+                        const typing = i === pos.line;
+                        return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-term-line", `is-${l.kind}`), children: [l.kind === "command" && (0, jsx_runtime_1.jsx)("span", { className: "hd-term-prompt", children: "$" }), (0, jsx_runtime_1.jsx)("span", { children: typing ? l.text.slice(0, pos.chars) : l.text }), typing && (0, jsx_runtime_1.jsx)("span", { className: "hd-term-caret" })] }, i));
+                    }), done && armed && ((0, jsx_runtime_1.jsxs)("div", { className: "hd-term-line is-command", children: [(0, jsx_runtime_1.jsx)("span", { className: "hd-term-prompt", children: "$" }), (0, jsx_runtime_1.jsx)("span", { className: "hd-term-caret" })] }))] })] }));
+}
+/** A frame for a product picture or a live component: a browser window or a phone. It is decoration around what's inside. */
+function DeviceFrame({ children, variant = "browser", url = "waybill.app", className }) {
+    if (variant === "phone")
+        return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-device", "is-phone", className), children: [(0, jsx_runtime_1.jsx)("span", { className: "hd-device-island", "aria-hidden": "true" }), (0, jsx_runtime_1.jsx)("div", { className: "hd-device-screen", children: children })] }));
+    return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-device", "is-browser", className), children: [(0, jsx_runtime_1.jsxs)("div", { className: "hd-device-bar", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsxs)("span", { className: "hd-term-lights", children: [(0, jsx_runtime_1.jsx)("i", {}), (0, jsx_runtime_1.jsx)("i", {}), (0, jsx_runtime_1.jsx)("i", {})] }), (0, jsx_runtime_1.jsxs)("span", { className: "hd-device-url", children: [(0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "lock", size: "sm" }), url] })] }), (0, jsx_runtime_1.jsx)("div", { className: "hd-device-screen", children: children })] }));
+}
+
+}, {"react/jsx-runtime":1,"react":7,"./controls.js":13,"./effects.js":24,"./icon.js":14,"./utils.js":16}],
+/* 27 */ [function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DEMOS = void 0;
@@ -22521,6 +23413,65 @@ demo("ScrollProgress", "Inside a scrolling panel", () => {
 });
 demo("Hero", "Centred, on an aurora", () => ((0, jsx_runtime_1.jsx)(index_js_1.Hero, { eyebrow: "New: live tracking pages", title: "Ship every order the day it comes in", highlight: "every order", description: "Labels, rates and tracking for every carrier, in one place.", actions: (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(index_js_1.Button, { size: "lg", children: "Start free" }), (0, jsx_runtime_1.jsx)(index_js_1.Button, { size: "lg", variant: "secondary", children: "Book a demo" })] }) })));
 demo("Hero", "With a product picture, on a grid", () => ((0, jsx_runtime_1.jsx)(index_js_1.Hero, { background: "grid", title: "Your shipping, on one screen", highlight: "one screen", description: "See every order, label and parcel as it moves.", actions: (0, jsx_runtime_1.jsx)(index_js_1.Button, { children: "See it live" }), visual: (0, jsx_runtime_1.jsx)(index_js_1.TiltCard, { children: (0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: "Today" }), (0, jsx_runtime_1.jsxs)("p", { className: "docs-fx-title", children: [(0, jsx_runtime_1.jsx)(index_js_1.RollingNumber, { value: 312 }), " orders shipped"] })] }) }) })));
+demo("Hero", "On a mesh gradient", () => ((0, jsx_runtime_1.jsx)(index_js_1.Hero, { background: "mesh", eyebrow: (0, jsx_runtime_1.jsx)(index_js_1.ShinyText, { children: "New: returns that run themselves" }), title: "Every parcel, every carrier, one place", highlight: "one place", description: "Waybill prints the labels, books the pickups and answers where's my order.", actions: (0, jsx_runtime_1.jsx)(index_js_1.Button, { size: "lg", children: "Start free" }) })));
+demo("ShinyText", "On an eyebrow", () => ((0, jsx_runtime_1.jsx)(index_js_1.Badge, { children: (0, jsx_runtime_1.jsx)(index_js_1.ShinyText, { children: "New: live tracking pages" }) })));
+demo("ShinyText", "On a heading, in another role", () => ((0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: (0, jsx_runtime_1.jsx)(index_js_1.ShinyText, { color: "chart-3", duration: 4, children: "Delivered on time" }) })));
+demo("Typewriter", "In a headline", () => ((0, jsx_runtime_1.jsxs)("h2", { className: "docs-fx-title", children: ["Waybill handles ", (0, jsx_runtime_1.jsx)(index_js_1.Typewriter, { phrases: ["labels", "returns", "tracking emails"] })] })));
+demo("ClickSpark", "Round a main action", () => ((0, jsx_runtime_1.jsx)(index_js_1.ClickSpark, { children: (0, jsx_runtime_1.jsx)(index_js_1.Button, { icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "printer" }), children: "Print 24 labels" }) })));
+demo("ClickSpark", "Bigger, in another role", () => ((0, jsx_runtime_1.jsx)(index_js_1.ClickSpark, { color: "chart-3", count: 12, size: 28, children: (0, jsx_runtime_1.jsx)(index_js_1.Button, { variant: "secondary", children: "Mark as delivered" }) })));
+/* ------------------------------------------------------------ Backgrounds */
+demo("MeshGradient", "Behind a hero", () => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-fx-stage docs-fx-tall", children: [(0, jsx_runtime_1.jsx)(index_js_1.MeshGradient, {}), (0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Orders in, labels out" })] })));
+demo("MeshGradient", "Bold, in three roles", () => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-fx-stage docs-fx-tall", children: [(0, jsx_runtime_1.jsx)(index_js_1.MeshGradient, { colors: ["chart-2", "chart-4", "primary"], softness: 0.1, warp: 1.3 }), (0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Every parcel, tracked" })] })));
+demo("LightRays", "On a dark band", () => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-fx-stage docs-fx-tall", "data-theme": "dark", children: [(0, jsx_runtime_1.jsx)(index_js_1.LightRays, { color: "primary", intensity: 0.8 }), (0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Ship tonight" })] })));
+demo("LightRays", "From the corner, over the page", () => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-fx-stage docs-fx-tall", children: [(0, jsx_runtime_1.jsx)(index_js_1.LightRays, { color: "chart-3", origin: "top-left", intensity: 0.45 }), (0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Bright, not loud" })] })));
+demo("FlowLines", "Lines that follow the pointer", () => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-fx-stage docs-fx-tall", children: [(0, jsx_runtime_1.jsx)(index_js_1.FlowLines, {}), (0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Every shop, in sync" })] })));
+demo("FlowLines", "Fewer, wider, on a dark band", () => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-fx-stage docs-fx-tall", "data-theme": "dark", children: [(0, jsx_runtime_1.jsx)(index_js_1.FlowLines, { colors: ["accent", "chart-3"], lines: 8, width: 2, amplitude: 0.18 }), (0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "From cart to doorstep" })] })));
+demo("DotField", "Glows under the pointer, ripples on a click", () => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-fx-stage docs-fx-tall", children: [(0, jsx_runtime_1.jsx)(index_js_1.DotField, {}), (0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Click anywhere" })] })));
+/* --------------------------------------------------------------- Showcase */
+const DOCK_ITEMS = [
+    { label: "Orders", icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "package" }), active: true },
+    { label: "Labels", icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "printer" }) },
+    { label: "Pickups", icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "truck" }) },
+    { label: "Tracking", icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "map-pin" }) },
+    { label: "Returns", icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "rotate-ccw" }) },
+    { label: "Reports", icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "chart-column" }) },
+    { label: "Settings", icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "settings" }) },
+];
+demo("Dock", "Swells under the pointer", () => (0, jsx_runtime_1.jsx)(index_js_1.Dock, { items: DOCK_ITEMS, label: "Waybill" }));
+demo("Dock", "Smaller, swelling more", () => (0, jsx_runtime_1.jsx)(index_js_1.Dock, { items: DOCK_ITEMS.slice(0, 4), size: 40, magnify: 2, label: "Quick actions" }));
+demo("BentoGrid", "Features of mixed sizes", () => ((0, jsx_runtime_1.jsxs)(index_js_1.BentoGrid, { children: [(0, jsx_runtime_1.jsx)(index_js_1.BentoCard, { size: "lg", href: "#rates", title: "The cheapest rate that still arrives on time", description: "Every carrier you connect, checked against the date you promised at checkout.", visual: (0, jsx_runtime_1.jsx)(index_js_1.ChartCard, { title: "Saved this month", categories: ["W1", "W2", "W3", "W4"], series: [{ name: "Saved", values: [84, 132, 118, 176] }], format: (v) => `$${v}` }) }), (0, jsx_runtime_1.jsx)(index_js_1.BentoCard, { icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "printer" }), href: "#labels", title: "One click, every label", description: "Print the whole day's batch at once." }), (0, jsx_runtime_1.jsx)(index_js_1.BentoCard, { icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "rotate-ccw" }), href: "#returns", title: "Returns without email", description: "Customers print their own label." }), (0, jsx_runtime_1.jsx)(index_js_1.BentoCard, { size: "wide", href: "#tracking", title: "Tracking that sounds like you", description: "One page for every carrier, in your colours and your words.", visual: (0, jsx_runtime_1.jsxs)("div", { className: "docs-bento-pills", children: [(0, jsx_runtime_1.jsx)(index_js_1.Badge, { tone: "success", children: "Delivered" }), (0, jsx_runtime_1.jsx)(index_js_1.Badge, { tone: "primary", children: "Out for delivery" }), (0, jsx_runtime_1.jsx)(index_js_1.Badge, { children: "In transit" })] }) }), (0, jsx_runtime_1.jsx)(index_js_1.BentoCard, { icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "zap" }), title: "Pickups booked for you", description: "Booked with the carrier as soon as labels print." })] })));
+const STORIES = [
+    { shop: "Oakline Goods", quote: "We used to lose an afternoon a week to labels. Now it's ten minutes.", who: "Mara, founder" },
+    { shop: "Lumen Candles", quote: "Returns went from a dozen emails each to none at all.", who: "Theo, operations" },
+    { shop: "Field & Fern", quote: "The tracking page is the first one customers have ever complimented.", who: "Ines, support" },
+    { shop: "Copper Kettle", quote: "Picking the cheapest on-time carrier paid for Waybill in a month.", who: "Sam, finance" },
+];
+demo("Carousel", "One at a time", () => ((0, jsx_runtime_1.jsx)(index_js_1.Carousel, { label: "Customer stories", children: STORIES.map((s) => ((0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsxs)("p", { className: "docs-quote", children: ["\u201C", s.quote, "\u201D"] }), (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: [s.who, ", ", s.shop] })] }, s.shop))) })));
+demo("Carousel", "Two in view, playing on its own", () => ((0, jsx_runtime_1.jsx)(index_js_1.Carousel, { label: "More customer stories", perView: 2, autoplay: 4000, children: STORIES.map((s) => ((0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: s.shop }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: s.quote })] }, s.shop))) })));
+demo("CardStack", "Flick through", () => ((0, jsx_runtime_1.jsx)(index_js_1.CardStack, { label: "What customers say", children: STORIES.map((s) => ((0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: s.shop }), (0, jsx_runtime_1.jsxs)("p", { className: "docs-quote", children: ["\u201C", s.quote, "\u201D"] }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: s.who })] }, s.shop))) })));
+const EVENTS = [
+    { icon: "package", title: "Order #4482 came in", meta: "Shopify, just now" },
+    { icon: "printer", title: "24 labels printed", meta: "Royal Mail, 1 min ago" },
+    { icon: "truck", title: "Pickup booked for 4 pm", meta: "Evri, 2 min ago" },
+    { icon: "circle-check", title: "Order #4471 delivered", meta: "DPD, 5 min ago" },
+    { icon: "rotate-ccw", title: "Return received, refund sent", meta: "Order #4466, 8 min ago" },
+];
+demo("AnimatedList", "A feed that fills in", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-stack", children: (0, jsx_runtime_1.jsx)(index_js_1.AnimatedList, { label: "Activity", items: EVENTS.map((e) => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-note", children: [(0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: e.icon }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: e.title }), (0, jsx_runtime_1.jsx)("span", { className: "docs-muted", children: e.meta })] })] }))) }) })));
+demo("AnimatedList", "Rows added live", () => {
+    const [rows, setRows] = (0, react_1.useState)(["Order #4490 came in"]);
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)(index_js_1.Button, { variant: "secondary", onClick: () => setRows((list) => [...list, `Order #${4490 + list.length} came in`]), children: "Add an order" }), (0, jsx_runtime_1.jsx)(index_js_1.AnimatedList, { label: "New orders", items: rows.map((text) => (0, jsx_runtime_1.jsx)("div", { className: "docs-note", children: text })) })] }));
+});
+demo("Terminal", "Install and first run", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-stack docs-wide", children: (0, jsx_runtime_1.jsx)(index_js_1.Terminal, { title: "~/shop", lines: [
+            "$ npm install @waybill/cli",
+            { text: "added 1 package in 2s", kind: "muted" },
+            "$ waybill print --today",
+            "Found 24 orders ready to ship",
+            "Picking the cheapest on-time carrier for each…",
+            { text: "✓ 24 labels printed, pickup booked for 4 pm", kind: "success" },
+        ] }) })));
+demo("DeviceFrame", "A browser", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-stack docs-wide", children: (0, jsx_runtime_1.jsx)(index_js_1.DeviceFrame, { url: "waybill.app/orders", children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-device-demo", children: [(0, jsx_runtime_1.jsx)(index_js_1.Stat, { label: "To ship", value: 142 }), (0, jsx_runtime_1.jsx)(index_js_1.Stat, { label: "Printed", value: 118 }), (0, jsx_runtime_1.jsx)(index_js_1.Stat, { label: "Saved", value: 212, format: (v) => `$${Math.round(v)}` })] }) }) })));
+demo("DeviceFrame", "A phone", () => ((0, jsx_runtime_1.jsx)(index_js_1.DeviceFrame, { variant: "phone", children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-device-phone", children: [(0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "Order #4482" }), (0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: "Out for delivery" }), (0, jsx_runtime_1.jsx)(index_js_1.Steps, { steps: [{ label: "Booked" }, { label: "Picked up" }, { label: "Out" }, { label: "Here" }], current: 2, orientation: "vertical" })] }) })));
+demo("BentoCard", "One card, linked", () => ((0, jsx_runtime_1.jsxs)(index_js_1.BentoGrid, { children: [(0, jsx_runtime_1.jsx)(index_js_1.BentoCard, { size: "wide", icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "package" }), title: "Returns in two taps", description: "Customers print a label from the tracking page. You approve it from your phone.", href: "#" }), (0, jsx_runtime_1.jsx)(index_js_1.BentoCard, { icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "bell" }), title: "Quiet alerts", description: "Only the parcels that need you." })] })));
 
 }, {"react/jsx-runtime":1,"react":7,"../packages/react/src/index.js":12}]
 ];

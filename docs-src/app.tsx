@@ -197,7 +197,7 @@ function Crumbs({ site }: { site: Site }) {
 
 /* ------------------------------------------------------------------ home */
 
-const SHOWCASE: Array<[string, string]> = [["Button", "Variants"], ["Steps", "Animated"], ["Switch", "On and off"], ["ProgressRing", "Sizes and tones"], ["Magnetic", "Around the main action"], ["WordCycle", "In a headline"]];
+const SHOWCASE: Array<[string, string]> = [["Button", "Variants"], ["Steps", "Animated"], ["Switch", "On and off"], ["Dock", "Smaller, swelling more"], ["AnimatedList", "A feed that fills in"], ["Typewriter", "In a headline"]];
 
 function Home({ site }: { site: Site }) {
   const { counts } = site.meta;
@@ -496,7 +496,7 @@ const PROP_COLUMNS: Column<PropRow>[] = [
 function ComponentPage({ site }: { site: Site }) {
   const p = site.page;
   const demos = DEMOS[p.name!] || [];
-  const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon", Effects: "effects" }[p.group!] || (["Steps"].includes(p.name!) ? "steps" : "flows");
+  const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon", Effects: "effects", Backgrounds: "shaders", Showcase: "showcase" }[p.group!] || (["Steps"].includes(p.name!) ? "steps" : "flows");
   const nativeEl = p.extends?.includes("InputLike") ? "input> or <textarea" : p.extends?.match(/HTMLAttributes<HTML(\w+)Element>/)?.[1]?.toLowerCase();
   return (
     <article>

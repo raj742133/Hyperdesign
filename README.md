@@ -18,11 +18,11 @@
 
 <br>
 
-**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 68 components in every state, 79 icons, 9 patterns, a React library of 74 components (landing-page effects among them), and a contrast check that runs before anything ships.
+**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 82 components in every state, 79 icons, 9 patterns, a React library of 89 components (landing-page effects, GPU backgrounds and showcase pieces among them), and a contrast check that runs before anything ships.
 
 <table>
 <tr>
-<td align="center" width="20%"><h3>68</h3><sub>components, each with states, keys and words</sub></td>
+<td align="center" width="20%"><h3>82</h3><sub>components, each with states, keys and words</sub></td>
 <td align="center" width="20%"><h3>79</h3><sub>icons at three sizes, one weight</sub></td>
 <td align="center" width="20%"><h3>74</h3><sub>React components, 94 tests</sub></td>
 <td align="center" width="20%"><h3>42</h3><sub>colour roles, light and dark</sub></td>
@@ -63,13 +63,15 @@
 
 | Group | Effects | React |
 | --- | --- | --- |
-| Text | Words or letters rise in out of a blur, letters that decode, words painted with a drifting gradient, digits that roll, one word in a headline that cycles | `<TextReveal />` `<ScrambleText />` `<GradientText />` `<RollingNumber />` `<WordCycle />` |
+| Text | Words or letters rise in out of a blur, letters that decode, words painted with a drifting gradient, a light that sweeps across a label, digits that roll, one word in a headline that cycles, a headline that types and deletes its last words | `<TextReveal />` `<ScrambleText />` `<GradientText />` `<ShinyText />` `<RollingNumber />` `<WordCycle />` `<Typewriter />` |
 | Backgrounds | Drifting aurora, a grid or dots that light under the pointer, a spotlight that follows it, film grain, joined particles on a canvas | `<Aurora />` `<GridPattern />` `<Spotlight />` `<Grain />` `<Particles />` |
-| Surfaces | Cards that lean in 3D, cards whose surface and border light up near the pointer, a button pulled towards it, a light that laps a border | `<TiltCard />` `<SpotlightCard />` `<SpotlightGroup />` `<Magnetic />` `<GlowBorder />` |
+| GPU backgrounds | Silk folds of four colours that lean to the pointer, rays of light from the top, flowing lines that bend round the pointer, a dot grid that glows under it and ripples on a click. WebGL, with a CSS gradient where it is missing | `<MeshGradient />` `<LightRays />` `<FlowLines />` `<DotField />` |
+| Surfaces | Cards that lean in 3D, cards whose surface and border light up near the pointer, a button pulled towards it, a light that laps a border, sparks where a click lands | `<TiltCard />` `<SpotlightCard />` `<SpotlightGroup />` `<Magnetic />` `<GlowBorder />` `<ClickSpark />` |
 | Scroll | Blocks that play in on view one after another, an endless row with a Pause button, a reading progress bar | `<Reveal />` `<Marquee />` `<ScrollProgress />` |
-| Heroes | A landing hero built from the rest: a background, a headline that rises in, the actions and a product picture | `<Hero />` |
+| Heroes | A landing hero built from the rest: a background (any of the above), a headline that rises in, the actions and a product picture | `<Hero />` |
+| Showcase | A dock that swells under the pointer, a bento grid of feature cards, a carousel and a swipeable card stack, a feed that fills in row by row, a terminal that types its commands, browser and phone frames | `<Dock />` `<BentoGrid />` `<Carousel />` `<CardStack />` `<AnimatedList />` `<Terminal />` `<DeviceFrame />` |
 
-Every effect takes colour roles (`primary`, `accent`, `chart-3`), never hex, so it follows light and dark and any brand the tokens are built from. They are CSS and one small canvas, with no animation library, and they render on the server with their text in place. The rules for when to use one, and when not to, are in [`components.md`](skills/hyperdesign/references/components.md#effects).
+Every effect takes colour roles (`primary`, `accent`, `chart-3`), never hex, so it follows light and dark and any brand the tokens are built from. They are CSS, a canvas and small WebGL shaders written for this library, with no animation library, and they render on the server with their text in place. The rules for when to use one, and when not to, are in [`components.md`](skills/hyperdesign/references/components.md#effects).
 
 <br>
 
@@ -90,7 +92,7 @@ Every effect takes colour roles (`primary`, `accent`, `chart-3`), never hex, so 
 Every component has its anatomy, states, keyboard map, words and motion in [`components.md`](skills/hyperdesign/references/components.md). Open [`gallery.html`](skills/hyperdesign/components/gallery.html) in a browser to try them all, in both themes.
 
 <details>
-<summary><b>All 68 components</b></summary>
+<summary><b>All 82 components</b></summary>
 <br>
 
 | Group | Components |
@@ -101,7 +103,9 @@ Every component has its anatomy, states, keyboard map, words and motion in [`com
 | Content | Card, stat with count-up, chart card, table, wallet card stack, avatar, accordion, pricing card, chip, progress bar, banner, keyboard key, band |
 | Feedback | Toast, modal and sheet, skeleton to content, empty state, error state, success receipt, connected progress, selection toolbar, theme switch, loader |
 | Flows | Animated steps, timeline, step flow, onboarding checklist, progress ring, task flow |
-| Effects | Text reveal, scramble text, gradient text, rolling number, word cycle, aurora, grid pattern, spotlight, grain, particles, tilt card, spotlight card, magnetic, glow border, reveal, marquee, scroll progress, effects hero |
+| Effects | Text reveal, scramble text, gradient text, shiny text, rolling number, word cycle, typewriter, aurora, grid pattern, spotlight, grain, particles, tilt card, spotlight card, magnetic, glow border, click spark, reveal, marquee, scroll progress, effects hero |
+| Backgrounds | Mesh gradient, light rays, flow lines, dot field |
+| Showcase | Dock, bento grid, carousel, card stack, animated list, terminal, device frame |
 | Dates and pages | Date-range picker with a comparison period, hero |
 
 </details>
@@ -145,11 +149,11 @@ How the components combine into the screens most products need, in [`patterns.md
 
 ## React
 
-[`packages/react`](packages/react) is `@hyperdesign/react`: 74 components built only from the tokens, icons included, keyboard and screen-reader ready, tested in a simulated browser. It isn't on npm yet, so build and pack it from this repo:
+[`packages/react`](packages/react) is `@hyperdesign/react`: 89 components built only from the tokens, icons included, keyboard and screen-reader ready, tested in a simulated browser. It isn't on npm yet, so build and pack it from this repo:
 
 ```bash
 cd packages/react && npm install && npm run build && npm pack
-cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.4.0.tgz
+cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.5.0.tgz
 ```
 
 ```tsx
@@ -181,7 +185,9 @@ export function Shipping({ at, stages, retry }) {
 | Feedback | `ToastProvider` and `useToast`, `Skeleton`, `EmptyState`, `ErrorState`, `SelectionToolbar`, `ThemeSwitch` |
 | Dates | `Calendar`, `DatePicker` |
 | Flows | `Steps`, `Timeline`, `StepFlow`, `OnboardingChecklist`, `ProgressRing`, `TaskFlow` |
-| Effects | `TextReveal`, `ScrambleText`, `GradientText`, `RollingNumber`, `WordCycle`, `Aurora`, `GridPattern`, `Spotlight`, `Grain`, `Particles`, `TiltCard`, `SpotlightCard`, `SpotlightGroup`, `Magnetic`, `GlowBorder`, `Reveal`, `Marquee`, `ScrollProgress`, `Hero`, with `useInView` and `useReducedMotion` |
+| Effects | `TextReveal`, `ScrambleText`, `GradientText`, `ShinyText`, `RollingNumber`, `WordCycle`, `Typewriter`, `Aurora`, `GridPattern`, `Spotlight`, `Grain`, `Particles`, `TiltCard`, `SpotlightCard`, `SpotlightGroup`, `Magnetic`, `GlowBorder`, `ClickSpark`, `Reveal`, `Marquee`, `ScrollProgress`, `Hero`, with `useInView` and `useReducedMotion` |
+| Backgrounds | `MeshGradient`, `LightRays`, `FlowLines`, `DotField` (WebGL and canvas, with a CSS fallback) |
+| Showcase | `Dock`, `BentoGrid`, `BentoCard`, `Carousel`, `CardStack`, `AnimatedList`, `Terminal`, `DeviceFrame` |
 | Icons | `Icon`, with `ICON_NAMES` |
 
 Props, the rules it keeps and the tests are in the [package README](packages/react/README.md).

@@ -56,7 +56,13 @@ const GROUPS = [
     ["WordCycle", "Word cycle"], ["Aurora", "Aurora"], ["GridPattern", "Grid pattern"], ["Spotlight", "Spotlight"], ["Grain", "Grain"],
     ["Particles", "Particles"], ["TiltCard", "Tilt card"], ["SpotlightCard", "Spotlight card"], ["SpotlightGroup", "Spotlight card"],
     ["Magnetic", "Magnetic"], ["GlowBorder", "Glow border"], ["Reveal", "Reveal"], ["Marquee", "Marquee"],
-    ["ScrollProgress", "Scroll progress"], ["Hero", "Effects hero"]]],
+    ["ScrollProgress", "Scroll progress"], ["Hero", "Effects hero"], ["ShinyText", "Shiny text"], ["Typewriter", "Typewriter"],
+    ["ClickSpark", "Click spark"]]],
+  ["Backgrounds", "shaders.tsx", [
+    ["MeshGradient", "Mesh gradient"], ["LightRays", "Light rays"], ["FlowLines", "Flow lines"], ["DotField", "Dot field"]]],
+  ["Showcase", "showcase.tsx", [
+    ["Dock", "Dock"], ["BentoGrid", "Bento grid"], ["BentoCard", "Bento grid"], ["Carousel", "Carousel"], ["CardStack", "Card stack"],
+    ["AnimatedList", "Animated list"], ["Terminal", "Terminal"], ["DeviceFrame", "Device frame"]]],
   ["Icons", "icon.tsx", [["Icon", null]]],
 ];
 const TITLES = { ToastProvider: "Toast", useCommandK: "useCommandK" };

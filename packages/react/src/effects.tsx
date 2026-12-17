@@ -6,10 +6,12 @@ import {
   type CSSProperties,
   type ElementType,
   type HTMLAttributes,
+  type MouseEvent as ReactMouseEvent,
   type ReactNode,
   type RefObject,
 } from "react";
 import { IconButton } from "./controls.js";
+import { DotField, FlowLines, LightRays, MeshGradient } from "./shaders.js";
 import { cx, prefersReducedMotion, useIsoLayoutEffect } from "./utils.js";
 
 /*
@@ -70,13 +72,13 @@ export function useInView(ref: RefObject<Element | null>, { once = true, rootMar
   return inView;
 }
 
-type Play = "idle" | "armed" | "in";
+export type Play = "idle" | "armed" | "in";
 
 /**
  * Play-in on first view. Starts "idle" (visible, so the server's HTML reads), arms before the first
  * paint on the client, and plays when the element scrolls in. Reduced motion, or no observer, stays idle.
  */
-function usePlayIn(ref: RefObject<Element | null>, once = true): Play {
+export function usePlayIn(ref: RefObject<Element | null>, once = true): Play {
   const [state, setState] = useState<Play>("idle");
   useIsoLayoutEffect(() => {
     const node = ref.current;
@@ -105,7 +107,7 @@ function usePlayIn(ref: RefObject<Element | null>, once = true): Play {
 }
 
 /** Marks a looping effect paused while it is off screen or the tab is hidden, so it costs nothing there. */
-function usePauseOffscreen(ref: RefObject<HTMLElement | null>) {
+export function usePauseOffscreen(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const node = ref.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
@@ -924,7 +926,8 @@ export interface HeroProps {
   actions?: ReactNode;
   /** A product picture or a working component, shown beside the copy (below it on phones). */
   visual?: ReactNode;
-  background?: "aurora" | "grid" | "particles" | "spotlight" | "none";
+  /** aurora, grid, particles and spotlight are CSS or a small canvas; mesh, rays and flow draw on the GPU; dots ripple on click. */
+  background?: "aurora" | "mesh" | "rays" | "flow" | "dots" | "grid" | "particles" | "spotlight" | "none";
   align?: "center" | "start";
   /** Film grain over the background. */
   grain?: boolean;
@@ -935,6 +938,10 @@ export interface HeroProps {
 export function Hero({ title, highlight, eyebrow, description, actions, visual, background = "aurora", align = "center", grain = true, className }: HeroProps) {
   const bg =
     background === "aurora" ? <Aurora /> :
+    background === "mesh" ? <MeshGradient softness={0.55} /> :
+    background === "rays" ? <LightRays /> :
+    background === "flow" ? <FlowLines /> :
+    background === "dots" ? <DotField /> :
     background === "grid" ? <GridPattern spotlight /> :
     background === "particles" ? <Particles density={0.8} /> :
     background === "spotlight" ? <Spotlight /> : null;
@@ -952,5 +959,172 @@ export function Hero({ title, highlight, eyebrow, description, actions, visual, 
         {visual && <Reveal variant="scale" delay={300} className="hd-fx-hero-visual">{visual}</Reveal>}
       </div>
     </section>
+  );
+}
+
+/* ------------------------------------------------------------- More text */
+
+export interface ShinyTextProps {
+  children: ReactNode;
+  /** The colour role of the light that sweeps across; the text keeps its own colour underneath. */
+  color?: string;
+  /** Seconds for one sweep, including the rest between sweeps. */
+  duration?: number;
+  as?: ElementType;
+  className?: string;
+}
+
+/**
+ * A band of light that sweeps across a short line now and then, like a sheen on metal. The words keep
+ * their colour, so they read the same with the sheen or without it. For a badge or an eyebrow.
+ */
+export function ShinyText({ children, color = "primary", duration = 3.2, as: Tag = "span", className }: ShinyTextProps) {
+  const ref = useRef<HTMLElement>(null);
+  usePauseOffscreen(ref);
+  return (
+    <Tag ref={ref} className={cx("hd-fx-shiny", className)} style={{ "--hd-fx-c": role(color), "--hd-fx-dur": `${duration}s` } as Vars}>
+      {children}
+    </Tag>
+  );
+}
+
+export interface TypewriterProps {
+  /** The phrases, typed one after another. */
+  phrases: string[];
+  /** Milliseconds per letter typed. */
+  typeSpeed?: number;
+  /** Milliseconds per letter deleted. */
+  deleteSpeed?: number;
+  /** Milliseconds a finished phrase stays before it is deleted. */
+  hold?: number;
+  /** Rounds through all the phrases before it stops on the last one. 0 types the first and stops. */
+  loops?: number;
+  /** What screen readers hear instead of the typing. Defaults to the phrases joined with "or". */
+  label?: string;
+  className?: string;
+}
+
+/**
+ * Types a phrase letter by letter behind a blinking caret, deletes it and types the next. It stops after a
+ * few rounds, pauses off screen, and under reduced motion shows the first phrase with no caret.
+ */
+export function Typewriter({ phrases, typeSpeed = 55, deleteSpeed = 28, hold = 1600, loops = 2, label, className }: TypewriterProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const first = phrases[0] ?? "";
+  const [text, setText] = useState(first);
+  const [live, setLive] = useState(false);
+  const inView = useInView(ref, { once: false });
+  const reduced = useReducedMotion();
+  const state = useRef({ phrase: 0, len: first.length, deleting: false, rounds: 0, done: false, started: false });
+  useEffect(() => {
+    if (reduced || !inView || document.hidden || state.current.done || phrases.length === 0) return;
+    const st = state.current;
+    if (!st.started) {
+      st.started = true;
+      st.len = 0;
+      setText("");
+    }
+    setLive(true);
+    let timer = 0;
+    const tick = () => {
+      const target = phrases[st.phrase] ?? "";
+      let wait = typeSpeed;
+      if (!st.deleting) {
+        if (st.len < target.length) {
+          st.len++;
+          wait = typeSpeed * (0.7 + Math.random() * 0.6);
+        } else {
+          const last = st.phrase === phrases.length - 1;
+          if (last) st.rounds++;
+          if ((last && st.rounds >= Math.max(1, loops)) || (loops === 0 && st.phrase === 0) || phrases.length === 1) {
+            st.done = true;
+            setLive(false);
+            return;
+          }
+          st.deleting = true;
+          wait = hold;
+        }
+      } else if (st.len > 0) {
+        st.len--;
+        wait = deleteSpeed;
+      } else {
+        st.deleting = false;
+        st.phrase = (st.phrase + 1) % phrases.length;
+        wait = typeSpeed * 4;
+      }
+      setText((phrases[st.phrase] ?? "").slice(0, st.len));
+      timer = window.setTimeout(tick, wait);
+    };
+    timer = window.setTimeout(tick, typeSpeed * 4);
+    return () => window.clearTimeout(timer);
+  }, [inView, reduced, phrases.join("\u0000"), typeSpeed, deleteSpeed, hold, loops]);
+  return (
+    <span ref={ref} className={cx("hd-fx-type", live && "is-live", className)}>
+      <span className="hd-visually-hidden">{label ?? phrases.join(" or ")}</span>
+      <span aria-hidden="true">
+        {/* The longest phrase holds the width, so nothing after the caret jumps about. */}
+        <span className="hd-fx-type-stage">
+          <span className="hd-fx-type-size">{phrases.reduce((a, b) => (b.length > a.length ? b : a), "")}</span>
+          <span className="hd-fx-type-live">
+            {reduced ? first : text}
+            {!reduced && <span className="hd-fx-type-caret" />}
+          </span>
+        </span>
+      </span>
+    </span>
+  );
+}
+
+/* -------------------------------------------------------------- Click spark */
+
+export interface ClickSparkProps {
+  children: ReactNode;
+  /** The colour role of the sparks. */
+  color?: string;
+  /** How many sparks fly out. */
+  count?: number;
+  /** How far they fly, in pixels. */
+  size?: number;
+  className?: string;
+}
+
+/**
+ * Short sparks that burst from where a click lands inside it (from the middle of the focused control for
+ * a key press). A small reward for a click that matters, such as a first label printed. Nothing under
+ * reduced motion.
+ */
+export function ClickSpark({ children, color = "primary", count = 8, size = 18, className }: ClickSparkProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const onClick = useCallback(
+    (e: ReactMouseEvent) => {
+      const host = ref.current;
+      if (!host || prefersReducedMotion()) return;
+      const r = host.getBoundingClientRect();
+      let x = e.clientX - r.left, y = e.clientY - r.top;
+      if (e.detail === 0) {
+        const t = (e.target as HTMLElement).getBoundingClientRect();
+        x = t.left + t.width / 2 - r.left;
+        y = t.top + t.height / 2 - r.top;
+      }
+      const burst = document.createElement("span");
+      burst.className = "hd-fx-spark";
+      burst.setAttribute("aria-hidden", "true");
+      burst.style.left = `${x}px`;
+      burst.style.top = `${y}px`;
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("i");
+        s.style.setProperty("--hd-a", `${(360 / count) * i}deg`);
+        s.style.setProperty("--hd-d", `${size}px`);
+        burst.appendChild(s);
+      }
+      host.appendChild(burst);
+      window.setTimeout(() => burst.remove(), 600);
+    },
+    [count, size],
+  );
+  return (
+    <span ref={ref} className={cx("hd-fx-sparkhost", className)} style={{ "--hd-fx-c": role(color) } as Vars} onClick={onClick}>
+      {children}
+    </span>
   );
 }

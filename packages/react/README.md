@@ -10,8 +10,8 @@ It isn't on npm yet. Build it from this repo and install the packed file:
 cd packages/react
 npm install
 npm run build
-npm pack                         # makes hyperdesign-react-0.4.0.tgz
-cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.4.0.tgz
+npm pack                         # makes hyperdesign-react-0.5.0.tgz
+cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.5.0.tgz
 ```
 
 React 18 or 19 is a peer dependency. There are no other runtime dependencies.

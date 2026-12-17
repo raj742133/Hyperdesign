@@ -2,6 +2,18 @@
 
 Versions follow `skills/hyperdesign/references/guidance.md`: major when something an app relies on changes, minor when something is added, patch when a value is tuned.
 
+## 1.6.0
+
+Added
+- GPU backgrounds, written from scratch as small WebGL shaders on the colour roles: a mesh gradient of silk folds, light rays from the top, flow lines that bend round the pointer, and a dot field that glows under the pointer and ripples on a click (2D canvas). They start on screen, sleep off screen and in a hidden tab, draw one still frame under reduced motion, and show a CSS gradient of the same roles where WebGL is missing or lost. `Hero` takes them as `background="mesh" | "rays" | "flow" | "dots"`.
+- Showcase components for landing pages: a dock that swells under the pointer, a bento grid of feature cards, a carousel with scroll snap, dots and an autoplay you can pause, a card stack you can swipe or step through, an animated list that fills in row by row, a terminal that types its commands, and browser and phone frames. Each is keyboard and screen-reader ready (one name per dock item, slides named "2 of 4", only the front card reachable, the terminal's whole transcript read at once).
+- Three more effects: shiny text, a typewriter that keeps the headline's width, and click sparks.
+- Specs for all 14 in `references/components.md` (new Backgrounds and Showcase sections), a docs page each with live demos, and new tiles on the docs home.
+- `@hyperdesign/react` 0.5.0 with 15 more components and 16 more tests.
+
+Fixed
+- Horizontal steps no longer run neighbouring labels together when they're narrow, and the docs home has room between the hero and the numbers.
+
 ## 1.5.0
 
 Added

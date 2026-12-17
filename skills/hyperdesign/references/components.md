@@ -164,6 +164,42 @@ The showy layer, for landing pages, launches and empty heroes: the places where 
 
 **Effects hero** (a landing hero built from the effects). A background (aurora, grid, particles or spotlight) with grain, an eyebrow, a headline that rises in with picked-out words painted, one line under it and one or two actions; an optional product picture sits beside the copy and drops below it on phones. One `h1`.
 
+**Shiny text** (a sheen across a short line). A narrow band of a colour role, lighter at its middle, sweeps across the words every 3.2 seconds with `--ease-in-out` and rests between sweeps. The words keep their own colour under it, so they read the same with or without the sheen. For a badge, an eyebrow or a "new" label; never body text. With less motion asked there is no sheen.
+
+**Typewriter** (a phrase typed out). One phrase in a headline is typed letter by letter (about 55ms each, a little uneven, like a person) behind a caret in `primary`, held 1.6 seconds, deleted faster and followed by the next. It stops on the last phrase after two rounds, pauses off screen, and keeps the width of the longest phrase so the line never shifts. Screen readers hear "labels or returns or tracking" once. With less motion asked it shows the first phrase and no caret.
+
+**Click spark** (a burst where a click lands). Eight short strokes in a colour role fly 18px out from the point of the click and fade in about half a second; a key press bursts from the middle of the control. A reward for a click that matters (a first label printed, a plan chosen), once on a screen. It never stands in for the result of the click. Nothing under less motion.
+
+## Backgrounds
+
+Backgrounds drawn on the GPU with WebGL, for the one hero or band on a page that should feel alive. They follow every rule of the effects above: colour roles only, one moving background per view, behind the content and never under body text without a scrim. They start once on screen, stop off screen and while the tab is hidden, draw one still frame with less motion asked, and fall back to a CSS gradient of the same roles where WebGL is missing. Each costs one canvas at up to twice the screen's resolution (the mesh and rays at one, since they are soft).
+
+**Mesh gradient** (silk folds of colour). Four colour roles, one per corner, folded into each other by layered noise so they flow like silk, drifting through one slow cycle in about a minute, with a soft shading in the folds and a dither so nothing bands. Softness (0.35 by default) mixes in the page background; heroes behind text want 0.5 or more. The folds lean towards the pointer. Text over it uses `text`, never a colour, and is checked against the lightest fold.
+
+**Light rays** (shafts of light from above). Shafts in one colour role fall from the top edge (centre, left or right) in a cone, shimmering slowly; they fade out by the bottom of the box and glow at the source. The source leans towards the pointer. Over a dark band they read as light; over a light page, as a tint, so keep intensity at 0.6 or lower there.
+
+**Flow lines** (threads in a current). Up to 32 thin lines, coloured from the first role to the last, flow across the box in slow waves and gather towards the pointer where it is, faded at both sides. For a section about connections or data moving: integrations, sync, a pipeline. Lines 1.2px with a faint glow.
+
+**Dot field** (a grid that answers the pointer). A grid of dots in `border-strong`, 22px apart, that swell and take a colour role within 140px of the pointer, and ripple outwards from a click: a ring that pushes the dots aside and lights them as it passes, gone in 1.6 seconds. It draws nothing while nothing moves, so a still field costs nothing. Mouse and pen only for the glow; a tap still ripples.
+
+## Showcase
+
+The larger pieces a landing page is built from, each one a whole section or the centre of one. They are components, not effects: every one works with a keyboard and a screen reader on its own terms, and has a still version.
+
+**Dock** (a row of apps that swells under the pointer). Square items (48px) on a frosted bar; the one under the pointer grows to 1.6 times, its neighbours less, so the row bulges and pushes apart, following the pointer every frame and springing back with `--ease-spring-snappy` when it leaves. Each item's name shows above it on hover and on focus, and is its accessible name; the open one has a dot under it. Links when they go somewhere, buttons when they act. Touch, keyboard and less motion get a plain row. For an app's launcher or a playful nav on a landing page, never as the main navigation of a product.
+
+**Bento grid** (features in cards of mixed sizes). Three columns (four on very wide layouts) of cards that are one cell, two across (wide), two down (tall) or two by two (lg), packed densely; two columns on tablets, one on phones. Each card has a visual on top (a chart, a picture, a live component on `surface-sunken`) and its title and one line under it, with an icon in `primary-tint` when there is no visual. A card with a link is one link as a whole; on hover it lifts 3px, its visual leans in 3% and the arrow moves on. Lead with the lg card, and keep to six or seven cards.
+
+**Carousel** (slides you swipe through). Slides in a row that snap into place as they are swiped or scrolled; one in view (up to the number set on wide screens, two on tablets, one on phones). Previous and Next buttons wrap round, a dot for each stop shows where you are and the current one stretches, and the arrow keys move it while the row has focus. It is a carousel region named by its label; each slide is "3 of 8". It does not move on its own unless asked to, and then it pauses on hover, on focus and off screen, and has a Pause button; it never moves on its own with less motion asked.
+
+**Card stack** (cards stacked to be flicked through). The cards sit on one spot with the next two peeking out behind, each 12px higher and 5% smaller. Next throws the top card off to the side, turning 10 degrees, and it comes round to the back; a mouse, pen or finger can flick it away past 80px, and it springs back if let go sooner. Only the top card is read out and can be reached with Tab, and a count ("2 of 5") says where you are. For testimonials or a few examples, not for anything someone needs to compare.
+
+**Animated list** (a feed that fills itself in). Rows appear one at a time, 0.9 seconds apart, the first time the list scrolls into view, newest at the top; a row added later slides in the same way, and the others move down smoothly instead of jumping. Rows are usually small notification cards. Before the script runs, and with less motion asked, every row is there at once.
+
+**Terminal** (a command line that types). A dark window (dark in both themes) with three lights, a title and Replay. Commands, marked with a `$` in `primary`, are typed letter by letter; their output prints line by line, 0.4 seconds apart, success lines in green and quiet lines muted. It plays once when it scrolls into view and ends on a blinking caret. Screen readers get the whole session as one block of text. For developer tools: install steps, a CLI, an API call.
+
+**Device frame** (a browser or a phone around a picture). A browser window with three lights and the address in a pill, or a phone 9 by 19.5 with rounded corners and an island. Put a screenshot or a live component inside. It is decoration: it carries no meaning of its own and no part of it is focusable.
+
 ## Dates
 
 **Date-range picker with a comparison period** (reel: Parangon). Two months side by side on desktop, one on phones; presets first (Last 7 days, This month...); the range fills in `primary-tint` with `primary` ends; an optional "compare to" period draws as a ghost outline so the two can be seen together. Keyboard: arrows move days, Page Up/Down months, Enter picks.

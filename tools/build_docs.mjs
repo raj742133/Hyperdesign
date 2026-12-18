@@ -47,7 +47,8 @@ const GROUPS = [
   ["Feedback", "feedback.tsx", [
     ["ToastProvider", "Toast"], ["Skeleton", "Skeleton to content"], ["EmptyState", "Empty state"], ["ErrorState", "Error state"],
     ["SelectionToolbar", "Selection toolbar"], ["ThemeSwitch", "Theme switch"]]],
-  ["Dates", "dates.tsx", [["Calendar", "Date picker (single date)"], ["DatePicker", "Date picker (single date)"]]],
+  ["Dates", "dates.tsx", [["Calendar", "Date picker (single date)"], ["DatePicker", "Date picker (single date)"],
+    ["DateRangePicker", "Date-range picker with a comparison period"]]],
   ["Flows", "steps.tsx flows.tsx", [
     ["Steps", "Animated steps"], ["Timeline", "Timeline"], ["StepFlow", "Step flow"], ["OnboardingChecklist", "Onboarding checklist"],
     ["ProgressRing", "Progress ring"], ["TaskFlow", "Task flow"]]],
@@ -66,6 +67,11 @@ const GROUPS = [
   ["Scroll", "scroll.tsx", [
     ["ScrollZoom", "Scroll zoom"], ["StackingCards", "Stacking cards"], ["ShrinkHeader", "Shrink header"], ["SnapSections", "Snap sections"],
     ["MaskReveal", "Mask reveal"]]],
+  ["Charts", "charts.tsx", [["Sparkline", "Sparkline"], ["LineChart", "Line chart"], ["DonutChart", "Donut chart"], ["BarList", "Bar list"]]],
+  ["Inputs", "inputs.tsx", [["OtpField", "One-time code field"], ["TagField", "Tag field"], ["NumberField", "Number field"]]],
+  ["Interactions", "interactions.tsx", [
+    ["BeamDiagram", "Animated beams"], ["BeamNode", "Animated beams"], ["CompareSlider", "Compare slider"],
+    ["ExpandableCard", "Expanding card"], ["WalletStack", "Wallet card stack"], ["SuccessReceipt", "Success receipt"]]],
   ["Icons", "icon.tsx", [["Icon", null]]],
 ];
 const TITLES = { ToastProvider: "Toast", useCommandK: "useCommandK" };
@@ -291,7 +297,7 @@ function demos(exportsList, typeNames) {
       // Helpers that demos.tsx defines for its own data (const ORDERS = ...) are shown inline too.
       const locals = [];
       const findLocal = (x) => {
-        if (ts.isIdentifier(x) && LOCALS[x.text] && !locals.includes(x.text)) { locals.push(x.text); scan(LOCALS[x.text].node); ts.forEachChild(LOCALS[x.text].node, findLocal); }
+        if (ts.isIdentifier(x) && Object.hasOwn(LOCALS, x.text) && !locals.includes(x.text)) { locals.push(x.text); scan(LOCALS[x.text].node); ts.forEachChild(LOCALS[x.text].node, findLocal); }
         ts.forEachChild(x, findLocal);
       };
       findLocal(body);

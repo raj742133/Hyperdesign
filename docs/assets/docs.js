@@ -20077,7 +20077,7 @@ const PROP_COLUMNS = [
 function ComponentPage({ site }) {
     const p = site.page;
     const demos = demos_js_1.DEMOS[p.name] || [];
-    const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon", Effects: "effects", Backgrounds: "shaders", Showcase: "showcase", Scroll: "scroll" }[p.group] || (["Steps"].includes(p.name) ? "steps" : "flows");
+    const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon", Effects: "effects", Backgrounds: "shaders", Showcase: "showcase", Scroll: "scroll", Charts: "charts", Inputs: "inputs", Interactions: "interactions" }[p.group] || (["Steps"].includes(p.name) ? "steps" : "flows");
     const nativeEl = p.extends?.includes("InputLike") ? "input> or <textarea" : p.extends?.match(/HTMLAttributes<HTML(\w+)Element>/)?.[1]?.toLowerCase();
     return ((0, jsx_runtime_1.jsxs)("article", { children: [(0, jsx_runtime_1.jsx)(Crumbs, { site: site }), (0, jsx_runtime_1.jsxs)("div", { className: "docs-title-row", children: [(0, jsx_runtime_1.jsx)("h1", { className: "docs-h1", children: p.title }), (0, jsx_runtime_1.jsx)(index_js_1.Badge, { children: p.group })] }), p.description && (0, jsx_runtime_1.jsx)("p", { className: "docs-lead", children: p.description }), (0, jsx_runtime_1.jsxs)("nav", { className: "docs-toc", "aria-label": "On this page", children: [(0, jsx_runtime_1.jsx)("a", { href: "#examples", children: "Examples" }), (p.props?.length || p.signature) && (0, jsx_runtime_1.jsx)("a", { href: "#props", children: p.signature ? "Signature" : "Props" }), p.spec && (0, jsx_runtime_1.jsx)("a", { href: "#spec", children: "Spec" }), (0, jsx_runtime_1.jsxs)("a", { href: `${site.meta.repo}/blob/main/packages/react/src/${file}.tsx`, children: ["Source ", (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "external-link", size: "sm" })] })] }), (0, jsx_runtime_1.jsx)(H2, { id: "examples", children: "Examples" }), demos.map((d, i) => {
                 const C = d.render;
@@ -20086,7 +20086,7 @@ function ComponentPage({ site }) {
             }), p.signature && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(H2, { id: "props", children: "Signature" }), (0, jsx_runtime_1.jsx)(Code, { code: p.signature, label: "Signature" })] })), !!p.props?.length && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(H2, { id: "props", children: "Props" }), (0, jsx_runtime_1.jsx)(index_js_1.Table, { caption: `${p.title} props`, columns: PROP_COLUMNS, rows: p.props, rowKey: (r) => r.name }), nativeEl && (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["Also takes every attribute of a native ", (0, jsx_runtime_1.jsx)("code", { children: `<${nativeEl}>` }), ", such as ", (0, jsx_runtime_1.jsx)("code", { children: "disabled" }), ", ", (0, jsx_runtime_1.jsx)("code", { children: "name" }), " and ", (0, jsx_runtime_1.jsx)("code", { children: "onClick" }), "."] }), p.extends && !nativeEl && (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["Also takes the props of ", (0, jsx_runtime_1.jsx)("code", { children: p.extends }), "."] }), p.shapes?.map((s) => (0, jsx_runtime_1.jsx)(Code, { code: s, label: "Type" }, s))] })), p.spec && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(H2, { id: "spec", children: "Spec" }), (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["From ", (0, jsx_runtime_1.jsx)("a", { href: `${site.meta.repo}/blob/main/skills/hyperdesign/references/components.md`, children: "components.md" }), ", the rules every Hyperdesign ", p.specName?.toLowerCase(), " keeps in any stack."] }), (0, jsx_runtime_1.jsx)(Html, { html: p.spec, className: "docs-prose docs-spec" })] }))] }));
 }
 
-}, {"react/jsx-runtime":1,"react":7,"../packages/react/src/index.js":12,"./demos.js":28}],
+}, {"react/jsx-runtime":1,"react":7,"../packages/react/src/index.js":12,"./demos.js":31}],
 /* 12 */ [function (module, exports, require) {
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -20117,11 +20117,14 @@ __exportStar(require("./effects.js"), exports);
 __exportStar(require("./shaders.js"), exports);
 __exportStar(require("./showcase.js"), exports);
 __exportStar(require("./scroll.js"), exports);
+__exportStar(require("./charts.js"), exports);
+__exportStar(require("./inputs.js"), exports);
+__exportStar(require("./interactions.js"), exports);
 __exportStar(require("./icon.js"), exports);
 var utils_js_1 = require("./utils.js");
 Object.defineProperty(exports, "cx", { enumerable: true, get: function () { return utils_js_1.cx; } });
 
-}, {"./controls.js":13,"./navigation.js":17,"./overlays.js":18,"./content.js":19,"./feedback.js":20,"./dates.js":21,"./steps.js":22,"./flows.js":23,"./effects.js":24,"./shaders.js":25,"./showcase.js":26,"./scroll.js":27,"./icon.js":14,"./utils.js":16}],
+}, {"./controls.js":13,"./navigation.js":17,"./overlays.js":18,"./content.js":19,"./feedback.js":20,"./dates.js":21,"./steps.js":22,"./flows.js":23,"./effects.js":24,"./shaders.js":25,"./showcase.js":26,"./scroll.js":27,"./charts.js":28,"./inputs.js":29,"./interactions.js":30,"./icon.js":14,"./utils.js":16}],
 /* 13 */ [function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -21257,6 +21260,7 @@ function ThemeSwitch({ className }) {
 /* 21 */ [function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.DEFAULT_RANGE_PRESETS = void 0;
 exports.sameDay = sameDay;
 exports.addDays = addDays;
 exports.addMonths = addMonths;
@@ -21266,6 +21270,9 @@ exports.formatDate = formatDate;
 exports.parseDate = parseDate;
 exports.Calendar = Calendar;
 exports.DatePicker = DatePicker;
+exports.comparePeriod = comparePeriod;
+exports.formatRange = formatRange;
+exports.DateRangePicker = DateRangePicker;
 const jsx_runtime_1 = require("react/jsx-runtime");
 const react_1 = require("react");
 const controls_js_1 = require("./controls.js");
@@ -21415,6 +21422,161 @@ function DatePicker({ label, value, defaultValue = null, onValueChange, locale, 
                                 setError(null);
                                 setOpen(false);
                             } }) })] }), error ? ((0, jsx_runtime_1.jsx)("p", { className: "hd-error", id: `${id}-error`, children: error })) : ((0, jsx_runtime_1.jsx)("p", { className: "hd-hint", id: `${id}-hint`, children: hint ?? `For example ${example}` }))] }));
+}
+const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const dayCount = (r) => Math.round((startOfDay(r.end).getTime() - startOfDay(r.start).getTime()) / 86400000) + 1;
+exports.DEFAULT_RANGE_PRESETS = [
+    { label: "Last 7 days", range: (t) => ({ start: addDays(t, -6), end: t }) },
+    { label: "Last 30 days", range: (t) => ({ start: addDays(t, -29), end: t }) },
+    { label: "This month", range: (t) => ({ start: new Date(t.getFullYear(), t.getMonth(), 1), end: t }) },
+    { label: "Last month", range: (t) => ({ start: new Date(t.getFullYear(), t.getMonth() - 1, 1), end: new Date(t.getFullYear(), t.getMonth(), 0) }) },
+    { label: "This year", range: (t) => ({ start: new Date(t.getFullYear(), 0, 1), end: t }) },
+];
+/** The period to compare against: the same number of days just before, or the same dates a year earlier. */
+function comparePeriod(r, mode = "previous") {
+    if (mode === "year")
+        return { start: addMonths(r.start, -12), end: addMonths(r.end, -12) };
+    const n = dayCount(r);
+    return { start: addDays(r.start, -n), end: addDays(r.start, -1) };
+}
+/** "3 – 14 Dec 2026", in the person's own format. */
+function formatRange(r, locale) {
+    const f = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" });
+    const fr = f.formatRange;
+    return sameDay(r.start, r.end) ? f.format(r.start) : fr ? fr.call(f, r.start, r.end) : `${f.format(r.start)} – ${f.format(r.end)}`;
+}
+const inside = (d, r) => !!r && d >= startOfDay(r.start) && d <= startOfDay(r.end);
+/**
+ * A button that opens presets and two months side by side (one on phones). Pick a start and an end;
+ * the days between fill as you point. "Compare to" draws the previous period, or the same dates
+ * last year, as a dashed outline so the two can be seen together. Nothing changes until Apply.
+ */
+function DateRangePicker({ label, value, defaultValue = null, onValueChange, compare = false, onCompareChange, defaultCompare = false, presets = exports.DEFAULT_RANGE_PRESETS, locale, weekStartsOn = 1, today: todayProp, noFuture = true, hint, className, }) {
+    const today = startOfDay(todayProp ?? new Date());
+    const id = (0, react_1.useId)();
+    const [range, setRange] = (0, utils_js_1.useControllable)(value, defaultValue, onValueChange);
+    const [open, setOpen] = (0, react_1.useState)(false);
+    const [comparing, setComparing] = (0, react_1.useState)(defaultCompare);
+    const [mode, setMode] = (0, react_1.useState)("previous");
+    const [start, setStart] = (0, react_1.useState)(range?.start ?? null);
+    const [end, setEnd] = (0, react_1.useState)(range?.end ?? null);
+    const [hover, setHover] = (0, react_1.useState)(null);
+    const [focus, setFocus] = (0, react_1.useState)(range?.end ?? today);
+    const [view, setView] = (0, react_1.useState)(() => {
+        const e = range?.end ?? today;
+        return new Date(e.getFullYear(), e.getMonth() - 1, 1);
+    });
+    const [said, setSaid] = (0, react_1.useState)("");
+    const moved = (0, react_1.useRef)(false);
+    const bodyRef = (0, react_1.useRef)(null);
+    (0, react_1.useEffect)(() => {
+        if (!open)
+            return;
+        setStart(range?.start ?? null);
+        setEnd(range?.end ?? null);
+        const e = range?.end ?? today;
+        setFocus(e);
+        setView(new Date(e.getFullYear(), e.getMonth() - 1, 1));
+        moved.current = false;
+    }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+    (0, react_1.useEffect)(() => {
+        if (moved.current)
+            bodyRef.current?.querySelector('[data-focus="true"]')?.focus();
+    }, [focus, view]);
+    const draft = start && end ? { start, end } : null;
+    const preview = start && !end && hover ? (hover < start ? { start: hover, end: start } : { start, end: hover }) : draft;
+    const ghost = comparing && preview ? comparePeriod(preview, mode) : null;
+    const disabled = (d) => noFuture && d > today;
+    const full = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    function pick(d) {
+        if (disabled(d))
+            return;
+        if (!start || end) {
+            setStart(d);
+            setEnd(null);
+            setSaid(`Start ${full.format(d)}. Now pick the last day.`);
+        }
+        else {
+            const r = d < start ? { start: d, end: start } : { start, end: d };
+            setStart(r.start);
+            setEnd(r.end);
+            setSaid(`${formatRange(r, locale)}, ${dayCount(r)} days.`);
+        }
+    }
+    function moveFocus(d) {
+        moved.current = true;
+        setFocus(d);
+        const first = new Date(view.getFullYear(), view.getMonth(), 1);
+        const last = new Date(view.getFullYear(), view.getMonth() + 2, 0);
+        if (d < first)
+            setView(new Date(d.getFullYear(), d.getMonth(), 1));
+        else if (d > last)
+            setView(new Date(d.getFullYear(), d.getMonth() - 1, 1));
+    }
+    function onKeyDown(e) {
+        if (!e.target.classList?.contains("hd-day"))
+            return;
+        const dow = (focus.getDay() - weekStartsOn + 7) % 7;
+        const map = {
+            ArrowLeft: () => addDays(focus, -1),
+            ArrowRight: () => addDays(focus, 1),
+            ArrowUp: () => addDays(focus, -7),
+            ArrowDown: () => addDays(focus, 7),
+            PageUp: () => addMonths(focus, -1),
+            PageDown: () => addMonths(focus, 1),
+            Home: () => addDays(focus, -dow),
+            End: () => addDays(focus, 6 - dow),
+        };
+        if (map[e.key]) {
+            e.preventDefault();
+            const next = map[e.key]();
+            moveFocus(next);
+            if (start && !end)
+                setHover(next);
+        }
+        else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            pick(focus);
+        }
+    }
+    function apply() {
+        if (!draft)
+            return;
+        setRange(draft);
+        onCompareChange?.(compare && comparing ? comparePeriod(draft, mode) : null);
+        setOpen(false);
+    }
+    const shownCompare = compare && comparing && range ? comparePeriod(range, mode) : null;
+    const months = [view, addMonths(view, 1)];
+    return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-field", "hd-range", className), children: [(0, jsx_runtime_1.jsx)("span", { className: "hd-label", id: `${id}-label`, children: label }), (0, jsx_runtime_1.jsxs)(overlays_js_1.Popover, { open: open, onOpenChange: setOpen, title: label, keepOpenOnOutsideClick: true, className: "hd-range-pop", trigger: (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "hd-input hd-range-trigger", "aria-labelledby": `${id}-label ${id}-value`, "aria-describedby": hint ? `${id}-hint` : undefined, children: [(0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "calendar-range" }), (0, jsx_runtime_1.jsxs)("span", { id: `${id}-value`, className: "hd-range-value", children: [range ? formatRange(range, locale) : "Pick dates", shownCompare && (0, jsx_runtime_1.jsxs)("small", { children: [" vs ", formatRange(shownCompare, locale)] })] })] }), children: [(0, jsx_runtime_1.jsxs)("div", { className: "hd-range-body", children: [presets.length > 0 && ((0, jsx_runtime_1.jsx)("ul", { className: "hd-range-presets", "aria-label": "Quick ranges", children: presets.map((p) => {
+                                    const r = p.range(today);
+                                    const on = !!draft && sameDay(draft.start, r.start) && sameDay(draft.end, r.end);
+                                    return ((0, jsx_runtime_1.jsx)("li", { children: (0, jsx_runtime_1.jsx)("button", { type: "button", className: (0, utils_js_1.cx)("hd-range-preset", on && "is-on"), "aria-pressed": on, onClick: () => {
+                                                setStart(r.start);
+                                                setEnd(r.end);
+                                                setFocus(r.end);
+                                                setView(new Date(r.end.getFullYear(), r.end.getMonth() - 1, 1));
+                                                setSaid(`${p.label}: ${formatRange(r, locale)}.`);
+                                            }, children: p.label }) }, p.label));
+                                }) })), (0, jsx_runtime_1.jsxs)("div", { className: "hd-range-main", children: [(0, jsx_runtime_1.jsx)("div", { className: "hd-range-months", ref: bodyRef, onKeyDown: onKeyDown, onPointerLeave: () => setHover(null), children: months.map((m, mi) => {
+                                            const weeks = monthGrid(m.getFullYear(), m.getMonth(), weekStartsOn);
+                                            const title = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(m);
+                                            const headId = `${id}-m${mi}`;
+                                            return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-calendar", "hd-range-month", mi === 1 && "is-second"), children: [(0, jsx_runtime_1.jsxs)("div", { className: "hd-calendar-head", children: [mi === 0 ? ((0, jsx_runtime_1.jsx)(controls_js_1.IconButton, { label: "Previous month", size: "sm", onClick: () => setView(addMonths(view, -1)), children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "chevron-left" }) })) : ((0, jsx_runtime_1.jsx)("span", { className: "hd-range-spacer" })), (0, jsx_runtime_1.jsx)("p", { id: headId, className: "hd-calendar-title", children: title }), (0, jsx_runtime_1.jsx)(controls_js_1.IconButton, { label: "Next month", size: "sm", className: (0, utils_js_1.cx)(mi === 0 && "hd-range-next-1"), onClick: () => setView(addMonths(view, 1)), children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "chevron-right" }) })] }), (0, jsx_runtime_1.jsxs)("table", { role: "grid", "aria-labelledby": headId, className: "hd-calendar-grid", children: [(0, jsx_runtime_1.jsx)("thead", { children: (0, jsx_runtime_1.jsx)("tr", { children: weeks[0].map((d) => ((0, jsx_runtime_1.jsx)("th", { scope: "col", abbr: new Intl.DateTimeFormat(locale, { weekday: "long" }).format(d), children: new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(d) }, d.getDay()))) }) }), (0, jsx_runtime_1.jsx)("tbody", { children: weeks.map((week, wi) => ((0, jsx_runtime_1.jsx)("tr", { children: week.map((d) => {
+                                                                        if (d.getMonth() !== m.getMonth())
+                                                                            return (0, jsx_runtime_1.jsx)("td", { role: "gridcell" }, d.toISOString());
+                                                                        const isFocus = sameDay(d, focus);
+                                                                        const isStart = !!preview && sameDay(d, preview.start);
+                                                                        const isEnd = !!preview && sameDay(d, preview.end);
+                                                                        const isIn = inside(d, preview);
+                                                                        const off = disabled(d);
+                                                                        return ((0, jsx_runtime_1.jsx)("td", { role: "gridcell", "aria-selected": isIn, className: (0, utils_js_1.cx)("hd-range-cell", isIn && "is-in", isStart && "is-start", isEnd && "is-end", inside(d, ghost) && "is-ghost"), children: (0, jsx_runtime_1.jsx)("button", { type: "button", tabIndex: isFocus ? 0 : -1, "data-focus": isFocus, "aria-label": full.format(d), "aria-current": sameDay(d, today) ? "date" : undefined, "aria-disabled": off || undefined, className: (0, utils_js_1.cx)("hd-day", (isStart || isEnd) && "is-selected"), onPointerEnter: () => start && !end && !off && setHover(d), onClick: () => {
+                                                                                    moved.current = true;
+                                                                                    setFocus(d);
+                                                                                    pick(d);
+                                                                                }, children: d.getDate() }) }, d.toISOString()));
+                                                                    }) }, wi))) })] })] }, mi));
+                                        }) }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-range-foot", children: [compare && ((0, jsx_runtime_1.jsxs)("div", { className: "hd-range-compare", children: [(0, jsx_runtime_1.jsxs)("label", { className: "hd-switch-label", children: [(0, jsx_runtime_1.jsx)("input", { type: "checkbox", role: "switch", className: "hd-switch", checked: comparing, onChange: (e) => setComparing(e.target.checked) }), (0, jsx_runtime_1.jsx)("span", { children: "Compare to" })] }), (0, jsx_runtime_1.jsxs)("select", { className: "hd-input hd-select hd-range-mode", "aria-label": "Compare to which period", value: mode, disabled: !comparing, onChange: (e) => setMode(e.target.value), children: [(0, jsx_runtime_1.jsx)("option", { value: "previous", children: "Previous period" }), (0, jsx_runtime_1.jsx)("option", { value: "year", children: "Same dates last year" })] })] })), (0, jsx_runtime_1.jsxs)("p", { className: "hd-range-summary", children: [preview ? `${formatRange(preview, locale)} · ${dayCount(preview)} days` : start ? "Pick the last day" : "Pick the first day", ghost && (0, jsx_runtime_1.jsxs)("span", { className: "hd-range-ghost-key", children: ["vs ", formatRange(ghost, locale)] })] }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-range-actions", children: [(0, jsx_runtime_1.jsx)("button", { type: "button", className: "hd-btn hd-btn-ghost hd-btn-sm", onClick: () => setOpen(false), children: "Cancel" }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "hd-btn hd-btn-primary hd-btn-sm", disabled: !draft, onClick: apply, children: "Apply" })] })] })] })] }), (0, jsx_runtime_1.jsx)("p", { className: "hd-visually-hidden", "aria-live": "polite", children: said })] }), hint && ((0, jsx_runtime_1.jsx)("p", { className: "hd-hint", id: `${id}-hint`, children: hint }))] }));
 }
 
 }, {"react/jsx-runtime":1,"react":7,"./controls.js":13,"./icon.js":14,"./overlays.js":18,"./utils.js":16}],
@@ -23310,6 +23472,661 @@ function MaskReveal({ from = "bottom", delay = 0, repeat = false, className, sty
 /* 28 */ [function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.niceMax = niceMax;
+exports.Sparkline = Sparkline;
+exports.LineChart = LineChart;
+exports.DonutChart = DonutChart;
+exports.BarList = BarList;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = require("react");
+const effects_js_1 = require("./effects.js");
+const utils_js_1 = require("./utils.js");
+const fmtDefault = (v) => v.toLocaleString();
+/** Rounds a top value up to 1, 2, 2.5 or 5 times a power of ten, so the grid lines land on round numbers. */
+function niceMax(max) {
+    if (!(max > 0))
+        return 1;
+    const p = Math.pow(10, Math.floor(Math.log10(max)));
+    for (const m of [1, 2, 2.5, 5, 10])
+        if (m * p >= max)
+            return m * p;
+    return 10 * p;
+}
+/** Builds an SVG path through points; `smooth` rounds the corners with a gentle curve that never overshoots. */
+function linePath(pts, smooth) {
+    if (!pts.length)
+        return "";
+    if (!smooth || pts.length < 3)
+        return pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i];
+        const [x1, y1] = pts[i + 1];
+        const mx = (x0 + x1) / 2;
+        d += ` C${mx.toFixed(1)} ${y0.toFixed(1)} ${mx.toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    }
+    return d;
+}
+/** A tiny trend line for a table row or a stat: no axes, a dot on the latest value, read out as words. */
+function Sparkline({ values, label, tone = "primary", area = false, width = 120, height = 32, format = fmtDefault, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const play = (0, effects_js_1.usePlayIn)(ref);
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const span = max - min || 1;
+    const pad = 3;
+    const pts = values.map((v, i) => [
+        pad + (i * (width - pad * 2)) / Math.max(1, values.length - 1),
+        pad + (height - pad * 2) * (1 - (v - min) / span),
+    ]);
+    const d = linePath(pts, true);
+    const last = pts[pts.length - 1];
+    const words = values.length ? `${label}: from ${format(values[0])} to ${format(values[values.length - 1])}, high ${format(max)}, low ${format(min)}` : label;
+    return ((0, jsx_runtime_1.jsxs)("svg", { ref: ref, viewBox: `0 0 ${width} ${height}`, width: width, height: height, role: "img", "aria-label": words, className: (0, utils_js_1.cx)("hd-spark", `hd-spark-${tone}`, className), "data-play": play, children: [area && last && (0, jsx_runtime_1.jsx)("path", { d: `${d} L${last[0].toFixed(1)} ${height} L${pad} ${height} Z`, className: "hd-spark-area" }), (0, jsx_runtime_1.jsx)("path", { d: d, pathLength: 1, className: "hd-spark-line hd-draw" }), last && (0, jsx_runtime_1.jsx)("circle", { cx: last[0], cy: last[1], r: 2.5, className: "hd-spark-dot" })] }));
+}
+/**
+ * A line or area chart with a crosshair: hover, touch or focus it and use the arrow keys to read
+ * every series at one point, said aloud as you move. The lines draw in from the left on first view.
+ */
+function LineChart({ title, categories, series, area = false, peak = false, smooth = true, format = fmtDefault, height = 240, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const play = (0, effects_js_1.usePlayIn)(ref);
+    const uid = (0, react_1.useId)().replace(/:/g, "");
+    const tableId = `${uid}-table`;
+    const [active, setActive] = (0, react_1.useState)(null);
+    const shown = series.slice(0, 5);
+    const n = categories.length;
+    const W = 640;
+    const H = height;
+    const left = 48;
+    const right = 16;
+    const top = 16;
+    const bottom = 28;
+    const top0 = niceMax(Math.max(0, ...shown.flatMap((s) => s.values)));
+    const x = (i) => left + (n <= 1 ? (W - left - right) / 2 : (i * (W - left - right)) / (n - 1));
+    const y = (v) => top + (H - top - bottom) * (1 - v / top0);
+    const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * top0);
+    const step = Math.max(1, Math.ceil(n / 8));
+    const first = shown[0]?.values ?? [];
+    const peakIndex = peak && first.length ? first.indexOf(Math.max(...first)) : -1;
+    function fromPointer(e) {
+        const r = e.currentTarget.getBoundingClientRect();
+        if (!r.width || n === 0)
+            return;
+        const px = ((e.clientX - r.left) / r.width) * W;
+        const i = Math.round(((px - left) / (W - left - right)) * (n - 1));
+        setActive(Math.max(0, Math.min(n - 1, i)));
+    }
+    function onKey(e) {
+        if (n === 0)
+            return;
+        const cur = active ?? -1;
+        const next = e.key === "ArrowRight" ? Math.min(n - 1, cur + 1) : e.key === "ArrowLeft" ? Math.max(0, cur < 0 ? n - 1 : cur - 1) : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
+        if (next !== null) {
+            e.preventDefault();
+            setActive(next);
+        }
+        else if (e.key === "Escape")
+            setActive(null);
+    }
+    const said = active === null ? "" : `${categories[active]}: ${shown.map((s) => `${s.name} ${format(s.values[active] ?? 0)}`).join(", ")}`;
+    const tipLeft = active === null ? 0 : (x(active) / W) * 100;
+    return ((0, jsx_runtime_1.jsxs)("figure", { ref: ref, className: (0, utils_js_1.cx)("hd-card", "hd-chart", "hd-line-chart", className), "data-play": play, children: [(0, jsx_runtime_1.jsx)("figcaption", { className: "hd-chart-title", children: title }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-line-plot", tabIndex: 0, role: "group", "aria-label": "Chart values. Use the left and right arrow keys to read each point.", "aria-describedby": tableId, onKeyDown: onKey, onBlur: () => setActive(null), children: [(0, jsx_runtime_1.jsxs)("svg", { viewBox: `0 0 ${W} ${H}`, className: "hd-chart-svg", "aria-hidden": "true", onPointerMove: fromPointer, onPointerDown: fromPointer, onPointerLeave: () => setActive(null), children: [(0, jsx_runtime_1.jsx)("defs", { children: shown.map((_, si) => ((0, jsx_runtime_1.jsxs)("linearGradient", { id: `${uid}-fade-${si}`, x1: "0", x2: "0", y1: "0", y2: "1", children: [(0, jsx_runtime_1.jsx)("stop", { offset: "0", className: `hd-stop hd-stop-${si + 1}`, stopOpacity: 0.28 }), (0, jsx_runtime_1.jsx)("stop", { offset: "1", className: `hd-stop hd-stop-${si + 1}`, stopOpacity: 0 })] }, si))) }), ticks.map((t) => ((0, jsx_runtime_1.jsxs)("g", { children: [(0, jsx_runtime_1.jsx)("line", { x1: left, x2: W - right, y1: y(t), y2: y(t), className: "hd-chart-grid" }), (0, jsx_runtime_1.jsx)("text", { x: left - 8, y: y(t) + 4, textAnchor: "end", className: "hd-chart-axis", children: format(t) })] }, t))), categories.map((c, i) => i % step === 0 || i === n - 1 ? ((0, jsx_runtime_1.jsx)("text", { x: x(i), y: H - 8, textAnchor: i === 0 && n > 1 ? "start" : i === n - 1 && n > 1 ? "end" : "middle", className: "hd-chart-axis", children: c }, c + i)) : null), shown.map((s, si) => {
+                                const pts = s.values.slice(0, n).map((v, i) => [x(i), y(v)]);
+                                const d = linePath(pts, smooth);
+                                return ((0, jsx_runtime_1.jsxs)("g", { className: `hd-line-series hd-line-${si + 1}`, style: { "--hd-i": si }, children: [area && pts.length > 1 && ((0, jsx_runtime_1.jsx)("path", { d: `${d} L${pts[pts.length - 1][0]} ${y(0)} L${pts[0][0]} ${y(0)} Z`, fill: `url(#${uid}-fade-${si})`, className: "hd-line-area" })), (0, jsx_runtime_1.jsx)("path", { d: d, pathLength: 1, className: "hd-line-stroke hd-draw" })] }, s.name));
+                            }), peakIndex >= 0 && ((0, jsx_runtime_1.jsxs)("g", { className: "hd-line-peak", transform: `translate(${x(peakIndex)} ${y(first[peakIndex])})`, children: [(0, jsx_runtime_1.jsx)("circle", { r: 5, className: "hd-line-peak-dot" }), (0, jsx_runtime_1.jsxs)("g", { transform: `translate(0 -14)`, children: [(0, jsx_runtime_1.jsx)("rect", { x: -34, y: -14, width: 68, height: 22, rx: 11, className: "hd-line-peak-pill" }), (0, jsx_runtime_1.jsx)("text", { y: 1, textAnchor: "middle", className: "hd-line-peak-text", children: format(first[peakIndex]) })] })] })), active !== null && ((0, jsx_runtime_1.jsxs)("g", { className: "hd-line-cross", children: [(0, jsx_runtime_1.jsx)("line", { x1: x(active), x2: x(active), y1: top, y2: y(0), className: "hd-line-cross-rule" }), shown.map((s, si) => ((0, jsx_runtime_1.jsx)("circle", { cx: x(active), cy: y(s.values[active] ?? 0), r: 4.5, className: `hd-line-cross-dot hd-line-${si + 1}` }, s.name)))] }))] }), active !== null && ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-line-tip", tipLeft > 60 && "is-left"), style: { "--hd-x": `${tipLeft}%` }, "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("strong", { children: categories[active] }), shown.map((s, si) => ((0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)("i", { className: `hd-chart-swatch hd-chart-${si + 1}` }), s.name, " ", (0, jsx_runtime_1.jsx)("b", { children: format(s.values[active] ?? 0) })] }, s.name)))] }))] }), (0, jsx_runtime_1.jsx)("p", { className: "hd-visually-hidden", "aria-live": "polite", children: said }), shown.length > 1 && ((0, jsx_runtime_1.jsx)("ul", { className: "hd-chart-legend", "aria-hidden": "true", children: shown.map((s, i) => ((0, jsx_runtime_1.jsxs)("li", { children: [(0, jsx_runtime_1.jsx)("span", { className: `hd-chart-swatch hd-chart-${i + 1}` }), s.name] }, s.name))) })), (0, jsx_runtime_1.jsxs)("table", { id: tableId, className: "hd-visually-hidden", children: [(0, jsx_runtime_1.jsx)("thead", { children: (0, jsx_runtime_1.jsxs)("tr", { children: [(0, jsx_runtime_1.jsx)("th", { scope: "col", children: "Point" }), shown.map((s) => ((0, jsx_runtime_1.jsx)("th", { scope: "col", children: s.name }, s.name)))] }) }), (0, jsx_runtime_1.jsx)("tbody", { children: categories.map((c, i) => ((0, jsx_runtime_1.jsxs)("tr", { children: [(0, jsx_runtime_1.jsx)("th", { scope: "row", children: c }), shown.map((s) => ((0, jsx_runtime_1.jsx)("td", { children: format(s.values[i] ?? 0) }, s.name)))] }, c + i))) })] })] }));
+}
+/**
+ * A ring of up to five parts with the total in the middle. The arcs sweep in one after another;
+ * hovering or focusing a row of the legend lifts its arc and puts its value in the middle.
+ */
+function DonutChart({ title, data, totalLabel = "Total", format = fmtDefault, size = 180, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const play = (0, effects_js_1.usePlayIn)(ref);
+    const [active, setActive] = (0, react_1.useState)(null);
+    const slices = data.length > 5 ? [...data.slice(0, 4), { name: "Other", value: data.slice(4).reduce((a, d) => a + d.value, 0) }] : data;
+    const total = slices.reduce((a, d) => a + Math.max(0, d.value), 0) || 1;
+    const gap = slices.length > 1 ? 0.6 : 0;
+    let start = 0;
+    const arcs = slices.map((d) => {
+        const pct = (Math.max(0, d.value) / total) * 100;
+        const arc = { pct, start, len: Math.max(0, pct - gap) };
+        start += pct;
+        return arc;
+    });
+    const percent = (v) => `${Math.round((v / total) * 100)}%`;
+    const shownValue = active === null ? format(total) : format(slices[active].value);
+    const shownLabel = active === null ? totalLabel : `${slices[active].name}, ${percent(slices[active].value)}`;
+    return ((0, jsx_runtime_1.jsxs)("figure", { ref: ref, className: (0, utils_js_1.cx)("hd-card", "hd-chart", "hd-donut", className), "data-play": play, children: [(0, jsx_runtime_1.jsx)("figcaption", { className: "hd-chart-title", children: title }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-donut-body", children: [(0, jsx_runtime_1.jsxs)("div", { className: "hd-donut-ring", style: { "--hd-size": `${size}px` }, children: [(0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 42 42", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: 21, cy: 21, r: 15.915, className: "hd-donut-track" }), arcs.map((a, i) => ((0, jsx_runtime_1.jsx)("circle", { cx: 21, cy: 21, r: 15.915, pathLength: 100, className: (0, utils_js_1.cx)("hd-donut-arc", `hd-line-${i + 1}`, active === i && "is-active", active !== null && active !== i && "is-dim"), style: { "--hd-len": a.len, "--hd-off": 25 - a.start, "--hd-i": i } }, slices[i].name)))] }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-donut-centre", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("strong", { children: shownValue }), (0, jsx_runtime_1.jsx)("span", { children: shownLabel })] })] }), (0, jsx_runtime_1.jsxs)("ul", { className: "hd-donut-legend", children: [slices.map((d, i) => ((0, jsx_runtime_1.jsxs)("li", { tabIndex: 0, className: (0, utils_js_1.cx)(active === i && "is-active"), onPointerEnter: () => setActive(i), onPointerLeave: () => setActive(null), onFocus: () => setActive(i), onBlur: () => setActive(null), children: [(0, jsx_runtime_1.jsx)("span", { className: `hd-chart-swatch hd-chart-${i + 1}`, "aria-hidden": "true" }), (0, jsx_runtime_1.jsx)("span", { className: "hd-donut-name", children: d.name }), (0, jsx_runtime_1.jsxs)("span", { className: "hd-donut-value", children: [format(d.value), " ", (0, jsx_runtime_1.jsx)("small", { children: percent(d.value) })] })] }, d.name))), (0, jsx_runtime_1.jsxs)("li", { className: "hd-visually-hidden", children: [totalLabel, " ", format(total)] })] })] })] }));
+}
+/**
+ * Ranked rows with a bar behind each name, for "top pages", "orders by shop" and funnels: easier
+ * to read than a pie past three items. A real list with its numbers in text; the bars grow in once.
+ */
+function BarList({ label, items, sort = true, format = fmtDefault, color = 1, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const play = (0, effects_js_1.usePlayIn)(ref);
+    const rows = sort ? [...items].sort((a, b) => b.value - a.value) : items;
+    const max = Math.max(1, ...rows.map((r) => r.value));
+    return ((0, jsx_runtime_1.jsx)("ul", { ref: ref, "aria-label": label, className: (0, utils_js_1.cx)("hd-barlist", className), "data-play": play, children: rows.map((r, i) => {
+            const inner = ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("span", { className: (0, utils_js_1.cx)("hd-barlist-bar", `hd-chart-${color}`), style: { "--hd-w": r.value / max, "--hd-i": Math.min(i, 12) }, "aria-hidden": "true" }), (0, jsx_runtime_1.jsx)("span", { className: "hd-barlist-name", children: r.name }), (0, jsx_runtime_1.jsx)("span", { className: "hd-barlist-value", children: format(r.value) })] }));
+            return ((0, jsx_runtime_1.jsx)("li", { className: "hd-barlist-row", children: r.href ? ((0, jsx_runtime_1.jsx)("a", { href: r.href, className: "hd-barlist-link", children: inner })) : ((0, jsx_runtime_1.jsx)("div", { className: "hd-barlist-link", children: inner })) }, r.name));
+        }) }));
+}
+
+}, {"react/jsx-runtime":1,"react":7,"./effects.js":24,"./utils.js":16}],
+/* 29 */ [function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.OtpField = OtpField;
+exports.TagField = TagField;
+exports.NumberField = NumberField;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = require("react");
+const icon_js_1 = require("./icon.js");
+const utils_js_1 = require("./utils.js");
+function FieldText({ id, hint, error }) {
+    if (error)
+        return ((0, jsx_runtime_1.jsx)("p", { className: "hd-error", id: `${id}-error`, children: error }));
+    if (hint)
+        return ((0, jsx_runtime_1.jsx)("p", { className: "hd-hint", id: `${id}-hint`, children: hint }));
+    return null;
+}
+const describe = (id, hint, error) => (error ? `${id}-error` : hint ? `${id}-hint` : undefined);
+/**
+ * A one-time code in separate boxes that is really one input: the phone offers the code from a
+ * text message, a pasted code fills every box, and Backspace walks back. Each character pops into
+ * its box as it's typed; the caret blinks in the next empty one.
+ */
+function OtpField({ label, length = 6, type = "numeric", value, defaultValue = "", onValueChange, onComplete, hint, error, disabled, className }) {
+    const id = (0, react_1.useId)();
+    const [code, setCode] = (0, utils_js_1.useControllable)(value, defaultValue, onValueChange);
+    const [focused, setFocused] = (0, react_1.useState)(false);
+    const clean = (s) => (type === "numeric" ? s.replace(/\D/g, "") : s.replace(/[^a-z0-9]/gi, "").toUpperCase()).slice(0, length);
+    function change(raw) {
+        const next = clean(raw);
+        if (next === code)
+            return;
+        setCode(next);
+        if (next.length === length)
+            onComplete?.(next);
+    }
+    const active = Math.min(code.length, length - 1);
+    return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-field", "hd-otp", className), children: [(0, jsx_runtime_1.jsx)("label", { className: "hd-label", htmlFor: id, children: label }), (0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-otp-row", focused && "is-focused", !!error && "is-invalid", disabled && "is-disabled"), style: { "--hd-n": length }, children: [(0, jsx_runtime_1.jsx)("input", { id: id, className: "hd-otp-input", value: code, maxLength: length, inputMode: type === "numeric" ? "numeric" : "text", pattern: type === "numeric" ? "[0-9]*" : undefined, autoComplete: "one-time-code", autoCapitalize: "characters", spellCheck: false, disabled: disabled, "aria-invalid": error ? true : undefined, "aria-describedby": describe(id, hint, error), onChange: (e) => change(e.target.value), onFocus: (e) => {
+                            setFocused(true);
+                            const end = e.target.value.length;
+                            e.target.setSelectionRange(end, end);
+                        }, onBlur: () => setFocused(false) }), Array.from({ length }, (_, i) => {
+                        const ch = code[i] ?? "";
+                        return ((0, jsx_runtime_1.jsx)("span", { className: (0, utils_js_1.cx)("hd-otp-box", ch && "is-filled", focused && i === active && "is-active"), "aria-hidden": "true", children: ch ? ((0, jsx_runtime_1.jsx)("span", { className: "hd-otp-char", children: ch }, ch + i)) : focused && i === active ? ((0, jsx_runtime_1.jsx)("span", { className: "hd-otp-caret" })) : null }, i));
+                    })] }), (0, jsx_runtime_1.jsx)(FieldText, { id: id, hint: hint, error: error })] }));
+}
+/**
+ * Free words as removable chips in one box: Enter or a comma adds what you typed, Backspace in an
+ * empty box picks the last chip and a second press removes it. Pasting "a, b, c" adds three.
+ * Each add and removal is said aloud, and a word already there is pointed out instead of doubled.
+ */
+function TagField({ label, value, defaultValue = [], onValueChange, suggestions = [], max, placeholder = "Add a tag", hint, className }) {
+    const id = (0, react_1.useId)();
+    const listId = `${id}-suggestions`;
+    const [tags, setTags] = (0, utils_js_1.useControllable)(value, defaultValue, onValueChange);
+    const [text, setText] = (0, react_1.useState)("");
+    const [armed, setArmed] = (0, react_1.useState)(false);
+    const [said, setSaid] = (0, react_1.useState)("");
+    const [note, setNote] = (0, react_1.useState)(null);
+    const inputRef = (0, react_1.useRef)(null);
+    const full = max !== undefined && tags.length >= max;
+    function add(raw) {
+        const words = raw.split(/[,\n]/).map((w) => w.trim()).filter(Boolean);
+        if (!words.length)
+            return;
+        const next = [...tags];
+        const added = [];
+        let dup = null;
+        for (const w of words) {
+            if (max !== undefined && next.length >= max)
+                break;
+            if (next.some((t) => t.toLowerCase() === w.toLowerCase()))
+                dup = w;
+            else {
+                next.push(w);
+                added.push(w);
+            }
+        }
+        if (added.length) {
+            setTags(next);
+            setSaid(`Added ${added.join(", ")}. ${next.length} tag${next.length === 1 ? "" : "s"}.`);
+        }
+        setNote(dup && !added.length ? `"${dup}" is already added.` : null);
+        setText("");
+    }
+    function remove(i) {
+        const gone = tags[i];
+        setTags(tags.filter((_, k) => k !== i));
+        setSaid(`Removed ${gone}.`);
+        setArmed(false);
+        inputRef.current?.focus();
+    }
+    function onKey(e) {
+        if (e.key === "Enter" || e.key === ",") {
+            if (text.trim()) {
+                e.preventDefault();
+                add(text);
+            }
+            else if (e.key === ",")
+                e.preventDefault();
+        }
+        else if (e.key === "Backspace" && !text && tags.length) {
+            e.preventDefault();
+            if (armed)
+                remove(tags.length - 1);
+            else {
+                setArmed(true);
+                setSaid(`${tags[tags.length - 1]} selected. Press Backspace again to remove it.`);
+            }
+        }
+        else if (armed)
+            setArmed(false);
+    }
+    const offered = suggestions.filter((s) => !tags.some((t) => t.toLowerCase() === s.toLowerCase()));
+    return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-field", "hd-tags", className), children: [(0, jsx_runtime_1.jsx)("label", { className: "hd-label", htmlFor: id, children: label }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-tags-box", onClick: (e) => e.target === e.currentTarget && inputRef.current?.focus(), children: [(0, jsx_runtime_1.jsx)("ul", { className: "hd-tags-list", "aria-label": "Added", children: tags.map((t, i) => ((0, jsx_runtime_1.jsxs)("li", { className: (0, utils_js_1.cx)("hd-tag", armed && i === tags.length - 1 && "is-armed"), children: [(0, jsx_runtime_1.jsx)("span", { children: t }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "hd-tag-remove", "aria-label": `Remove ${t}`, onClick: () => remove(i), children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "x", size: "sm" }) })] }, t))) }), (0, jsx_runtime_1.jsx)("input", { ref: inputRef, id: id, className: "hd-tags-input", value: text, disabled: full, placeholder: full ? `Up to ${max}` : placeholder, list: offered.length ? listId : undefined, "aria-describedby": note ? `${id}-note` : hint ? `${id}-hint` : undefined, onChange: (e) => {
+                            const v = e.target.value;
+                            if (/[,\n]/.test(v))
+                                add(v);
+                            else {
+                                setText(v);
+                                setNote(null);
+                            }
+                        }, onKeyDown: onKey, onBlur: () => {
+                            setArmed(false);
+                            if (text.trim() && offered.some((s) => s === text))
+                                add(text);
+                        }, onPaste: (e) => {
+                            const p = e.clipboardData.getData("text");
+                            if (/[,\n]/.test(p)) {
+                                e.preventDefault();
+                                add(text + p);
+                            }
+                        } }), offered.length > 0 && ((0, jsx_runtime_1.jsx)("datalist", { id: listId, children: offered.map((s) => ((0, jsx_runtime_1.jsx)("option", { value: s }, s))) }))] }), note ? ((0, jsx_runtime_1.jsx)("p", { className: "hd-hint", id: `${id}-note`, children: note })) : ((0, jsx_runtime_1.jsx)(FieldText, { id: id, hint: hint ?? "Press Enter or a comma to add." })), (0, jsx_runtime_1.jsx)("p", { className: "hd-visually-hidden", "aria-live": "polite", children: said })] }));
+}
+/**
+ * A number with minus and plus buttons on either side. Hold a button to keep stepping; arrow keys
+ * step, Page Up and Down step by ten, Home and End go to the limits. A new value rolls in from the
+ * direction it moved; typed values are checked against the limits when you leave the field.
+ */
+function NumberField({ label, value, defaultValue = 0, onValueChange, min = -Infinity, max = Infinity, step = 1, formatOptions, locale, hint, disabled, className }) {
+    const id = (0, react_1.useId)();
+    const [num, setNum] = (0, utils_js_1.useControllable)(value, defaultValue, onValueChange);
+    const fmt = new Intl.NumberFormat(locale, formatOptions);
+    const [text, setText] = (0, react_1.useState)(fmt.format(num));
+    const [roll, setRoll] = (0, react_1.useState)(null);
+    const inputRef = (0, react_1.useRef)(null);
+    const timer = (0, react_1.useRef)({});
+    const numRef = (0, react_1.useRef)(num);
+    numRef.current = num;
+    (0, react_1.useEffect)(() => setText(fmt.format(num)), [num, locale, JSON.stringify(formatOptions)]); // eslint-disable-line react-hooks/exhaustive-deps
+    (0, react_1.useEffect)(() => () => stopRepeat(), []); // eslint-disable-line react-hooks/exhaustive-deps
+    // Restarts the roll on every change without remounting the input, so focus and the caret stay.
+    (0, react_1.useEffect)(() => {
+        const el = inputRef.current;
+        if (!el || !roll)
+            return;
+        el.classList.remove("is-roll-up", "is-roll-down");
+        void el.offsetWidth;
+        el.classList.add(`is-roll-${roll.dir}`);
+    }, [roll]);
+    const clamp = (n) => Math.min(max, Math.max(min, n));
+    const decimals = (String(step).split(".")[1] || "").length;
+    const round = (n) => Number(n.toFixed(decimals));
+    function set(next) {
+        const v = clamp(round(next));
+        if (v === numRef.current)
+            return;
+        setRoll({ dir: v > numRef.current ? "up" : "down", n: (roll?.n ?? 0) + 1 });
+        numRef.current = v;
+        setNum(v);
+    }
+    function parse(s) {
+        const group = fmt.formatToParts(11111).find((p) => p.type === "group")?.value ?? ",";
+        const dec = fmt.formatToParts(1.1).find((p) => p.type === "decimal")?.value ?? ".";
+        const cleaned = s.split(group).join("").replace(dec, ".").replace(/[^0-9.-]/g, "");
+        if (!cleaned || cleaned === "-" || cleaned === ".")
+            return null;
+        const n = Number(cleaned);
+        if (!Number.isFinite(n))
+            return null;
+        return formatOptions?.style === "percent" ? n / 100 : n;
+    }
+    function commit() {
+        const n = parse(text);
+        if (n === null)
+            setText(fmt.format(num));
+        else {
+            set(n);
+            setText(fmt.format(clamp(round(n))));
+        }
+    }
+    function startRepeat(delta) {
+        if (disabled)
+            return;
+        set(numRef.current + delta);
+        stopRepeat();
+        timer.current.t = window.setTimeout(() => {
+            timer.current.i = window.setInterval(() => set(numRef.current + delta), 80);
+        }, 420);
+    }
+    function stopRepeat() {
+        window.clearTimeout(timer.current.t);
+        window.clearInterval(timer.current.i);
+    }
+    function onKey(e) {
+        const map = {
+            ArrowUp: num + step,
+            ArrowDown: num - step,
+            PageUp: num + step * 10,
+            PageDown: num - step * 10,
+            Home: Number.isFinite(min) ? min : undefined,
+            End: Number.isFinite(max) ? max : undefined,
+        };
+        if (e.key in map && map[e.key] !== undefined) {
+            e.preventDefault();
+            set(map[e.key]);
+        }
+        else if (e.key === "Enter")
+            commit();
+    }
+    const hold = (delta) => ({
+        onPointerDown: (e) => {
+            if (e.button !== 0)
+                return;
+            e.preventDefault();
+            startRepeat(delta);
+        },
+        onPointerUp: stopRepeat,
+        onPointerLeave: stopRepeat,
+        onPointerCancel: stopRepeat,
+        onKeyDown: (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                set(numRef.current + delta);
+            }
+        },
+    });
+    return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-field", "hd-number", className), children: [(0, jsx_runtime_1.jsx)("label", { className: "hd-label", htmlFor: id, children: label }), (0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-number-row", disabled && "is-disabled"), children: [(0, jsx_runtime_1.jsx)("button", { type: "button", className: "hd-number-btn", "aria-label": "Decrease", tabIndex: -1, disabled: disabled || num <= min, ...hold(-step), children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "minus" }) }), (0, jsx_runtime_1.jsx)("div", { className: "hd-number-window", children: (0, jsx_runtime_1.jsx)("input", { ref: inputRef, id: id, className: "hd-number-input", role: "spinbutton", inputMode: "decimal", autoComplete: "off", value: text, disabled: disabled, "aria-valuenow": num, "aria-valuetext": fmt.format(num), "aria-valuemin": Number.isFinite(min) ? min : undefined, "aria-valuemax": Number.isFinite(max) ? max : undefined, "aria-describedby": hint ? `${id}-hint` : undefined, onChange: (e) => setText(e.target.value), onBlur: commit, onKeyDown: onKey }) }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "hd-number-btn", "aria-label": "Increase", tabIndex: -1, disabled: disabled || num >= max, ...hold(step), children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "plus" }) })] }), (0, jsx_runtime_1.jsx)(FieldText, { id: id, hint: hint })] }));
+}
+
+}, {"react/jsx-runtime":1,"react":7,"./icon.js":14,"./utils.js":16}],
+/* 30 */ [function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BeamDiagram = BeamDiagram;
+exports.BeamNode = BeamNode;
+exports.CompareSlider = CompareSlider;
+exports.ExpandableCard = ExpandableCard;
+exports.WalletStack = WalletStack;
+exports.SuccessReceipt = SuccessReceipt;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = require("react");
+const react_dom_1 = require("react-dom");
+const controls_js_1 = require("./controls.js");
+const effects_js_1 = require("./effects.js");
+const icon_js_1 = require("./icon.js");
+const utils_js_1 = require("./utils.js");
+/**
+ * Lines between BeamNodes with a light that travels along each, for "how it works" pictures: apps
+ * feeding a hub, an agent calling its tools. You lay the nodes out with any CSS; the lines follow
+ * them when the box resizes. The light pauses off screen; with less motion asked only the lines show.
+ */
+function BeamDiagram({ summary, beams, curvature = 0.25, duration = 3, children, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const [paths, setPaths] = (0, react_1.useState)([]);
+    const [box, setBox] = (0, react_1.useState)({ w: 0, h: 0 });
+    (0, effects_js_1.usePauseOffscreen)(ref);
+    const key = JSON.stringify(beams) + curvature;
+    const measure = (0, react_1.useCallback)(() => {
+        const root = ref.current;
+        if (!root)
+            return;
+        const r = root.getBoundingClientRect();
+        const centre = (id) => {
+            const el = root.querySelector(`[data-beam="${CSS.escape(id)}"]`);
+            if (!el)
+                return null;
+            const b = el.getBoundingClientRect();
+            return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2 };
+        };
+        const out = [];
+        beams.forEach((bm, i) => {
+            const a = centre(bm.from);
+            const b = centre(bm.to);
+            if (!a || !b)
+                return;
+            const mx = (a.x + b.x) / 2;
+            const my = (a.y + b.y) / 2;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            // Bow sideways from the straight line, by a share of its length.
+            const cx_ = mx - dy * curvature * 0.5;
+            const cy_ = my + dx * curvature * 0.5;
+            out.push({ key: `${bm.from}-${bm.to}-${i}`, d: `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${cx_.toFixed(1)} ${cy_.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`, reverse: !!bm.reverse });
+        });
+        setBox({ w: r.width, h: r.height });
+        setPaths(out);
+    }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+    (0, utils_js_1.useIsoLayoutEffect)(() => {
+        measure();
+        const root = ref.current;
+        if (!root || typeof ResizeObserver === "undefined")
+            return;
+        const ro = new ResizeObserver(() => measure());
+        ro.observe(root);
+        root.querySelectorAll("[data-beam]").forEach((n) => ro.observe(n));
+        return () => ro.disconnect();
+    }, [measure]);
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, className: (0, utils_js_1.cx)("hd-beams", className), style: { "--hd-beam-dur": `${duration}s` }, children: [(0, jsx_runtime_1.jsx)("svg", { className: "hd-beams-svg", width: box.w, height: box.h, viewBox: `0 0 ${box.w || 1} ${box.h || 1}`, "aria-hidden": "true", children: paths.map((p, i) => ((0, jsx_runtime_1.jsxs)("g", { className: (0, utils_js_1.cx)("hd-beam", p.reverse && "is-reverse"), style: { "--hd-i": i }, children: [(0, jsx_runtime_1.jsx)("path", { d: p.d, className: "hd-beam-line" }), (0, jsx_runtime_1.jsx)("path", { d: p.d, pathLength: 1, className: "hd-beam-glow" }), (0, jsx_runtime_1.jsx)("path", { d: p.d, pathLength: 1, className: "hd-beam-light" })] }, p.key))) }), (0, jsx_runtime_1.jsx)("p", { className: "hd-visually-hidden", children: summary }), (0, jsx_runtime_1.jsx)("div", { className: "hd-beams-nodes", "aria-hidden": "true", children: children })] }));
+}
+/** A round node for a BeamDiagram: an icon or logo with an optional caption. */
+function BeamNode({ id, label, children, size = "md", className }) {
+    return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-beam-node", `hd-beam-node-${size}`, className), children: [(0, jsx_runtime_1.jsx)("span", { className: "hd-beam-dot", "data-beam": id, children: children }), label && (0, jsx_runtime_1.jsx)("span", { className: "hd-beam-label", children: label })] }));
+}
+/**
+ * Two pictures in one frame with a handle between them: drag anywhere, or focus the handle and use
+ * the arrow keys. On first view the handle nudges once to show it moves (not with less motion asked).
+ */
+function CompareSlider({ before, after, label, beforeLabel = "Before", afterLabel = "After", value, defaultValue = 50, onValueChange, aspect = "16 / 10", className }) {
+    const ref = (0, react_1.useRef)(null);
+    const [pos, setPos] = (0, utils_js_1.useControllable)(value, defaultValue, onValueChange);
+    const touched = (0, react_1.useRef)(false);
+    const play = (0, effects_js_1.usePlayIn)(ref);
+    const posRef = (0, react_1.useRef)(pos);
+    posRef.current = pos;
+    (0, react_1.useEffect)(() => {
+        if (play !== "in" || touched.current)
+            return;
+        const from = posRef.current;
+        const t0 = performance.now();
+        let raf = 0;
+        const tick = (t) => {
+            if (touched.current)
+                return;
+            const k = Math.min(1, (t - t0) / 1100);
+            setPos(from + Math.sin(k * Math.PI) * 8);
+            if (k < 1)
+                raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(raf);
+    }, [play]); // eslint-disable-line react-hooks/exhaustive-deps
+    const fromPointer = (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        if (!r.width)
+            return;
+        setPos(Math.round(Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)) * 10) / 10);
+    };
+    function onKey(e) {
+        const map = { ArrowLeft: -2, ArrowDown: -2, ArrowRight: 2, ArrowUp: 2, PageDown: -10, PageUp: 10 };
+        let next = null;
+        if (e.key in map)
+            next = pos + map[e.key];
+        else if (e.key === "Home")
+            next = 0;
+        else if (e.key === "End")
+            next = 100;
+        if (next === null)
+            return;
+        e.preventDefault();
+        touched.current = true;
+        setPos(Math.max(0, Math.min(100, Math.round(next))));
+    }
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, className: (0, utils_js_1.cx)("hd-compare", className), style: { "--hd-pos": `${pos}%`, aspectRatio: aspect }, "data-play": play, onPointerDown: (e) => {
+            if (e.button !== 0)
+                return;
+            touched.current = true;
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+            fromPointer(e);
+        }, onPointerMove: (e) => e.currentTarget.hasPointerCapture?.(e.pointerId) && fromPointer(e), children: [(0, jsx_runtime_1.jsx)("div", { className: "hd-compare-after", children: after }), (0, jsx_runtime_1.jsx)("div", { className: "hd-compare-before", children: before }), (0, jsx_runtime_1.jsx)("span", { className: "hd-compare-tag is-before", "aria-hidden": "true", children: beforeLabel }), (0, jsx_runtime_1.jsx)("span", { className: "hd-compare-tag is-after", "aria-hidden": "true", children: afterLabel }), (0, jsx_runtime_1.jsx)("div", { className: "hd-compare-rule", "aria-hidden": "true" }), (0, jsx_runtime_1.jsx)("div", { className: "hd-compare-knob", role: "slider", tabIndex: 0, "aria-label": label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(pos), "aria-valuetext": `${Math.round(pos)}% ${beforeLabel.toLowerCase()}, ${100 - Math.round(pos)}% ${afterLabel.toLowerCase()}`, onKeyDown: onKey, children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "chevrons-up-down", size: "sm" }) })] }));
+}
+/**
+ * A card that grows from where it sits into a dialog with the full story, and shrinks back into
+ * its place on close (Esc, the close button or a click outside). Focus moves in and comes back to
+ * the card. With less motion asked the dialog simply fades.
+ */
+function ExpandableCard({ title, summary, media, children, footer, className }) {
+    const titleId = (0, react_1.useId)();
+    const cardRef = (0, react_1.useRef)(null);
+    const panelRef = (0, react_1.useRef)(null);
+    const [open, setOpen] = (0, react_1.useState)(false);
+    const [phase, setPhase] = (0, react_1.useState)("closed");
+    const reduced = (0, effects_js_1.useReducedMotion)();
+    const fromCard = (panel) => {
+        const a = cardRef.current?.getBoundingClientRect();
+        const b = panel.getBoundingClientRect();
+        if (!a || !b.width || !b.height)
+            return "none";
+        const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+        const dy = a.top + a.height / 2 - (b.top + b.height / 2);
+        return `translate(${dx}px, ${dy}px) scale(${a.width / b.width}, ${a.height / b.height})`;
+    };
+    const close = (0, react_1.useCallback)(() => {
+        const panel = panelRef.current;
+        if (!panel || reduced || (0, utils_js_1.prefersReducedMotion)()) {
+            setPhase("closed");
+            setOpen(false);
+            return;
+        }
+        setPhase("closing");
+        panel.style.transform = fromCard(panel);
+        const done = () => {
+            setPhase("closed");
+            setOpen(false);
+        };
+        const t = window.setTimeout(done, 520);
+        panel.addEventListener("transitionend", (e) => {
+            if (e.propertyName !== "transform")
+                return;
+            window.clearTimeout(t);
+            done();
+        }, { once: true });
+    }, [reduced]);
+    const overlayRef = (0, utils_js_1.useOverlay)(open, close, { trap: true });
+    (0, utils_js_1.useScrollLock)(open);
+    const setPanel = (node) => {
+        panelRef.current = node;
+        overlayRef.current = node;
+    };
+    (0, utils_js_1.useIsoLayoutEffect)(() => {
+        if (phase !== "opening")
+            return;
+        const panel = panelRef.current;
+        if (!panel)
+            return;
+        if (reduced || (0, utils_js_1.prefersReducedMotion)()) {
+            setPhase("open");
+            return;
+        }
+        panel.style.transition = "none";
+        panel.style.transform = fromCard(panel);
+        void panel.offsetWidth;
+        panel.style.transition = "";
+        panel.style.transform = "";
+        const raf = requestAnimationFrame(() => setPhase("open"));
+        return () => cancelAnimationFrame(raf);
+    }, [phase]);
+    const card = ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [media && (0, jsx_runtime_1.jsx)("div", { className: "hd-xcard-media", children: media }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-xcard-text", children: [(0, jsx_runtime_1.jsx)("span", { className: "hd-xcard-title", children: title }), summary && (0, jsx_runtime_1.jsx)("span", { className: "hd-xcard-summary", children: summary })] })] }));
+    return ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("button", { ref: cardRef, type: "button", className: (0, utils_js_1.cx)("hd-card", "hd-xcard", open && "is-hidden", className), "aria-haspopup": "dialog", "aria-expanded": open, onClick: () => {
+                    setOpen(true);
+                    setPhase("opening");
+                }, children: [card, (0, jsx_runtime_1.jsx)("span", { className: "hd-xcard-more", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "plus", size: "sm" }) })] }), open &&
+                typeof document !== "undefined" &&
+                (0, react_dom_1.createPortal)((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("div", { className: (0, utils_js_1.cx)("hd-overlay", "hd-xcard-scrim", phase === "closing" && "is-closing"), onMouseDown: close }), (0, jsx_runtime_1.jsxs)("div", { ref: setPanel, role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, tabIndex: -1, className: (0, utils_js_1.cx)("hd-xcard-panel", `is-${phase}`, reduced && "is-still"), children: [media && (0, jsx_runtime_1.jsx)("div", { className: "hd-xcard-media", children: media }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-xcard-head", children: [(0, jsx_runtime_1.jsx)("h2", { id: titleId, className: "hd-overlay-title", children: title }), (0, jsx_runtime_1.jsx)(controls_js_1.IconButton, { label: "Close", size: "sm", onClick: close, children: (0, jsx_runtime_1.jsx)(icon_js_1.Icon, { name: "x" }) })] }), (0, jsx_runtime_1.jsxs)("div", { className: "hd-xcard-body", children: [summary && (0, jsx_runtime_1.jsx)("p", { className: "hd-xcard-summary", children: summary }), children] }), footer && (0, jsx_runtime_1.jsx)("div", { className: "hd-overlay-foot", children: footer })] })] }), document.body)] }));
+}
+/**
+ * Payment cards stacked like a wallet, each behind peeking out by its name. Pick one and it pulls
+ * out and springs to the front while the rest close the gap. It is a radio group: arrow keys move
+ * between cards and the one in front is the one chosen.
+ */
+function WalletStack({ label, cards, value, defaultValue, onValueChange, peek = 44, className }) {
+    const [front, setFront] = (0, utils_js_1.useControllable)(value, defaultValue ?? cards[0]?.id ?? "", onValueChange);
+    const refs = (0, react_1.useRef)([]);
+    const behind = cards.filter((c) => c.id !== front);
+    const depthOf = (id) => (id === front ? 0 : behind.findIndex((c) => c.id === id) + 1);
+    const n = cards.length;
+    function onKey(e, i) {
+        const next = (0, utils_js_1.rovingIndex)(e.key, i, n);
+        if (next === null)
+            return;
+        e.preventDefault();
+        setFront(cards[next].id);
+        refs.current[next]?.focus();
+    }
+    return ((0, jsx_runtime_1.jsx)("div", { role: "radiogroup", "aria-label": label, className: (0, utils_js_1.cx)("hd-wallet", className), style: { "--hd-peek": `${peek}px`, "--hd-n": n }, children: cards.map((c, i) => {
+            const depth = depthOf(c.id);
+            return ((0, jsx_runtime_1.jsxs)("button", { ref: (el) => {
+                    refs.current[i] = el;
+                }, type: "button", role: "radio", "aria-checked": depth === 0, tabIndex: depth === 0 ? 0 : -1, "data-theme": "light", className: (0, utils_js_1.cx)("hd-wallet-card", `hd-wallet-${c.color ?? (i % 5) + 1}`, depth === 0 && "is-front"), style: { "--hd-depth": depth, zIndex: n - depth }, onClick: () => setFront(c.id), onKeyDown: (e) => onKey(e, i), children: [(0, jsx_runtime_1.jsxs)("span", { className: "hd-wallet-top", children: [(0, jsx_runtime_1.jsx)("span", { className: "hd-wallet-name", children: c.name }), c.detail && (0, jsx_runtime_1.jsx)("span", { className: "hd-wallet-detail", children: c.detail })] }), (0, jsx_runtime_1.jsx)("span", { className: "hd-wallet-chip", "aria-hidden": "true" }), c.last4 && ((0, jsx_runtime_1.jsxs)("span", { className: "hd-wallet-number", children: [(0, jsx_runtime_1.jsx)("span", { "aria-hidden": "true", children: "\u2022\u2022\u2022\u2022 " }), (0, jsx_runtime_1.jsx)("span", { className: "hd-visually-hidden", children: "ending in " }), c.last4] }))] }, c.id));
+        }) }));
+}
+/**
+ * The moment after a payment or a finished job: a slip slides down out of a slot, the check draws
+ * in and the amount counts up, then the actions. Screen readers hear the title and the amount once.
+ * With less motion asked the slip is simply there with its final amount.
+ */
+function SuccessReceipt({ title, amount, format = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), lines = [], actions, className }) {
+    const titleId = (0, react_1.useId)();
+    const ref = (0, react_1.useRef)(null);
+    const [state, setState] = (0, react_1.useState)("idle");
+    const [shown, setShown] = (0, react_1.useState)(amount);
+    const seen = (0, effects_js_1.useInView)(ref);
+    (0, utils_js_1.useIsoLayoutEffect)(() => {
+        if ((0, utils_js_1.prefersReducedMotion)())
+            return;
+        setState("armed");
+        setShown(0);
+    }, []);
+    (0, react_1.useEffect)(() => {
+        if (state !== "armed" || !seen)
+            return;
+        let raf = requestAnimationFrame(() => {
+            setState("in");
+            const t0 = performance.now() + 260;
+            const tick = (t) => {
+                const k = Math.max(0, Math.min(1, (t - t0) / 900));
+                setShown(amount * (1 - Math.pow(1 - k, 3)));
+                if (k < 1)
+                    raf = requestAnimationFrame(tick);
+            };
+            raf = requestAnimationFrame(tick);
+        });
+        return () => cancelAnimationFrame(raf);
+    }, [state, seen, amount]);
+    return ((0, jsx_runtime_1.jsxs)("section", { ref: ref, "aria-labelledby": titleId, className: (0, utils_js_1.cx)("hd-receipt", className), "data-play": state, children: [(0, jsx_runtime_1.jsx)("div", { className: "hd-receipt-slot", "aria-hidden": "true" }), (0, jsx_runtime_1.jsx)("div", { className: "hd-receipt-clip", children: (0, jsx_runtime_1.jsxs)("div", { className: "hd-receipt-paper", children: [(0, jsx_runtime_1.jsxs)("svg", { className: "hd-receipt-check", viewBox: "0 0 48 48", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: 24, cy: 24, r: 22 }), (0, jsx_runtime_1.jsx)("path", { d: "M14 25 l7 7 l13 -15", pathLength: 1 })] }), (0, jsx_runtime_1.jsx)("h2", { id: titleId, className: "hd-receipt-title", children: title }), (0, jsx_runtime_1.jsxs)("p", { className: "hd-receipt-amount", children: [(0, jsx_runtime_1.jsx)("span", { "aria-hidden": "true", children: format(state === "idle" ? amount : shown) }), (0, jsx_runtime_1.jsx)("span", { className: "hd-visually-hidden", children: format(amount) })] }), lines.length > 0 && ((0, jsx_runtime_1.jsx)("dl", { className: "hd-receipt-lines", children: lines.map((l, i) => ((0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("dt", { children: l.label }), (0, jsx_runtime_1.jsx)("dd", { children: l.value })] }, i))) }))] }) }), actions && (0, jsx_runtime_1.jsx)("div", { className: "hd-receipt-actions", children: actions })] }));
+}
+
+}, {"react/jsx-runtime":1,"react":7,"react-dom":9,"./controls.js":13,"./effects.js":24,"./icon.js":14,"./utils.js":16}],
+/* 31 */ [function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 exports.DEMOS = void 0;
 const jsx_runtime_1 = require("react/jsx-runtime");
 // Live examples for every component page. Each demo() is rendered on its page, and its source,
@@ -23507,6 +24324,7 @@ demo("Calendar", "Pick a day", () => {
     return ((0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)(index_js_1.Calendar, { value: day, onValueChange: setDay, isDisabled: (d) => d.getDay() === 0 }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: day ? `Pickup on ${day.toDateString()}` : "Sundays are closed." })] }));
 });
 demo("DatePicker", "Type it or pick it", () => ((0, jsx_runtime_1.jsx)(index_js_1.DatePicker, { label: "Pickup date", hint: "Type it in your usual format, or open the calendar.", locale: "en-IN" })));
+demo("DateRangePicker", "With a comparison period", () => ((0, jsx_runtime_1.jsx)(index_js_1.DateRangePicker, { label: "Report dates", defaultCompare: true, hint: "Pick two days, or a preset. Nothing changes until Apply.", locale: "en-IN" })));
 /* ----------------------------------------------------------------- Flows */
 const SHIPPING = [{ label: "Booked" }, { label: "Picked up" }, { label: "In transit" }, { label: "Delivered" }];
 demo("Steps", "Animated", () => (0, jsx_runtime_1.jsx)(index_js_1.Steps, { steps: SHIPPING, current: 2, playIn: true }));
@@ -23661,6 +24479,56 @@ demo("StackingCards", "Steps that pile up", () => ((0, jsx_runtime_1.jsx)("div",
 demo("ShrinkHeader", "A big title that keeps its place", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-fx-stage docs-fx-tall", children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-scroll docs-scroll-flush", children: [(0, jsx_runtime_1.jsx)(index_js_1.ShrinkHeader, { eyebrow: (0, jsx_runtime_1.jsx)(index_js_1.Breadcrumbs, { items: [{ label: "Home", href: "#" }, { label: "Orders" }] }), title: "Orders", description: "Everything that came in today, newest first.", actions: (0, jsx_runtime_1.jsx)(index_js_1.Button, { size: "sm", children: "New order" }) }), (0, jsx_runtime_1.jsx)("div", { className: "docs-stack docs-scroll-after", children: Array.from({ length: 14 }, (_, i) => ((0, jsx_runtime_1.jsxs)("p", { children: ["Order WB-", 20400 + i, " is ready to ship."] }, i))) })] }) })));
 demo("SnapSections", "Onboarding in three stops", () => ((0, jsx_runtime_1.jsxs)(index_js_1.SnapSections, { label: "Getting started", height: "320px", className: "docs-snap", children: [(0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Connect your shop" }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "Orders come in every five minutes." })] }), (0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Pick your carriers" }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "We compare rates on every parcel." })] }), (0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Print your first label" }), (0, jsx_runtime_1.jsx)(index_js_1.Button, { children: "Print a test label" })] })] })));
 demo("MaskReveal", "Portfolio shots, from different sides", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-grid-3", children: ["bottom", "left", "center"].map((from, i) => ((0, jsx_runtime_1.jsx)(index_js_1.MaskReveal, { from: from, delay: i * 120, repeat: true, children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-shot", style: { background: SHOTS[i].fill }, children: ["From ", from] }) }, from))) })));
+/* ---------------------------------------------------------------- Charts */
+demo("Sparkline", "Beside a number", () => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-grid-3", children: [(0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsx)(index_js_1.Stat, { label: "Orders", value: 1284, change: 12, changeLabel: "12% vs last week" }), (0, jsx_runtime_1.jsx)(index_js_1.Sparkline, { values: [620, 700, 680, 820, 760, 940, 1284], label: "Orders, last 7 weeks", area: true })] }), (0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsx)(index_js_1.Stat, { label: "Returns", value: 38, change: 9, changeLabel: "9% vs last week", upIsBad: true }), (0, jsx_runtime_1.jsx)(index_js_1.Sparkline, { values: [22, 30, 26, 31, 35, 33, 38], label: "Returns, last 7 weeks", tone: "danger" })] })] })));
+demo("LineChart", "Says the finding, reads each point", () => ((0, jsx_runtime_1.jsx)(index_js_1.LineChart, { title: "Orders doubled in December", categories: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], series: [
+        { name: "Orders", values: [1180, 1240, 1310, 1420, 1690, 2480] },
+        { name: "Returns", values: [90, 96, 102, 110, 130, 170] },
+    ], area: true, peak: true })));
+demo("DonutChart", "Parts of a whole", () => ((0, jsx_runtime_1.jsx)(index_js_1.DonutChart, { title: "Most parcels go by Delhivery", totalLabel: "Parcels", data: [
+        { name: "Delhivery", value: 540 },
+        { name: "Blue Dart", value: 310 },
+        { name: "India Post", value: 190 },
+        { name: "Ekart", value: 120 },
+    ] })));
+demo("BarList", "A ranking", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-stack", children: (0, jsx_runtime_1.jsx)(index_js_1.BarList, { label: "Orders by shop", items: [
+            { name: "Shopify", value: 1284 },
+            { name: "Amazon", value: 912 },
+            { name: "Etsy", value: 340 },
+            { name: "Instagram DMs", value: 118 },
+        ] }) })));
+/* ---------------------------------------------------------------- Inputs */
+demo("OtpField", "A texted code", () => {
+    const [done, setDone] = (0, react_1.useState)("");
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)(index_js_1.OtpField, { label: "Enter the code we texted you", hint: "It has 6 digits.", onComplete: setDone }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: done ? `Checking ${done}...` : "Paste works too." })] }));
+});
+demo("OtpField", "With an error", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-stack", children: (0, jsx_runtime_1.jsx)(index_js_1.OtpField, { label: "Code", length: 4, defaultValue: "1234", error: "That code has expired. Send a new one." }) })));
+demo("TagField", "Labels for an order", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-stack", children: (0, jsx_runtime_1.jsx)(index_js_1.TagField, { label: "Labels", defaultValue: ["fragile", "gift"], suggestions: ["express", "fragile", "gift", "oversize", "return"], max: 6 }) })));
+demo("NumberField", "Quantity and price", () => ((0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)(index_js_1.NumberField, { label: "Parcels", defaultValue: 2, min: 1, max: 50, hint: "Up to 50 per pickup." }), (0, jsx_runtime_1.jsx)(index_js_1.NumberField, { label: "Declared value", defaultValue: 1499, step: 50, min: 0, locale: "en-IN", formatOptions: { style: "currency", currency: "INR", maximumFractionDigits: 0 } })] })));
+/* ---------------------------------------------------------- Interactions */
+demo("BeamDiagram", "How orders flow", () => ((0, jsx_runtime_1.jsx)(index_js_1.BeamDiagram, { summary: "Orders from Shopify, Amazon and Etsy flow into Waybill, which sends them to Delhivery and Blue Dart.", beams: [
+        { from: "shopify", to: "waybill" },
+        { from: "amazon", to: "waybill" },
+        { from: "etsy", to: "waybill" },
+        { from: "waybill", to: "delhivery" },
+        { from: "waybill", to: "bluedart" },
+    ], children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-beams", children: [(0, jsx_runtime_1.jsxs)("div", { className: "docs-beams-col", children: [(0, jsx_runtime_1.jsx)(index_js_1.BeamNode, { id: "shopify", label: "Shopify", children: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "store" }) }), (0, jsx_runtime_1.jsx)(index_js_1.BeamNode, { id: "amazon", label: "Amazon", children: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "package" }) }), (0, jsx_runtime_1.jsx)(index_js_1.BeamNode, { id: "etsy", label: "Etsy", children: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "globe" }) })] }), (0, jsx_runtime_1.jsx)(index_js_1.BeamNode, { id: "waybill", label: "Waybill", size: "lg", children: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "truck" }) }), (0, jsx_runtime_1.jsxs)("div", { className: "docs-beams-col", children: [(0, jsx_runtime_1.jsx)(index_js_1.BeamNode, { id: "delhivery", label: "Delhivery", children: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "map-pin" }) }), (0, jsx_runtime_1.jsx)(index_js_1.BeamNode, { id: "bluedart", label: "Blue Dart", children: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "zap" }) })] })] }) })));
+demo("BeamNode", "A node on its own", () => ((0, jsx_runtime_1.jsx)(index_js_1.BeamDiagram, { summary: "Waybill.", beams: [], children: (0, jsx_runtime_1.jsx)(index_js_1.BeamNode, { id: "solo", label: "Waybill", size: "lg", children: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "truck" }) }) })));
+demo("CompareSlider", "Old and new label", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-stack", children: (0, jsx_runtime_1.jsx)(index_js_1.CompareSlider, { label: "Old and new shipping label", beforeLabel: "Old", afterLabel: "New", before: (0, jsx_runtime_1.jsx)("div", { className: "docs-shot", style: { background: "var(--color-surface-sunken)", color: "var(--color-text-muted)" }, children: "Old label" }), after: (0, jsx_runtime_1.jsx)("div", { className: "docs-shot", style: { background: SHOTS[0].fill }, children: "New label" }) }) })));
+demo("ExpandableCard", "Grows into its details", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-grid-3", children: SHOTS.map((shot) => ((0, jsx_runtime_1.jsx)(index_js_1.ExpandableCard, { title: shot.name, summary: `What the ${shot.name.toLowerCase()} screen does.`, media: (0, jsx_runtime_1.jsx)("div", { className: "docs-shot", style: { background: shot.fill } }), footer: (0, jsx_runtime_1.jsxs)(index_js_1.Button, { children: ["Open ", shot.name.toLowerCase()] }), children: (0, jsx_runtime_1.jsx)("p", { children: "Each card grows from where it sits into a dialog, and shrinks back into its place when closed. Esc or the dimmed page closes it." }) }, shot.name))) })));
+demo("WalletStack", "Pick how to pay", () => {
+    const [card, setCard] = (0, react_1.useState)("upi");
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)(index_js_1.WalletStack, { label: "Pay with", value: card, onValueChange: setCard, cards: [
+                    { id: "upi", name: "UPI", detail: "Linked bank", color: 1 },
+                    { id: "visa", name: "Everyday", last4: "4242", color: 3 },
+                    { id: "amex", name: "Travel", last4: "1005", color: 4 },
+                ] }), (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["Paying with ", card === "upi" ? "UPI" : card === "visa" ? "Everyday" : "Travel", "."] })] }));
+});
+demo("SuccessReceipt", "After a payment", () => ((0, jsx_runtime_1.jsx)(index_js_1.SuccessReceipt, { title: "Payment sent", amount: 2480, format: (n) => "₹" + Math.round(n).toLocaleString("en-IN"), lines: [
+        { label: "To", value: "Delhivery" },
+        { label: "For", value: "24 pickups, December" },
+        { label: "Reference", value: "WB-20931" },
+    ], actions: (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(index_js_1.Button, { variant: "secondary", children: "Download" }), (0, jsx_runtime_1.jsx)(index_js_1.Button, { children: "Done" })] }) })));
 
 }, {"react/jsx-runtime":1,"react":7,"../packages/react/src/index.js":12}]
 ];

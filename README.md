@@ -71,6 +71,9 @@
 | Heroes | A landing hero built from the rest: a background (any of the above), a headline that rises in, the actions and a product picture | `<Hero />` |
 | Showcase | A dock that swells under the pointer, a bento grid of feature cards, a carousel and a swipeable card stack, a feed that fills in row by row, a terminal that types its commands, browser and phone frames | `<Dock />` `<BentoGrid />` `<Carousel />` `<CardStack />` `<AnimatedList />` `<Terminal />` `<DeviceFrame />` |
 | Scroll effects | A hero that zooms out into a card, feature cards that stack as you scroll, a big title that shrinks into a bar, full-height sections that snap, pictures uncovered by a wipe, and tilt-in and blur-in reveals | `<ScrollZoom />` `<StackingCards />` `<ShrinkHeader />` `<SnapSections />` `<MaskReveal />` `<Reveal variant="tilt" />` |
+| Interactions | Lights that run along lines between nodes, a before and after slider, a card that grows into a dialog and back, a wallet of cards to pick from, a receipt that prints out of a slot | `<BeamDiagram />` `<CompareSlider />` `<ExpandableCard />` `<WalletStack />` `<SuccessReceipt />` |
+
+Charts and inputs for working screens came in 1.8.0 too: a sparkline, a line chart you can read point by point with the arrow keys, a donut, a bar list, one-time code, tag and number fields, and a date-range picker with a comparison period. Every chart keeps its numbers in words for screen readers.
 
 Every effect takes colour roles (`primary`, `accent`, `chart-3`), never hex, so it follows light and dark and any brand the tokens are built from. They are CSS, a canvas and small WebGL shaders written for this library, with no animation library, and they render on the server with their text in place. The rules for when to use one, and when not to, are in [`components.md`](skills/hyperdesign/references/components.md#effects).
 
@@ -108,6 +111,9 @@ Every component has its anatomy, states, keyboard map, words and motion in [`com
 | Backgrounds | Mesh gradient, light rays, flow lines, dot field |
 | Showcase | Dock, bento grid, carousel, card stack, animated list, terminal, device frame |
 | Scroll | Scroll zoom, stacking cards, shrink header, snap sections, mask reveal |
+| Charts | Sparkline, line chart, donut chart, bar list |
+| Inputs | One-time code field, tag field, number field |
+| Interactions | Animated beams, compare slider, expanding card |
 | Dates and pages | Date-range picker with a comparison period, hero |
 
 </details>
@@ -151,11 +157,11 @@ How the components combine into the screens most products need, in [`patterns.md
 
 ## React
 
-[`packages/react`](packages/react) is `@hyperdesign/react`: 94 components built only from the tokens, icons included, keyboard and screen-reader ready, tested in a simulated browser. It isn't on npm yet, so build and pack it from this repo:
+[`packages/react`](packages/react) is `@hyperdesign/react`: 108 components built only from the tokens, icons included, keyboard and screen-reader ready, tested in a simulated browser. It isn't on npm yet, so build and pack it from this repo:
 
 ```bash
 cd packages/react && npm install && npm run build && npm pack
-cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.6.0.tgz
+cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.7.0.tgz
 ```
 
 ```tsx
@@ -175,7 +181,7 @@ export function Shipping({ at, stages, retry }) {
 ```
 
 <details>
-<summary><b>All 74 React components</b></summary>
+<summary><b>All 108 React components</b></summary>
 <br>
 
 | Group | Components |
@@ -185,12 +191,15 @@ export function Shipping({ at, stages, retry }) {
 | Overlays | `Modal`, `Drawer`, `Menu`, `Tooltip`, `Popover`, `CommandPalette` |
 | Content | `Card`, `Stat`, `ChartCard`, `Table`, `Avatar`, `AvatarGroup`, `Accordion`, `PricingCard`, `Chip`, `ProgressBar`, `Banner`, `Badge`, `Kbd`, `Band` |
 | Feedback | `ToastProvider` and `useToast`, `Skeleton`, `EmptyState`, `ErrorState`, `SelectionToolbar`, `ThemeSwitch` |
-| Dates | `Calendar`, `DatePicker` |
+| Dates | `Calendar`, `DatePicker`, `DateRangePicker` |
 | Flows | `Steps`, `Timeline`, `StepFlow`, `OnboardingChecklist`, `ProgressRing`, `TaskFlow` |
 | Effects | `TextReveal`, `ScrambleText`, `GradientText`, `ShinyText`, `RollingNumber`, `WordCycle`, `Typewriter`, `Aurora`, `GridPattern`, `Spotlight`, `Grain`, `Particles`, `TiltCard`, `SpotlightCard`, `SpotlightGroup`, `Magnetic`, `GlowBorder`, `ClickSpark`, `Reveal`, `Marquee`, `ScrollProgress`, `Hero`, with `useInView` and `useReducedMotion` |
 | Backgrounds | `MeshGradient`, `LightRays`, `FlowLines`, `DotField` (WebGL and canvas, with a CSS fallback) |
 | Showcase | `Dock`, `BentoGrid`, `BentoCard`, `Carousel`, `CardStack`, `AnimatedList`, `Terminal`, `DeviceFrame` |
 | Scroll | `ScrollZoom`, `StackingCards`, `ShrinkHeader`, `SnapSections`, `MaskReveal` |
+| Charts | `Sparkline`, `LineChart`, `DonutChart`, `BarList` |
+| Inputs | `OtpField`, `TagField`, `NumberField` |
+| Interactions | `BeamDiagram`, `BeamNode`, `CompareSlider`, `ExpandableCard`, `WalletStack`, `SuccessReceipt` |
 | Icons | `Icon`, with `ICON_NAMES` |
 
 Props, the rules it keeps and the tests are in the [package README](packages/react/README.md).

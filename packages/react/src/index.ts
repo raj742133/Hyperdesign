@@ -10,5 +10,8 @@ export * from "./effects.js";
 export * from "./shaders.js";
 export * from "./showcase.js";
 export * from "./scroll.js";
+export * from "./charts.js";
+export * from "./inputs.js";
+export * from "./interactions.js";
 export * from "./icon.js";
 export { cx } from "./utils.js";

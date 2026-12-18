@@ -179,3 +179,7 @@ code, pre { font-family: var(--font-mono); font-size: var(--text-code-size); }
 .docs-shot { min-height: 160px; height: 100%; display: grid; place-items: center; border-radius: var(--radius-lg); color: var(--color-on-primary); font-weight: var(--weight-bold); }
 .hd-zoom-media > .docs-shot, .hd-mask-inner > .docs-shot { border-radius: 0; }
 .docs-preview > .docs-snap { flex: 1 1 100%; background: var(--color-background); border: 1px solid var(--color-border); }
+
+.docs-beams { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); width: 100%; max-width: 36rem; margin-inline: auto; padding: var(--space-4) 0; }
+.docs-beams-col { display: grid; gap: var(--space-5); }
+.docs-preview > .hd-beams, .docs-preview > .hd-receipt { flex: 1 1 100%; }

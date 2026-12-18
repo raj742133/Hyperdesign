@@ -68,7 +68,7 @@ Every overlay sits on `surface-raised` with `shadow-3` (in dark, the lighter sur
 
 **Table.** Header row on `surface-sunken`, `label` step; rows 44px, numbers right-aligned and tabular; sticky header on scroll; states: loading (skeleton rows), empty, sorted (arrow on the sorted column, `aria-sort`), paginated.
 
-**Wallet card stack** (reel: Billetera). Stacked cards offset by `space-2` and scaled 0.96 per layer; pulling one out springs it forward with `--ease-spring-bouncy`; the rest close the gap. Every card is reachable by keyboard and listed for screen readers.
+**Wallet card stack** (reel: Billetera). Cards on one spot, each one behind peeking out 44px lower and 4% smaller; picking one brings it to the front with `--ease-spring-bouncy` and the rest close the gap behind it. It is a radio group: the front card is the checked one, arrow keys bring the next card forward, and each card says its name and "ending in 4242" to screen readers. Cards are printed objects, so they stay light in both themes. With less motion asked the cards swap places with no movement.
 
 **Avatar.** A circle in three sizes (24, 32, 40px) showing a photo or initials on `primary-tint` with `primary-text`. A group overlaps by a quarter with a 2px `background` ring and ends with "+3". Presence is an 8px dot in `success` with a `surface` ring. The person's name is always in text nearby or in `aria-label`.
 
@@ -98,7 +98,7 @@ Every overlay sits on `surface-raised` with `shadow-3` (in dark, the lighter sur
 
 **Error state.** Says what happened in plain words and what to do; a Retry button; keeps anything the user typed.
 
-**Success receipt** (reel: receipt print animation). After a payment or a finished task: the receipt slides down out of a slot over `--duration-slow` with `--ease-out`, the amount counts up, a check draws in. Has a real text summary for screen readers and a way out (Done, Download).
+**Success receipt** (reel: receipt print animation). After a payment or a finished task: the first time it is seen, the receipt slides down out of a slot over `--duration-slow` with `--ease-out`, the check draws in, then the amount counts up to its value. It is a section named by its title ("Payment sent"), the exact amount is always there for screen readers, the details are a list of label and value, and it ends with a way out (Done, Download). With less motion asked everything is in place at once.
 
 **Connected progress** (reel: microinteractions part 2; the moving version is under Flows, animated steps). Steps joined by a line that fills between them as each completes; current step has the `focus` ring style; completed steps show a check. `aria-current="step"`.
 
@@ -216,7 +216,39 @@ Effects tied to scrolling, for landing pages and stories told down a page. The s
 
 ## Dates
 
-**Date-range picker with a comparison period** (reel: Parangon). Two months side by side on desktop, one on phones; presets first (Last 7 days, This month...); the range fills in `primary-tint` with `primary` ends; an optional "compare to" period draws as a ghost outline so the two can be seen together. Keyboard: arrows move days, Page Up/Down months, Enter picks.
+**Date-range picker with a comparison period** (reel: Parangon). A field that opens a panel: presets down the left (Last 7 days, Last 30 days, This month, Last month, This year), two months side by side (one on phones), then a "Compare to" switch with Previous period or Same dates last year, a summary line ("1 to 14 Dec · 14 days") and Cancel and Apply. The first click picks the start and the second the end, with the range previewed under the pointer; the range fills in `primary-tint` with `primary` ends, and the comparison period draws as a dashed ghost outline so the two can be seen together. Days after today are off by default. Keyboard: arrows move days across both months, Page Up/Down move months, Enter picks; a polite live region says what to do next ("Start 1 December. Now pick the last day."). Nothing changes until Apply.
+
+## Charts
+
+Charts for dashboards and reports, drawn as SVG from the chart colour roles (`chart-1` to `chart-5`), so they follow the theme. Every chart answers one question, and its title says the answer ("Orders doubled in December"), not the measure ("Orders"). The numbers are never only in the picture: each chart has a table, a list or a label with every value for screen readers and for anyone who wants the figures. They draw in once when they first scroll into view (lines draw along their length, arcs and bars grow, over `--duration-slow` with `--ease-out`), then stay still; with less motion asked they are simply there. At most five series or slices; more get grouped as "Other". Use tabular numbers.
+
+**Sparkline** (a trend in a line of text or a stat). A small line, 120 by 32 by default, with an optional fill under it and a dot on the latest value. No axes or labels; its accessible name says the range in words ("Orders, last 4 weeks: from 3 to 12, high 12, low 3"). Tone is `primary`, or `success` and `danger` when up or down is good or bad.
+
+**Line chart** (change over time, up to five series). Gridlines at round numbers in `border`, axis labels in `text-subtle`, lines 2px in the chart colours with an optional soft fill, and an optional pill on the highest point. Hover or a finger shows a crosshair and one tooltip with every series at that point; the chart is one focusable stop where Left and Right move through the points, Home and End jump to the ends and Esc closes the tooltip, and a polite live region reads the point ("Dec: Orders 280, Returns 12"). A legend names the series when there are two or more.
+
+**Donut chart** (parts of one whole, five at most). A ring with a 2px gap between slices, the total and its label in the centre, and a legend with each slice's value and share. Hovering or focusing a slice's row lifts its arc and the centre shows its value and share ("UPS, 29%"). Not for comparing many parts or values that don't add up to a whole: use a bar list.
+
+**Bar list** (a ranking: top pages, top shops, where orders come from). One row per item, largest first: a tinted bar as wide as its share of the largest, the name on it and the number at the end in tabular figures. A row can be a link. The bars grow in one after another, 60ms apart. Easier to read than a bar chart when names are long.
+
+## Inputs
+
+Fields for values that a plain text box handles badly. Each has its label above, a hint below and an error in words, like any field, and each works fully from the keyboard and with a screen reader.
+
+**One-time code field** (a 4 to 8 character code from a text or an email). Looks like one box per character but is one real input, so paste, the phone's code suggestion (`autocomplete="one-time-code"`) and screen readers all work. Each character pops in with `--ease-spring-snappy`; the next empty box shows a blinking caret. Only digits are taken unless letters are allowed. When the last character goes in, it calls back with the code, so the form can submit without a button press. An error turns every box `danger` and says what to do ("That code has expired. Send a new one.").
+
+**Tag field** (several short values: labels, emails, skills). Chips sit inside the field before the text. Enter or a comma adds a tag, a pasted list with commas adds each, the same tag twice is refused with a note, and Backspace in an empty field marks the last chip and removes it on the second press. Each chip has a remove button named "Remove fragile". Suggestions come from a list as you type. A polite live region says what was added or removed. A new chip grows in with `--ease-spring-snappy`.
+
+**Number field** (a quantity, a price, a percentage). Minus and plus buttons either side of the value, which is formatted for the locale (currency, units, percent) and can be typed. Arrow keys step, Page Up and Down step by ten, Home and End go to the limits; holding a button repeats after a short pause. The new value rolls in from the direction it moved (`6px × --motion-distance`). A typed value is checked when the field is left: it is kept within the limits, and anything that isn't a number goes back to the last good value. The input is a spinbutton with its value in words.
+
+## Interactions
+
+Pieces that show a relationship by moving: what connects to what, before and after, a card that grows into its details. They belong on landing pages, onboarding and the few places in a product where the movement explains something. Each one has a still version with less motion asked, and its meaning is always in words too.
+
+**Animated beams** (how things connect: sources flowing into a product, a product sending to services). Round nodes with an icon or logo and a label, joined by soft curved lines; a short light runs along each line, one after another, on a loop that pauses off screen. A line can run the other way. The drawing is hidden from screen readers and a sentence says the same thing ("Orders from Shopify and Etsy flow into Waybill, which sends them to UPS."). With less motion asked the lines stay and the lights stop.
+
+**Compare slider** (before and after: a redesign, a photo edit, old and new pricing). Two pictures on top of each other with a handle down the middle; dragging anywhere moves the split, and "Before" and "After" tags fade as their side shrinks. The handle is a slider: arrow keys move it 2%, Page Up and Down 10%, and it reads "60% before, 40% after". The first time it is seen it nudges once to show it moves, unless someone has already touched it.
+
+**Expanding card** (a card that grows into its details). A card in a grid that, when pressed, grows from where it sits into a dialog with the full content, with `--ease-spring` over `--duration-spring`, and shrinks back into its place on close. The page behind dims and stops scrolling, focus moves into the dialog and returns to the card, and Esc or the scrim closes it. With less motion asked the dialog fades in and out instead of growing. For a gallery of projects, team members or features where each has more to say.
 
 ## Pages
 

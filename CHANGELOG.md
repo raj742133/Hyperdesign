@@ -2,6 +2,14 @@
 
 Versions follow `skills/hyperdesign/references/guidance.md`: major when something an app relies on changes, minor when something is added, patch when a value is tuned.
 
+## 1.7.0
+
+Added
+- Scroll effects, written from scratch on the tokens: a hero that zooms out from full-bleed into a framed card as you scroll (`ScrollZoom`), feature cards that pin and pile up with the covered ones stepping back (`StackingCards`), a big page title that shrinks into a slim pinned bar (`ShrinkHeader`), full-height panels that snap one at a time with dots to jump between them (`SnapSections`), and pictures uncovered by a wipe from any side as they settle from a slight zoom (`MaskReveal`). The scroll-linked ones write one variable a frame and move only transforms, so nothing re-renders or reflows while scrolling; they follow the nearest scrolling box or the page, and hold their settled state with less motion asked.
+- `Reveal variant="tilt"`: a block that stands up from 14 degrees back, for galleries.
+- A Scroll section in `references/components.md`, a docs page for each with live demos, and new demos for blur in and tilt in on the Reveal page.
+- `@hyperdesign/react` 0.6.0 with 5 more components, the `scrollParent` helper and 10 more tests.
+
 ## 1.6.0
 
 Added

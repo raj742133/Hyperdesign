@@ -9,5 +9,6 @@ export * from "./flows.js";
 export * from "./effects.js";
 export * from "./shaders.js";
 export * from "./showcase.js";
+export * from "./scroll.js";
 export * from "./icon.js";
 export { cx } from "./utils.js";

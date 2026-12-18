@@ -775,7 +775,8 @@ export function GlowBorder({ colors = ["primary", "accent"], duration = 6, width
 
 export interface RevealProps extends HTMLAttributes<HTMLElement> {
   as?: ElementType;
-  variant?: "rise" | "fade" | "scale" | "blur";
+  /** tilt: leans up from 14 degrees back, like a card standing up; good for galleries. */
+  variant?: "rise" | "fade" | "scale" | "blur" | "tilt";
   /** Milliseconds between children; leave out to move as one block. */
   stagger?: number;
   /** Milliseconds before it starts. */

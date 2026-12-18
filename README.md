@@ -18,7 +18,7 @@
 
 <br>
 
-**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 82 components in every state, 79 icons, 9 patterns, a React library of 89 components (landing-page effects, GPU backgrounds and showcase pieces among them), and a contrast check that runs before anything ships.
+**hyperdesign is a design system an agent can follow as exactly as a person can.** You edit one `tokens.json`. It becomes one `tokens.css`, a `DESIGN.md` that agents read before any UI change, specs for 87 components in every state, 79 icons, 9 patterns, a React library of 94 components (landing-page effects, GPU backgrounds, showcase pieces and scroll effects among them), and a contrast check that runs before anything ships.
 
 <table>
 <tr>
@@ -70,6 +70,7 @@
 | Scroll | Blocks that play in on view one after another, an endless row with a Pause button, a reading progress bar | `<Reveal />` `<Marquee />` `<ScrollProgress />` |
 | Heroes | A landing hero built from the rest: a background (any of the above), a headline that rises in, the actions and a product picture | `<Hero />` |
 | Showcase | A dock that swells under the pointer, a bento grid of feature cards, a carousel and a swipeable card stack, a feed that fills in row by row, a terminal that types its commands, browser and phone frames | `<Dock />` `<BentoGrid />` `<Carousel />` `<CardStack />` `<AnimatedList />` `<Terminal />` `<DeviceFrame />` |
+| Scroll effects | A hero that zooms out into a card, feature cards that stack as you scroll, a big title that shrinks into a bar, full-height sections that snap, pictures uncovered by a wipe, and tilt-in and blur-in reveals | `<ScrollZoom />` `<StackingCards />` `<ShrinkHeader />` `<SnapSections />` `<MaskReveal />` `<Reveal variant="tilt" />` |
 
 Every effect takes colour roles (`primary`, `accent`, `chart-3`), never hex, so it follows light and dark and any brand the tokens are built from. They are CSS, a canvas and small WebGL shaders written for this library, with no animation library, and they render on the server with their text in place. The rules for when to use one, and when not to, are in [`components.md`](skills/hyperdesign/references/components.md#effects).
 
@@ -92,7 +93,7 @@ Every effect takes colour roles (`primary`, `accent`, `chart-3`), never hex, so 
 Every component has its anatomy, states, keyboard map, words and motion in [`components.md`](skills/hyperdesign/references/components.md). Open [`gallery.html`](skills/hyperdesign/components/gallery.html) in a browser to try them all, in both themes.
 
 <details>
-<summary><b>All 82 components</b></summary>
+<summary><b>All 87 components</b></summary>
 <br>
 
 | Group | Components |
@@ -106,6 +107,7 @@ Every component has its anatomy, states, keyboard map, words and motion in [`com
 | Effects | Text reveal, scramble text, gradient text, shiny text, rolling number, word cycle, typewriter, aurora, grid pattern, spotlight, grain, particles, tilt card, spotlight card, magnetic, glow border, click spark, reveal, marquee, scroll progress, effects hero |
 | Backgrounds | Mesh gradient, light rays, flow lines, dot field |
 | Showcase | Dock, bento grid, carousel, card stack, animated list, terminal, device frame |
+| Scroll | Scroll zoom, stacking cards, shrink header, snap sections, mask reveal |
 | Dates and pages | Date-range picker with a comparison period, hero |
 
 </details>
@@ -149,11 +151,11 @@ How the components combine into the screens most products need, in [`patterns.md
 
 ## React
 
-[`packages/react`](packages/react) is `@hyperdesign/react`: 89 components built only from the tokens, icons included, keyboard and screen-reader ready, tested in a simulated browser. It isn't on npm yet, so build and pack it from this repo:
+[`packages/react`](packages/react) is `@hyperdesign/react`: 94 components built only from the tokens, icons included, keyboard and screen-reader ready, tested in a simulated browser. It isn't on npm yet, so build and pack it from this repo:
 
 ```bash
 cd packages/react && npm install && npm run build && npm pack
-cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.5.0.tgz
+cd ../../../your-app && npm install ../hyperdesign/packages/react/hyperdesign-react-0.6.0.tgz
 ```
 
 ```tsx
@@ -188,6 +190,7 @@ export function Shipping({ at, stages, retry }) {
 | Effects | `TextReveal`, `ScrambleText`, `GradientText`, `ShinyText`, `RollingNumber`, `WordCycle`, `Typewriter`, `Aurora`, `GridPattern`, `Spotlight`, `Grain`, `Particles`, `TiltCard`, `SpotlightCard`, `SpotlightGroup`, `Magnetic`, `GlowBorder`, `ClickSpark`, `Reveal`, `Marquee`, `ScrollProgress`, `Hero`, with `useInView` and `useReducedMotion` |
 | Backgrounds | `MeshGradient`, `LightRays`, `FlowLines`, `DotField` (WebGL and canvas, with a CSS fallback) |
 | Showcase | `Dock`, `BentoGrid`, `BentoCard`, `Carousel`, `CardStack`, `AnimatedList`, `Terminal`, `DeviceFrame` |
+| Scroll | `ScrollZoom`, `StackingCards`, `ShrinkHeader`, `SnapSections`, `MaskReveal` |
 | Icons | `Icon`, with `ICON_NAMES` |
 
 Props, the rules it keeps and the tests are in the [package README](packages/react/README.md).

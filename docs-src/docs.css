@@ -170,3 +170,12 @@ code, pre { font-family: var(--font-mono); font-size: var(--text-code-size); }
 .docs-note > div { display: grid; gap: 2px; }
 .docs-device-demo { display: grid; gap: var(--space-4); padding: var(--space-6); }
 .docs-device-phone { display: grid; gap: var(--space-4); padding: var(--space-4); }
+
+/* Scroll demos: a taller stage, a scroller with no padding, and picture stand-ins painted from colour roles. */
+.docs-fx-stage.docs-fx-tall { display: block; height: 380px; min-height: 0; text-align: start; }
+.docs-fx-stage.docs-fx-tall > :not(.hd-fx-bg) { text-align: start; }
+.docs-scroll.docs-scroll-flush { padding: 0; }
+.docs-scroll-after { padding: var(--space-6); color: var(--color-text-muted); margin: 0; }
+.docs-shot { min-height: 160px; height: 100%; display: grid; place-items: center; border-radius: var(--radius-lg); color: var(--color-on-primary); font-weight: var(--weight-bold); }
+.hd-zoom-media > .docs-shot, .hd-mask-inner > .docs-shot { border-radius: 0; }
+.docs-preview > .docs-snap { flex: 1 1 100%; background: var(--color-background); border: 1px solid var(--color-border); }

@@ -63,6 +63,9 @@ const GROUPS = [
   ["Showcase", "showcase.tsx", [
     ["Dock", "Dock"], ["BentoGrid", "Bento grid"], ["BentoCard", "Bento grid"], ["Carousel", "Carousel"], ["CardStack", "Card stack"],
     ["AnimatedList", "Animated list"], ["Terminal", "Terminal"], ["DeviceFrame", "Device frame"]]],
+  ["Scroll", "scroll.tsx", [
+    ["ScrollZoom", "Scroll zoom"], ["StackingCards", "Stacking cards"], ["ShrinkHeader", "Shrink header"], ["SnapSections", "Snap sections"],
+    ["MaskReveal", "Mask reveal"]]],
   ["Icons", "icon.tsx", [["Icon", null]]],
 ];
 const TITLES = { ToastProvider: "Toast", useCommandK: "useCommandK" };
@@ -260,6 +263,11 @@ const DOC_CLASSES = {
   ' className="docs-demo-brand"': "",
   'className="docs-fx-title"': 'style={{ font: "var(--weight-bold) var(--text-h2-size)/var(--text-h2-line) var(--font-display)", margin: 0 }}',
   'className="docs-scroll"': 'style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--space-6)" }}',
+  'className="docs-fx-stage docs-fx-tall"': 'style={{ position: "relative", height: 380, overflow: "hidden", borderRadius: "var(--radius-lg)" }}',
+  'className="docs-scroll docs-scroll-flush"': 'style={{ position: "absolute", inset: 0, overflowY: "auto" }}',
+  ' className="docs-scroll-after"': "",
+  ' className="docs-snap"': "",
+  'className="docs-shot"': 'style={{ minHeight: 160, height: "100%", display: "grid", placeItems: "center", color: "var(--color-on-primary)", fontWeight: "var(--weight-bold)" }}',
   'className="docs-fx-stage"': 'style={{ position: "relative", minHeight: 240, display: "grid", placeItems: "center", overflow: "hidden", borderRadius: "var(--radius-lg)" }}',
 };
 

@@ -12,6 +12,7 @@ import {
   ScrollProgress, Spotlight, SpotlightCard, SpotlightGroup, TextReveal, TiltCard, WordCycle,
   ClickSpark, ShinyText, Typewriter, DotField, FlowLines, LightRays, MeshGradient,
   AnimatedList, BentoCard, BentoGrid, CardStack, Carousel, DeviceFrame, Dock, Terminal,
+  MaskReveal, ScrollZoom, ShrinkHeader, SnapSections, StackingCards,
 } from "../packages/react/src/index.js";
 
 export interface Demo { title: string; render: () => ReactNode; frame: boolean }
@@ -828,6 +829,20 @@ demo("Reveal", "Scale in, every time", () => (
     <Badge tone="success">Delivered</Badge>
   </Reveal>
 ));
+demo("Reveal", "Tilt in, for a gallery", () => (
+  <Reveal variant="tilt" stagger={110} repeat className="docs-grid-3">
+    {SHOTS.map((shot) => (
+      <div key={shot.name} className="docs-shot" style={{ background: shot.fill }}>
+        {shot.name}
+      </div>
+    ))}
+  </Reveal>
+));
+demo("Reveal", "Blur in, to guide the eye", () => (
+  <Reveal variant="blur" repeat>
+    <h2 className="docs-fx-title">Labels in one click</h2>
+  </Reveal>
+));
 
 demo("Marquee", "Shops that use Waybill", () => (
   <Marquee label="Shops that use Waybill">
@@ -1152,4 +1167,94 @@ demo("BentoCard", "One card, linked", () => (
     />
     <BentoCard icon={<Icon name="bell" />} title="Quiet alerts" description="Only the parcels that need you." />
   </BentoGrid>
+));
+
+/* ----------------------------------------------------------------- Scroll */
+
+const SHOTS = [
+  { name: "Dashboard", fill: "linear-gradient(135deg, var(--color-primary), var(--color-chart-3))" },
+  { name: "Labels", fill: "linear-gradient(135deg, var(--color-chart-3), var(--color-accent))" },
+  { name: "Tracking", fill: "linear-gradient(135deg, var(--color-chart-2), var(--color-primary))" },
+];
+
+demo("ScrollZoom", "A hero that settles into a card", () => (
+  <div className="docs-fx-stage docs-fx-tall">
+    <div className="docs-scroll docs-scroll-flush">
+      <ScrollZoom
+        caption={
+          <>
+            <h2 className="docs-fx-title">Every order, one screen</h2>
+            <Button>Start free</Button>
+          </>
+        }
+      >
+        <div className="docs-shot" style={{ background: SHOTS[0].fill }} />
+      </ScrollZoom>
+      <p className="docs-scroll-after">Keep scrolling: the page carries on under the card.</p>
+    </div>
+  </div>
+));
+
+demo("StackingCards", "Steps that pile up", () => (
+  <div className="docs-fx-stage docs-fx-tall">
+    <div className="docs-scroll">
+      <StackingCards label="How Waybill works" top={8}>
+        {["Import your orders", "Pick the best rate", "Print every label", "Track to the door"].map((step, i) => (
+          <Card key={step}>
+            <Badge tone="accent">Step {i + 1}</Badge>
+            <h3 className="docs-h4">{step}</h3>
+            <p className="docs-muted">Each card pins below the last one, and the cards under it step back.</p>
+          </Card>
+        ))}
+      </StackingCards>
+      <p className="docs-scroll-after">That's the whole flow.</p>
+    </div>
+  </div>
+));
+
+demo("ShrinkHeader", "A big title that keeps its place", () => (
+  <div className="docs-fx-stage docs-fx-tall">
+    <div className="docs-scroll docs-scroll-flush">
+      <ShrinkHeader
+        eyebrow={<Breadcrumbs items={[{ label: "Home", href: "#" }, { label: "Orders" }]} />}
+        title="Orders"
+        description="Everything that came in today, newest first."
+        actions={<Button size="sm">New order</Button>}
+      />
+      <div className="docs-stack docs-scroll-after">
+        {Array.from({ length: 14 }, (_, i) => (
+          <p key={i}>Order WB-{20400 + i} is ready to ship.</p>
+        ))}
+      </div>
+    </div>
+  </div>
+));
+
+demo("SnapSections", "Onboarding in three stops", () => (
+  <SnapSections label="Getting started" height="320px" className="docs-snap">
+    <div className="docs-stack">
+      <h2 className="docs-fx-title">Connect your shop</h2>
+      <p className="docs-muted">Orders come in every five minutes.</p>
+    </div>
+    <div className="docs-stack">
+      <h2 className="docs-fx-title">Pick your carriers</h2>
+      <p className="docs-muted">We compare rates on every parcel.</p>
+    </div>
+    <div className="docs-stack">
+      <h2 className="docs-fx-title">Print your first label</h2>
+      <Button>Print a test label</Button>
+    </div>
+  </SnapSections>
+));
+
+demo("MaskReveal", "Portfolio shots, from different sides", () => (
+  <div className="docs-grid-3">
+    {(["bottom", "left", "center"] as const).map((from, i) => (
+      <MaskReveal key={from} from={from} delay={i * 120} repeat>
+        <div className="docs-shot" style={{ background: SHOTS[i].fill }}>
+          From {from}
+        </div>
+      </MaskReveal>
+    ))}
+  </div>
 ));

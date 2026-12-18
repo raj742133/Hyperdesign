@@ -156,7 +156,7 @@ The showy layer, for landing pages, launches and empty heroes: the places where 
 
 **Glow border** (a light that travels round the edge). A thin arc of two colour roles that laps the border every 6 seconds, with a soft glow behind it. For the one thing on a page that should be looked at, such as the recommended plan.
 
-**Reveal** (a block that plays in on scroll). A block, or each of its children in turn, rises `24px × --motion-distance`, fades, scales from 94% or unblurs as it first scrolls into view, with `--ease-spring`. Children are staggered, 9 at most; the rest come with the ninth.
+**Reveal** (a block that plays in on scroll). A block, or each of its children in turn, rises `24px × --motion-distance`, fades, scales from 94%, unblurs (blur in, to lead the eye to one line), or stands up from 14 degrees back (tilt in, for a gallery) as it first scrolls into view, with `--ease-spring`. Children are staggered, 9 at most; the rest come with the ninth.
 
 **Marquee** (a row that scrolls without end). Logos, quotes or chips scroll sideways at about 40px a second, faded at both ends. It pauses on hover, on focus, off screen, and for good with its Pause button. The loop copy is hidden from screen readers and cannot be tabbed into. With less motion asked the row stands still and wraps.
 
@@ -199,6 +199,20 @@ The larger pieces a landing page is built from, each one a whole section or the 
 **Terminal** (a command line that types). A dark window (dark in both themes) with three lights, a title and Replay. Commands, marked with a `$` in `primary`, are typed letter by letter; their output prints line by line, 0.4 seconds apart, success lines in green and quiet lines muted. It plays once when it scrolls into view and ends on a blinking caret. Screen readers get the whole session as one block of text. For developer tools: install steps, a CLI, an API call.
 
 **Device frame** (a browser or a phone around a picture). A browser window with three lights and the address in a pill, or a phone 9 by 19.5 with rounded corners and an island. Put a screenshot or a live component inside. It is decoration: it carries no meaning of its own and no part of it is focusable.
+
+## Scroll
+
+Effects tied to scrolling, for landing pages and stories told down a page. The scroll-linked ones (zoom, stacking, shrinking header) follow the scroll position every frame through one variable, `--hd-p` from 0 to 1, and only move transforms, so nothing reflows while scrolling. They follow the nearest box that scrolls, or the page. With less motion asked, each holds its settled state. Use one scroll-linked piece per screen; two that move at once fight for the eye. Count-up numbers are `RollingNumber` and `Stat`; blur in and tilt in are variants of `Reveal`.
+
+**Scroll zoom** (a hero that settles into a card). The picture fills the screen, then shrinks to 82% and rounds its corners into a framed card as you scroll one screen's height, pinned while it does; a caption (a title and one action) on a frosted panel rises in near its foot once it has nearly settled. For the opening of a landing page with a strong product shot. With less motion asked it is the framed card, 16 by 9, from the start, with its caption.
+
+**Stacking cards** (a list that piles up as you scroll). Each card pins near the top, 16px lower than the one before so their edges show, and the cards it covers shrink back 5% and dim, so a list reads as a deck. For three to six feature or step cards. It is an ordered list named by its label; nothing is hidden from a screen reader. With less motion asked the cards still pin but do not shrink or dim.
+
+**Shrink header** (a big title that shrinks into a bar). A page header with a large title (h1 size), a line under it and actions at the right. As you scroll it pins, the line fades and the title shrinks into a 64px bar, centred level with the actions, with a frosted background and a hairline under it once slim. Only the title moves; the page never reflows. For long pages that open on a title: settings, a document, a list. With less motion asked it switches between big and slim with no in-between.
+
+**Snap sections** (full-height panels that snap). Panels the height of the box that snap into place one at a time as you scroll, swipe or press Page Down; the panel in view is at full strength and the others fade back. Dots at the right show where you are, the current one stretches, and each is a button ("Go to 2 of 3") that moves focus to its panel. Each panel is named "2 of 3" inside a region named by its label. For onboarding or a story in steps, never for content people need to compare or skim.
+
+**Mask reveal** (a picture uncovered by a wipe). The first time a picture scrolls into view, a wipe uncovers it from the bottom (or top, left, right or the centre) over 0.9 seconds with `--ease-out`, while it settles from a 14% zoom. Rows of pictures go one after another, about 120ms apart. For portfolio and product shots, not for pictures someone came to the page to see first. With less motion asked the picture is simply there.
 
 ## Dates
 

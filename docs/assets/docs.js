@@ -20077,7 +20077,7 @@ const PROP_COLUMNS = [
 function ComponentPage({ site }) {
     const p = site.page;
     const demos = demos_js_1.DEMOS[p.name] || [];
-    const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon", Effects: "effects", Backgrounds: "shaders", Showcase: "showcase" }[p.group] || (["Steps"].includes(p.name) ? "steps" : "flows");
+    const file = { Controls: "controls", Navigation: "navigation", Overlays: "overlays", Content: "content", Feedback: "feedback", Dates: "dates", Icons: "icon", Effects: "effects", Backgrounds: "shaders", Showcase: "showcase", Scroll: "scroll" }[p.group] || (["Steps"].includes(p.name) ? "steps" : "flows");
     const nativeEl = p.extends?.includes("InputLike") ? "input> or <textarea" : p.extends?.match(/HTMLAttributes<HTML(\w+)Element>/)?.[1]?.toLowerCase();
     return ((0, jsx_runtime_1.jsxs)("article", { children: [(0, jsx_runtime_1.jsx)(Crumbs, { site: site }), (0, jsx_runtime_1.jsxs)("div", { className: "docs-title-row", children: [(0, jsx_runtime_1.jsx)("h1", { className: "docs-h1", children: p.title }), (0, jsx_runtime_1.jsx)(index_js_1.Badge, { children: p.group })] }), p.description && (0, jsx_runtime_1.jsx)("p", { className: "docs-lead", children: p.description }), (0, jsx_runtime_1.jsxs)("nav", { className: "docs-toc", "aria-label": "On this page", children: [(0, jsx_runtime_1.jsx)("a", { href: "#examples", children: "Examples" }), (p.props?.length || p.signature) && (0, jsx_runtime_1.jsx)("a", { href: "#props", children: p.signature ? "Signature" : "Props" }), p.spec && (0, jsx_runtime_1.jsx)("a", { href: "#spec", children: "Spec" }), (0, jsx_runtime_1.jsxs)("a", { href: `${site.meta.repo}/blob/main/packages/react/src/${file}.tsx`, children: ["Source ", (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "external-link", size: "sm" })] })] }), (0, jsx_runtime_1.jsx)(H2, { id: "examples", children: "Examples" }), demos.map((d, i) => {
                 const C = d.render;
@@ -20086,7 +20086,7 @@ function ComponentPage({ site }) {
             }), p.signature && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(H2, { id: "props", children: "Signature" }), (0, jsx_runtime_1.jsx)(Code, { code: p.signature, label: "Signature" })] })), !!p.props?.length && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(H2, { id: "props", children: "Props" }), (0, jsx_runtime_1.jsx)(index_js_1.Table, { caption: `${p.title} props`, columns: PROP_COLUMNS, rows: p.props, rowKey: (r) => r.name }), nativeEl && (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["Also takes every attribute of a native ", (0, jsx_runtime_1.jsx)("code", { children: `<${nativeEl}>` }), ", such as ", (0, jsx_runtime_1.jsx)("code", { children: "disabled" }), ", ", (0, jsx_runtime_1.jsx)("code", { children: "name" }), " and ", (0, jsx_runtime_1.jsx)("code", { children: "onClick" }), "."] }), p.extends && !nativeEl && (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["Also takes the props of ", (0, jsx_runtime_1.jsx)("code", { children: p.extends }), "."] }), p.shapes?.map((s) => (0, jsx_runtime_1.jsx)(Code, { code: s, label: "Type" }, s))] })), p.spec && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(H2, { id: "spec", children: "Spec" }), (0, jsx_runtime_1.jsxs)("p", { className: "docs-muted", children: ["From ", (0, jsx_runtime_1.jsx)("a", { href: `${site.meta.repo}/blob/main/skills/hyperdesign/references/components.md`, children: "components.md" }), ", the rules every Hyperdesign ", p.specName?.toLowerCase(), " keeps in any stack."] }), (0, jsx_runtime_1.jsx)(Html, { html: p.spec, className: "docs-prose docs-spec" })] }))] }));
 }
 
-}, {"react/jsx-runtime":1,"react":7,"../packages/react/src/index.js":12,"./demos.js":27}],
+}, {"react/jsx-runtime":1,"react":7,"../packages/react/src/index.js":12,"./demos.js":28}],
 /* 12 */ [function (module, exports, require) {
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -20116,11 +20116,12 @@ __exportStar(require("./flows.js"), exports);
 __exportStar(require("./effects.js"), exports);
 __exportStar(require("./shaders.js"), exports);
 __exportStar(require("./showcase.js"), exports);
+__exportStar(require("./scroll.js"), exports);
 __exportStar(require("./icon.js"), exports);
 var utils_js_1 = require("./utils.js");
 Object.defineProperty(exports, "cx", { enumerable: true, get: function () { return utils_js_1.cx; } });
 
-}, {"./controls.js":13,"./navigation.js":17,"./overlays.js":18,"./content.js":19,"./feedback.js":20,"./dates.js":21,"./steps.js":22,"./flows.js":23,"./effects.js":24,"./shaders.js":25,"./showcase.js":26,"./icon.js":14,"./utils.js":16}],
+}, {"./controls.js":13,"./navigation.js":17,"./overlays.js":18,"./content.js":19,"./feedback.js":20,"./dates.js":21,"./steps.js":22,"./flows.js":23,"./effects.js":24,"./shaders.js":25,"./showcase.js":26,"./scroll.js":27,"./icon.js":14,"./utils.js":16}],
 /* 13 */ [function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -23134,6 +23135,181 @@ function DeviceFrame({ children, variant = "browser", url = "waybill.app", class
 /* 27 */ [function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.scrollParent = scrollParent;
+exports.ScrollZoom = ScrollZoom;
+exports.StackingCards = StackingCards;
+exports.ShrinkHeader = ShrinkHeader;
+exports.SnapSections = SnapSections;
+exports.MaskReveal = MaskReveal;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = require("react");
+const effects_js_1 = require("./effects.js");
+const utils_js_1 = require("./utils.js");
+const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
+/** The nearest ancestor that scrolls up and down, or null for the page. */
+function scrollParent(el) {
+    if (typeof window === "undefined")
+        return null;
+    for (let p = el?.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+        const oy = getComputedStyle(p).overflowY;
+        if (oy === "auto" || oy === "scroll" || oy === "overlay")
+            return p;
+    }
+    return null;
+}
+/**
+ * Calls `fn` once per frame while the scroll position or size changes, and once at the start, with
+ * the scrolling box around `ref` (or the page). Returns nothing; `fn` writes straight to the DOM.
+ */
+function useScrollFrame(ref, fn, enabled = true) {
+    const latest = (0, react_1.useRef)(fn);
+    latest.current = fn;
+    (0, react_1.useEffect)(() => {
+        const el = ref.current;
+        if (!el || !enabled)
+            return;
+        const root = scrollParent(el);
+        const src = root ?? window;
+        let raf = 0;
+        const frame = () => {
+            raf = 0;
+            const r = root?.getBoundingClientRect();
+            latest.current(el, { rootTop: r ? r.top : 0, rootHeight: root ? root.clientHeight : window.innerHeight });
+        };
+        const onScroll = () => {
+            if (!raf)
+                raf = requestAnimationFrame(frame);
+        };
+        frame();
+        src.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(onScroll);
+        ro?.observe(el);
+        return () => {
+            cancelAnimationFrame(raf);
+            src.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onScroll);
+            ro?.disconnect();
+        };
+    }, [ref, enabled]);
+}
+/**
+ * A zoom-out hero: the picture fills the screen, then shrinks into a rounded card as you scroll,
+ * held in place while it does. With less motion asked it is the settled card from the start.
+ */
+function ScrollZoom({ children, caption, to = 0.82, length = 1, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const reduced = (0, effects_js_1.useReducedMotion)();
+    useScrollFrame(ref, (el, { rootTop, rootHeight }) => {
+        const r = el.getBoundingClientRect();
+        const run = r.height - rootHeight;
+        el.style.setProperty("--hd-root-h", `${rootHeight}px`);
+        el.style.setProperty("--hd-p", clamp01(run > 0 ? (rootTop - r.top) / run : 0).toFixed(4));
+    }, !reduced);
+    return ((0, jsx_runtime_1.jsx)("div", { ref: ref, className: (0, utils_js_1.cx)("hd-zoom", reduced && "is-still", className), style: { "--hd-zoom-to": to, "--hd-zoom-len": length }, children: (0, jsx_runtime_1.jsxs)("div", { className: "hd-zoom-sticky", children: [(0, jsx_runtime_1.jsx)("div", { className: "hd-zoom-media", children: children }), caption && (0, jsx_runtime_1.jsx)("div", { className: "hd-zoom-caption", children: caption })] }) }));
+}
+/**
+ * Feature cards that pin as they reach the top and pile up, each covered card shrinking back a
+ * little, so a list reads as a deck. A real list underneath; with less motion asked nothing shrinks.
+ */
+function StackingCards({ children, label, top = 24, gap = 16, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const reduced = (0, effects_js_1.useReducedMotion)();
+    const items = react_1.Children.toArray(children);
+    useScrollFrame(ref, (el) => {
+        const cards = Array.from(el.children);
+        for (let i = 0; i < cards.length; i++) {
+            const a = cards[i].getBoundingClientRect();
+            const b = cards[i + 1]?.getBoundingClientRect();
+            // How far the next card has slid over this one: 0 apart, 1 fully on top of it.
+            const cover = b && a.height > 0 ? clamp01((a.bottom - b.top) / (a.height - gap)) : 0;
+            cards[i].style.setProperty("--hd-cover", cover.toFixed(4));
+        }
+    }, !reduced);
+    return ((0, jsx_runtime_1.jsx)("ol", { ref: ref, "aria-label": label, className: (0, utils_js_1.cx)("hd-stacking", className), style: { "--hd-stack-top": `${top}px`, "--hd-stack-gap": `${gap}px` }, children: items.map((child, i) => ((0, jsx_runtime_1.jsx)("li", { className: "hd-stacking-card", style: { "--hd-i": i, "--hd-depth": items.length - 1 - i }, children: child }, i))) }));
+}
+/**
+ * A header with a big title that shrinks into a slim bar as you scroll, pinned at the top, so long
+ * pages keep a large title without giving up the space. Only transforms move; nothing reflows.
+ */
+function ShrinkHeader({ title, as: Tag = "h1", description, actions, eyebrow, compact = 64, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const reduced = (0, effects_js_1.useReducedMotion)();
+    const [stuck, setStuck] = (0, react_1.useState)(false);
+    const stuckRef = (0, react_1.useRef)(false);
+    useScrollFrame(ref, (el, { rootTop }) => {
+        // Read everything first, then write, so the frame lays out once.
+        const r = el.getBoundingClientRect();
+        const titleEl = el.querySelector(".hd-shrink-title");
+        const descEl = el.querySelector(".hd-shrink-desc");
+        const titleH = titleEl?.offsetHeight ?? 0;
+        const descH = descEl ? descEl.offsetHeight + parseFloat(getComputedStyle(descEl).marginTop || "0") : 0;
+        const run = Math.max(0, r.height - compact);
+        let p = run > 0 ? clamp01((r.height - (r.bottom - rootTop)) / run) : 0;
+        // Less motion: no in-between frames, the header is either big or slim.
+        if (reduced)
+            p = p > 0.5 ? 1 : 0;
+        // Shrunk, the title is centred in the slim bar, level with the actions (40px tall, centred too).
+        const end = titleH > 0 ? Math.min(0.55, (compact - 24) / titleH) : 1;
+        const scale = 1 - (1 - end) * p;
+        const lift = 20 - (titleH * scale) / 2;
+        el.style.setProperty("--hd-run", `${run}px`);
+        el.style.setProperty("--hd-p", p.toFixed(4));
+        el.style.setProperty("--hd-title-s", scale.toFixed(4));
+        el.style.setProperty("--hd-title-y", `${(p * descH - p * lift).toFixed(2)}px`);
+        const now = p >= 0.999;
+        if (now !== stuckRef.current) {
+            stuckRef.current = now;
+            setStuck(now);
+        }
+    });
+    return ((0, jsx_runtime_1.jsx)("header", { ref: ref, className: (0, utils_js_1.cx)("hd-shrink", className), "data-stuck": String(stuck), style: { "--hd-compact": `${compact}px` }, children: (0, jsx_runtime_1.jsxs)("div", { className: "hd-shrink-inner", children: [(0, jsx_runtime_1.jsxs)("div", { className: "hd-shrink-copy", children: [eyebrow && (0, jsx_runtime_1.jsx)("div", { className: "hd-shrink-eyebrow", children: eyebrow }), (0, jsx_runtime_1.jsx)(Tag, { className: "hd-shrink-title", children: title }), description && (0, jsx_runtime_1.jsx)("p", { className: "hd-shrink-desc", children: description })] }), actions && (0, jsx_runtime_1.jsx)("div", { className: "hd-shrink-actions", children: actions })] }) }));
+}
+/**
+ * Full-height panels that snap into place one at a time as you scroll, with dots that show where
+ * you are. For onboarding or a story told in steps; Page Up and Down and the dots move between them.
+ */
+function SnapSections({ children, label, height = "100svh", dots = true, className }) {
+    const ref = (0, react_1.useRef)(null);
+    const items = react_1.Children.toArray(children);
+    const [active, setActive] = (0, react_1.useState)(0);
+    (0, react_1.useEffect)(() => {
+        const root = ref.current;
+        if (!root || typeof IntersectionObserver === "undefined")
+            return;
+        const panels = Array.from(root.querySelectorAll(":scope > .hd-snap-panel"));
+        const io = new IntersectionObserver((entries) => {
+            for (const e of entries)
+                if (e.isIntersecting)
+                    setActive(panels.indexOf(e.target));
+        }, { root, threshold: 0.6 });
+        panels.forEach((p) => io.observe(p));
+        return () => io.disconnect();
+    }, [items.length]);
+    const go = (i) => {
+        const panel = ref.current?.querySelectorAll(":scope > .hd-snap-panel")[i];
+        if (!panel)
+            return;
+        panel.scrollIntoView?.({ block: "start", behavior: (0, utils_js_1.prefersReducedMotion)() ? "auto" : "smooth" });
+        panel.focus({ preventScroll: true });
+        setActive(i);
+    };
+    return ((0, jsx_runtime_1.jsxs)("div", { className: (0, utils_js_1.cx)("hd-snap", className), style: { "--hd-snap-h": height }, children: [(0, jsx_runtime_1.jsx)("div", { ref: ref, className: "hd-snap-scroller", role: "region", "aria-label": label, tabIndex: 0, children: items.map((child, i) => ((0, jsx_runtime_1.jsx)("section", { className: "hd-snap-panel", "aria-label": `${i + 1} of ${items.length}`, tabIndex: -1, "data-active": String(i === active), children: child }, i))) }), dots && items.length > 1 && ((0, jsx_runtime_1.jsx)("nav", { className: "hd-snap-dots", "aria-label": `${label}: sections`, children: items.map((_, i) => ((0, jsx_runtime_1.jsx)("button", { type: "button", className: "hd-snap-dot", "aria-label": `Go to ${i + 1} of ${items.length}`, "aria-current": i === active ? "step" : undefined, onClick: () => go(i) }, i))) }))] }));
+}
+/**
+ * A picture uncovered by a wipe the first time it scrolls into view, settling from a slight zoom as
+ * it opens. For portfolio and product shots. With less motion asked it is simply there.
+ */
+function MaskReveal({ from = "bottom", delay = 0, repeat = false, className, style, children, ...rest }) {
+    const ref = (0, react_1.useRef)(null);
+    const state = (0, effects_js_1.usePlayIn)(ref, !repeat);
+    return ((0, jsx_runtime_1.jsx)("div", { ref: ref, className: (0, utils_js_1.cx)("hd-mask", `hd-mask-${from}`, className), "data-fx": state, style: { "--hd-delay": `${delay}ms`, ...style }, ...rest, children: (0, jsx_runtime_1.jsx)("div", { className: "hd-mask-inner", children: children }) }));
+}
+
+}, {"react/jsx-runtime":1,"react":7,"./effects.js":24,"./utils.js":16}],
+/* 28 */ [function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 exports.DEMOS = void 0;
 const jsx_runtime_1 = require("react/jsx-runtime");
 // Live examples for every component page. Each demo() is rendered on its page, and its source,
@@ -23405,6 +23581,8 @@ demo("Magnetic", "Around the main action", () => ((0, jsx_runtime_1.jsx)(index_j
 demo("GlowBorder", "On the recommended plan", () => ((0, jsx_runtime_1.jsx)(index_js_1.GlowBorder, { children: (0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: "Growth" }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "Unlimited labels and live tracking." }), (0, jsx_runtime_1.jsx)(index_js_1.Button, { children: "Choose Growth" })] }) })));
 demo("Reveal", "Children one after another", () => ((0, jsx_runtime_1.jsxs)(index_js_1.Reveal, { stagger: 90, className: "docs-grid-3", children: [(0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: "Import" }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "From your shop, every 5 minutes." })] }), (0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: "Pick a rate" }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "The cheapest that arrives on time." })] }), (0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: "Print" }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "One click for the whole day." })] })] })));
 demo("Reveal", "Scale in, every time", () => ((0, jsx_runtime_1.jsx)(index_js_1.Reveal, { variant: "scale", repeat: true, children: (0, jsx_runtime_1.jsx)(index_js_1.Badge, { tone: "success", children: "Delivered" }) })));
+demo("Reveal", "Tilt in, for a gallery", () => ((0, jsx_runtime_1.jsx)(index_js_1.Reveal, { variant: "tilt", stagger: 110, repeat: true, className: "docs-grid-3", children: SHOTS.map((shot) => ((0, jsx_runtime_1.jsx)("div", { className: "docs-shot", style: { background: shot.fill }, children: shot.name }, shot.name))) })));
+demo("Reveal", "Blur in, to guide the eye", () => ((0, jsx_runtime_1.jsx)(index_js_1.Reveal, { variant: "blur", repeat: true, children: (0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Labels in one click" }) })));
 demo("Marquee", "Shops that use Waybill", () => ((0, jsx_runtime_1.jsx)(index_js_1.Marquee, { label: "Shops that use Waybill", children: ["Northwind", "Acme Goods", "Lumen", "Field & Co", "Parcelry", "Oakline", "Tidewater"].map((n) => ((0, jsx_runtime_1.jsx)("span", { className: "docs-h4", children: n }, n))) })));
 demo("Marquee", "Chips, the other way", () => ((0, jsx_runtime_1.jsx)(index_js_1.Marquee, { label: "Carriers", direction: "right", speed: 24, controls: false, children: ["DHL", "UPS", "FedEx", "Royal Mail", "DPD", "USPS"].map((n) => ((0, jsx_runtime_1.jsx)(index_js_1.Chip, { label: n }, n))) })));
 demo("ScrollProgress", "Inside a scrolling panel", () => {
@@ -23472,6 +23650,17 @@ demo("Terminal", "Install and first run", () => ((0, jsx_runtime_1.jsx)("div", {
 demo("DeviceFrame", "A browser", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-stack docs-wide", children: (0, jsx_runtime_1.jsx)(index_js_1.DeviceFrame, { url: "waybill.app/orders", children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-device-demo", children: [(0, jsx_runtime_1.jsx)(index_js_1.Stat, { label: "To ship", value: 142 }), (0, jsx_runtime_1.jsx)(index_js_1.Stat, { label: "Printed", value: 118 }), (0, jsx_runtime_1.jsx)(index_js_1.Stat, { label: "Saved", value: 212, format: (v) => `$${Math.round(v)}` })] }) }) })));
 demo("DeviceFrame", "A phone", () => ((0, jsx_runtime_1.jsx)(index_js_1.DeviceFrame, { variant: "phone", children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-device-phone", children: [(0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "Order #4482" }), (0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: "Out for delivery" }), (0, jsx_runtime_1.jsx)(index_js_1.Steps, { steps: [{ label: "Booked" }, { label: "Picked up" }, { label: "Out" }, { label: "Here" }], current: 2, orientation: "vertical" })] }) })));
 demo("BentoCard", "One card, linked", () => ((0, jsx_runtime_1.jsxs)(index_js_1.BentoGrid, { children: [(0, jsx_runtime_1.jsx)(index_js_1.BentoCard, { size: "wide", icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "package" }), title: "Returns in two taps", description: "Customers print a label from the tracking page. You approve it from your phone.", href: "#" }), (0, jsx_runtime_1.jsx)(index_js_1.BentoCard, { icon: (0, jsx_runtime_1.jsx)(index_js_1.Icon, { name: "bell" }), title: "Quiet alerts", description: "Only the parcels that need you." })] })));
+/* ----------------------------------------------------------------- Scroll */
+const SHOTS = [
+    { name: "Dashboard", fill: "linear-gradient(135deg, var(--color-primary), var(--color-chart-3))" },
+    { name: "Labels", fill: "linear-gradient(135deg, var(--color-chart-3), var(--color-accent))" },
+    { name: "Tracking", fill: "linear-gradient(135deg, var(--color-chart-2), var(--color-primary))" },
+];
+demo("ScrollZoom", "A hero that settles into a card", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-fx-stage docs-fx-tall", children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-scroll docs-scroll-flush", children: [(0, jsx_runtime_1.jsx)(index_js_1.ScrollZoom, { caption: (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Every order, one screen" }), (0, jsx_runtime_1.jsx)(index_js_1.Button, { children: "Start free" })] }), children: (0, jsx_runtime_1.jsx)("div", { className: "docs-shot", style: { background: SHOTS[0].fill } }) }), (0, jsx_runtime_1.jsx)("p", { className: "docs-scroll-after", children: "Keep scrolling: the page carries on under the card." })] }) })));
+demo("StackingCards", "Steps that pile up", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-fx-stage docs-fx-tall", children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-scroll", children: [(0, jsx_runtime_1.jsx)(index_js_1.StackingCards, { label: "How Waybill works", top: 8, children: ["Import your orders", "Pick the best rate", "Print every label", "Track to the door"].map((step, i) => ((0, jsx_runtime_1.jsxs)(index_js_1.Card, { children: [(0, jsx_runtime_1.jsxs)(index_js_1.Badge, { tone: "accent", children: ["Step ", i + 1] }), (0, jsx_runtime_1.jsx)("h3", { className: "docs-h4", children: step }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "Each card pins below the last one, and the cards under it step back." })] }, step))) }), (0, jsx_runtime_1.jsx)("p", { className: "docs-scroll-after", children: "That's the whole flow." })] }) })));
+demo("ShrinkHeader", "A big title that keeps its place", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-fx-stage docs-fx-tall", children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-scroll docs-scroll-flush", children: [(0, jsx_runtime_1.jsx)(index_js_1.ShrinkHeader, { eyebrow: (0, jsx_runtime_1.jsx)(index_js_1.Breadcrumbs, { items: [{ label: "Home", href: "#" }, { label: "Orders" }] }), title: "Orders", description: "Everything that came in today, newest first.", actions: (0, jsx_runtime_1.jsx)(index_js_1.Button, { size: "sm", children: "New order" }) }), (0, jsx_runtime_1.jsx)("div", { className: "docs-stack docs-scroll-after", children: Array.from({ length: 14 }, (_, i) => ((0, jsx_runtime_1.jsxs)("p", { children: ["Order WB-", 20400 + i, " is ready to ship."] }, i))) })] }) })));
+demo("SnapSections", "Onboarding in three stops", () => ((0, jsx_runtime_1.jsxs)(index_js_1.SnapSections, { label: "Getting started", height: "320px", className: "docs-snap", children: [(0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Connect your shop" }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "Orders come in every five minutes." })] }), (0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Pick your carriers" }), (0, jsx_runtime_1.jsx)("p", { className: "docs-muted", children: "We compare rates on every parcel." })] }), (0, jsx_runtime_1.jsxs)("div", { className: "docs-stack", children: [(0, jsx_runtime_1.jsx)("h2", { className: "docs-fx-title", children: "Print your first label" }), (0, jsx_runtime_1.jsx)(index_js_1.Button, { children: "Print a test label" })] })] })));
+demo("MaskReveal", "Portfolio shots, from different sides", () => ((0, jsx_runtime_1.jsx)("div", { className: "docs-grid-3", children: ["bottom", "left", "center"].map((from, i) => ((0, jsx_runtime_1.jsx)(index_js_1.MaskReveal, { from: from, delay: i * 120, repeat: true, children: (0, jsx_runtime_1.jsxs)("div", { className: "docs-shot", style: { background: SHOTS[i].fill }, children: ["From ", from] }) }, from))) })));
 
 }, {"react/jsx-runtime":1,"react":7,"../packages/react/src/index.js":12}]
 ];

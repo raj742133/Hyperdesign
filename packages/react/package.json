@@ -1,6 +1,6 @@
 {
   "name": "@hyperdesign/react",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "React components for the Hyperdesign design system, built only from its tokens.",
   "license": "MIT",
   "type": "module",

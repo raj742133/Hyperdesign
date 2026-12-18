@@ -310,6 +310,50 @@ class Effects(unittest.TestCase):
         self.assertIn("assets/effects-dark.svg", readme)
 
 
+class DataInputsAndInteractions(unittest.TestCase):
+    SPECS = {
+        "Charts": ["sparkline", "line chart", "donut chart", "bar list"],
+        "Inputs": ["one-time code field", "tag field", "number field"],
+        "Interactions": ["animated beams", "compare slider", "expanding card"],
+    }
+    COMPONENTS = {
+        "charts.tsx": ["Sparkline", "LineChart", "DonutChart", "BarList"],
+        "inputs.tsx": ["OtpField", "TagField", "NumberField"],
+        "interactions.tsx": ["BeamDiagram", "BeamNode", "CompareSlider", "ExpandableCard", "WalletStack", "SuccessReceipt"],
+        "dates.tsx": ["DateRangePicker"],
+    }
+
+    def test_every_new_piece_has_a_spec_and_a_component(self):
+        specs = read(DS, "references", "components.md")
+        order = [line[3:] for line in specs.splitlines() if line.startswith("## ")]
+        for section, names in self.SPECS.items():
+            start = specs.index("## " + section)
+            nxt = order[order.index(section) + 1]
+            body = specs[start:specs.index("## " + nxt)].lower()
+            for name in names:
+                self.assertIn("**" + name + "**", body, name)
+        for file, comps in self.COMPONENTS.items():
+            src = read(ROOT, "packages", "react", "src", file)
+            for comp in comps:
+                self.assertRegex(src, r"export function %s\b" % comp, comp)
+
+    def test_charts_keep_numbers_in_words_and_the_new_css_stills_under_reduced_motion(self):
+        charts = read(ROOT, "packages", "react", "src", "charts.tsx")
+        self.assertIn("<table", charts)
+        self.assertIn("aria-live", charts)
+        css = read(ROOT, "packages", "react", "src", "styles.css")
+        reduced = css[css.rindex("@media (prefers-reduced-motion: reduce)"):]
+        for cls in (".hd-beam-light", ".hd-otp-caret", ".hd-xcard-panel"):
+            self.assertIn(cls, reduced, cls)
+
+    def test_ideas_from_other_libraries_are_credited_and_sound_has_guidance(self):
+        sources = read(DS, "references", "sources.md")
+        for lib in ("Magic UI", "Aceternity UI", "Motion Primitives", "Origin UI"):
+            self.assertIn(lib, sources, lib)
+        self.assertIn("no code, markup or styles were copied", sources)
+        self.assertIn("## Sound and haptics", read(DS, "references", "guidance.md"))
+
+
 if __name__ == "__main__":
     unittest.main()
 

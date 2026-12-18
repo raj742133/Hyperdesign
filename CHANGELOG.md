@@ -2,6 +2,19 @@
 
 Versions follow `skills/hyperdesign/references/guidance.md`: major when something an app relies on changes, minor when something is added, patch when a value is tuned.
 
+## 1.8.0
+
+Added
+- Charts, written from scratch as SVG on the chart colour roles: a sparkline that says its range in words, a line chart (up to five series, a crosshair tooltip, arrow keys to read each point aloud, an optional pill on the peak), a donut chart that shows a slice's share when its row is hovered or focused and groups past five as Other, and a bar list for rankings. Every chart keeps its numbers in a table or list for screen readers, draws in once when first seen and is still with less motion asked.
+- Inputs for values a text box handles badly: a one-time code field (one real input with `autocomplete="one-time-code"`, so paste and the phone's suggestion work), a tag field (Enter or a comma adds, duplicates are refused, two Backspaces remove) and a number field (a spinbutton with locale formatting, hold-to-repeat buttons and a value that rolls in from the way it moved).
+- `DateRangePicker`, the spec that had no component: presets, two months, a range previewed under the pointer, and a comparison period (previous period or same dates last year) drawn as a dashed ghost outline. Nothing changes until Apply. With `comparePeriod` and `formatRange` helpers.
+- Interactions: animated beams between nodes, a before and after compare slider, a card that grows into a dialog and shrinks back to its place, the wallet card stack and the success receipt (both specs that had no component). Each has a still version and says its meaning in words.
+- Charts, Inputs and Interactions sections in `references/components.md`, sound and haptics guidance in `references/guidance.md`, credit in `references/sources.md` for the libraries whose ideas were used (no code copied), and a docs page with live demos for each.
+- `@hyperdesign/react` 0.7.0 with 14 more components and 21 more tests.
+
+Fixed
+- The docs build no longer trips when a demo calls a method such as `toLocaleString`.
+
 ## 1.7.0
 
 Added

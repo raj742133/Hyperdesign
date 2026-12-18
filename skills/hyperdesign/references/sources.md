@@ -18,11 +18,11 @@ What each one gave the system. Posts were read signed out; where only the first 
 | 4 | code_x_sg, sliding bulb switch | Toggle switch: the thumb as the light source, theme switch idea |
 | 5 | uiuxmanuel, 10 UI ideas (part 1, weather card) | card and stat patterns |
 | 6 | bee_ui.ux and vistora.club, wireframe layout animation | skeleton-to-content (layout draws in before content) |
-| 9 | moxen.studio, Parangon date-range picker | Date-range picker with a ghost comparison period |
-| 10 | iusmanshams, receipt print animation | Success receipt spec |
+| 9 | moxen.studio, Parangon date-range picker | Date-range picker with a ghost comparison period (`DateRangePicker`, 1.8.0) |
+| 10 | iusmanshams, receipt print animation | Success receipt spec (`SuccessReceipt`, 1.8.0) |
 | 11 | funcode8, text to flower garden | type play reference only (Video system too) |
-| 12 | moxen.studio, dashboard dataviz set | Chart card spec |
-| 13 | moxen.studio, Billetera wallet stack | Wallet card stack spec |
+| 12 | moxen.studio, dashboard dataviz set | Chart card spec; Charts section (sparkline, line chart, donut, bar list, 1.8.0) |
+| 13 | moxen.studio, Billetera wallet stack | Wallet card stack spec (`WalletStack`, 1.8.0) |
 | 14 | ui.ux.jam, design-system kits (Banhaten shown) | the token-roles approach; kits to compare against |
 | 16 | suraj.dsgn, classy colour palettes | premium palette guidance, warm neutrals |
 | 17 | justinbuilds.mov, why iOS feels so nice | springs as the motion base, three spring tokens |
@@ -41,6 +41,18 @@ What each one gave the system. Posts were read signed out; where only the first 
 | 39 | thedzianis, 10 more design hacks (tips 1-2 visible) | alpha borders, matched icon stroke; tips 3-10 not read |
 | 40 | 21st_dev, 6 components (21st.dev) | hero and component idea source; rebuild on tokens, check each licence |
 | 41 | charles.unemployed, UI polish checklist (one tip visible) | polish step 1; his skill behind the comment was not opened |
+
+## Component libraries looked at for ideas (1.8.0)
+
+Ideas only: each piece was written from scratch on these tokens, and no code, markup or styles were copied from any of them.
+
+| Library | Licence | Idea taken |
+|---|---|---|
+| Magic UI (magicui.design) | MIT | animated beams between nodes (`BeamDiagram`) |
+| Aceternity UI (ui.aceternity.com) | its own licence, not used for code | before and after compare slider (`CompareSlider`) |
+| Motion Primitives (motion-primitives.com) | MIT | a card that grows into a dialog (`ExpandableCard`) |
+| Origin UI (originui.com) | MIT | one-time code, tag and number fields (`OtpField`, `TagField`, `NumberField`) |
+| 21st.dev, "Peak chart" | per component, not used for code | a pill on a line chart's highest point (`LineChart` `peak`) |
 
 ## Vendored skills this system works with (already in the pack)
 

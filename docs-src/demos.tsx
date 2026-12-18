@@ -13,6 +13,8 @@ import {
   ClickSpark, ShinyText, Typewriter, DotField, FlowLines, LightRays, MeshGradient,
   AnimatedList, BentoCard, BentoGrid, CardStack, Carousel, DeviceFrame, Dock, Terminal,
   MaskReveal, ScrollZoom, ShrinkHeader, SnapSections, StackingCards,
+  BarList, DonutChart, LineChart, Sparkline, NumberField, OtpField, TagField, DateRangePicker,
+  BeamDiagram, BeamNode, CompareSlider, ExpandableCard, SuccessReceipt, WalletStack,
 } from "../packages/react/src/index.js";
 
 export interface Demo { title: string; render: () => ReactNode; frame: boolean }
@@ -552,6 +554,10 @@ demo("Calendar", "Pick a day", () => {
 
 demo("DatePicker", "Type it or pick it", () => (
   <DatePicker label="Pickup date" hint="Type it in your usual format, or open the calendar." locale="en-IN" />
+));
+
+demo("DateRangePicker", "With a comparison period", () => (
+  <DateRangePicker label="Report dates" defaultCompare hint="Pick two days, or a preset. Nothing changes until Apply." locale="en-IN" />
 ));
 
 /* ----------------------------------------------------------------- Flows */
@@ -1257,4 +1263,188 @@ demo("MaskReveal", "Portfolio shots, from different sides", () => (
       </MaskReveal>
     ))}
   </div>
+));
+
+/* ---------------------------------------------------------------- Charts */
+
+demo("Sparkline", "Beside a number", () => (
+  <div className="docs-grid-3">
+    <Card>
+      <Stat label="Orders" value={1284} change={12} changeLabel="12% vs last week" />
+      <Sparkline values={[620, 700, 680, 820, 760, 940, 1284]} label="Orders, last 7 weeks" area />
+    </Card>
+    <Card>
+      <Stat label="Returns" value={38} change={9} changeLabel="9% vs last week" upIsBad />
+      <Sparkline values={[22, 30, 26, 31, 35, 33, 38]} label="Returns, last 7 weeks" tone="danger" />
+    </Card>
+  </div>
+));
+
+demo("LineChart", "Says the finding, reads each point", () => (
+  <LineChart
+    title="Orders doubled in December"
+    categories={["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]}
+    series={[
+      { name: "Orders", values: [1180, 1240, 1310, 1420, 1690, 2480] },
+      { name: "Returns", values: [90, 96, 102, 110, 130, 170] },
+    ]}
+    area
+    peak
+  />
+));
+
+demo("DonutChart", "Parts of a whole", () => (
+  <DonutChart
+    title="Most parcels go by Delhivery"
+    totalLabel="Parcels"
+    data={[
+      { name: "Delhivery", value: 540 },
+      { name: "Blue Dart", value: 310 },
+      { name: "India Post", value: 190 },
+      { name: "Ekart", value: 120 },
+    ]}
+  />
+));
+
+demo("BarList", "A ranking", () => (
+  <div className="docs-stack">
+    <BarList
+      label="Orders by shop"
+      items={[
+        { name: "Shopify", value: 1284 },
+        { name: "Amazon", value: 912 },
+        { name: "Etsy", value: 340 },
+        { name: "Instagram DMs", value: 118 },
+      ]}
+    />
+  </div>
+));
+
+/* ---------------------------------------------------------------- Inputs */
+
+demo("OtpField", "A texted code", () => {
+  const [done, setDone] = useState("");
+  return (
+    <div className="docs-stack">
+      <OtpField label="Enter the code we texted you" hint="It has 6 digits." onComplete={setDone} />
+      <p className="docs-muted">{done ? `Checking ${done}...` : "Paste works too."}</p>
+    </div>
+  );
+});
+demo("OtpField", "With an error", () => (
+  <div className="docs-stack">
+    <OtpField label="Code" length={4} defaultValue="1234" error="That code has expired. Send a new one." />
+  </div>
+));
+
+demo("TagField", "Labels for an order", () => (
+  <div className="docs-stack">
+    <TagField label="Labels" defaultValue={["fragile", "gift"]} suggestions={["express", "fragile", "gift", "oversize", "return"]} max={6} />
+  </div>
+));
+
+demo("NumberField", "Quantity and price", () => (
+  <div className="docs-stack">
+    <NumberField label="Parcels" defaultValue={2} min={1} max={50} hint="Up to 50 per pickup." />
+    <NumberField label="Declared value" defaultValue={1499} step={50} min={0} locale="en-IN" formatOptions={{ style: "currency", currency: "INR", maximumFractionDigits: 0 }} />
+  </div>
+));
+
+/* ---------------------------------------------------------- Interactions */
+
+demo("BeamDiagram", "How orders flow", () => (
+  <BeamDiagram
+    summary="Orders from Shopify, Amazon and Etsy flow into Waybill, which sends them to Delhivery and Blue Dart."
+    beams={[
+      { from: "shopify", to: "waybill" },
+      { from: "amazon", to: "waybill" },
+      { from: "etsy", to: "waybill" },
+      { from: "waybill", to: "delhivery" },
+      { from: "waybill", to: "bluedart" },
+    ]}
+  >
+    <div className="docs-beams">
+      <div className="docs-beams-col">
+        <BeamNode id="shopify" label="Shopify"><Icon name="store" /></BeamNode>
+        <BeamNode id="amazon" label="Amazon"><Icon name="package" /></BeamNode>
+        <BeamNode id="etsy" label="Etsy"><Icon name="globe" /></BeamNode>
+      </div>
+      <BeamNode id="waybill" label="Waybill" size="lg"><Icon name="truck" /></BeamNode>
+      <div className="docs-beams-col">
+        <BeamNode id="delhivery" label="Delhivery"><Icon name="map-pin" /></BeamNode>
+        <BeamNode id="bluedart" label="Blue Dart"><Icon name="zap" /></BeamNode>
+      </div>
+    </div>
+  </BeamDiagram>
+));
+demo("BeamNode", "A node on its own", () => (
+  <BeamDiagram summary="Waybill." beams={[]}>
+    <BeamNode id="solo" label="Waybill" size="lg"><Icon name="truck" /></BeamNode>
+  </BeamDiagram>
+));
+
+demo("CompareSlider", "Old and new label", () => (
+  <div className="docs-stack">
+    <CompareSlider
+      label="Old and new shipping label"
+      beforeLabel="Old"
+      afterLabel="New"
+      before={<div className="docs-shot" style={{ background: "var(--color-surface-sunken)", color: "var(--color-text-muted)" }}>Old label</div>}
+      after={<div className="docs-shot" style={{ background: SHOTS[0].fill }}>New label</div>}
+    />
+  </div>
+));
+
+demo("ExpandableCard", "Grows into its details", () => (
+  <div className="docs-grid-3">
+    {SHOTS.map((shot) => (
+      <ExpandableCard
+        key={shot.name}
+        title={shot.name}
+        summary={`What the ${shot.name.toLowerCase()} screen does.`}
+        media={<div className="docs-shot" style={{ background: shot.fill }} />}
+        footer={<Button>Open {shot.name.toLowerCase()}</Button>}
+      >
+        <p>Each card grows from where it sits into a dialog, and shrinks back into its place when closed. Esc or the dimmed page closes it.</p>
+      </ExpandableCard>
+    ))}
+  </div>
+));
+
+demo("WalletStack", "Pick how to pay", () => {
+  const [card, setCard] = useState("upi");
+  return (
+    <div className="docs-stack">
+      <WalletStack
+        label="Pay with"
+        value={card}
+        onValueChange={setCard}
+        cards={[
+          { id: "upi", name: "UPI", detail: "Linked bank", color: 1 },
+          { id: "visa", name: "Everyday", last4: "4242", color: 3 },
+          { id: "amex", name: "Travel", last4: "1005", color: 4 },
+        ]}
+      />
+      <p className="docs-muted">Paying with {card === "upi" ? "UPI" : card === "visa" ? "Everyday" : "Travel"}.</p>
+    </div>
+  );
+});
+
+demo("SuccessReceipt", "After a payment", () => (
+  <SuccessReceipt
+    title="Payment sent"
+    amount={2480}
+    format={(n) => "₹" + Math.round(n).toLocaleString("en-IN")}
+    lines={[
+      { label: "To", value: "Delhivery" },
+      { label: "For", value: "24 pickups, December" },
+      { label: "Reference", value: "WB-20931" },
+    ]}
+    actions={
+      <>
+        <Button variant="secondary">Download</Button>
+        <Button>Done</Button>
+      </>
+    }
+  />
 ));

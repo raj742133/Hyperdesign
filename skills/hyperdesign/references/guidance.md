@@ -1,4 +1,4 @@
-# Guidance: words, accessibility, versions
+# Guidance: words, accessibility, sound and haptics, versions
 
 ## Writing in the interface
 
@@ -25,6 +25,16 @@ The rules every component here already follows, and every screen built from them
 8. Motion: everything respects `prefers-reduced-motion` (the tokens turn moves into short fades); nothing flashes more than three times a second.
 9. Zoom and reflow: works at 200% zoom and at 320px wide with no sideways scrolling.
 10. Check with a screen reader (VoiceOver or NVDA) on the main flow before release, not only with an automated audit.
+
+## Sound and haptics
+
+Off by default, and never the only signal. Most interfaces need neither; when one does, keep it small:
+
+- **When.** Only for moments that matter and are rare: a payment sent, a long job finished, a hold-to-confirm reaching full, an error that stops the task. Never for hover, typing, scrolling, page loads or anything that repeats.
+- **Sound.** Short (under 200ms), soft, and the same family everywhere: one tone for done, one lower tone for a problem. Play it only after something the person did in that tab, never on arrival. A setting turns all sounds off, and the system's silent mode is respected. Everything a sound says is also on screen in words.
+- **Haptics (phones).** A light tap when a hold-to-confirm completes, a switch flips or a pull-to-refresh lets go; a double tap for an error. Use the platform's named feedback (success, warning, selection) instead of custom patterns, and never buzz for something the person didn't do.
+- **Motion and sound together.** The sound lands on the frame where the motion settles (the check finishing, the receipt stopping), not when it starts. With less motion asked, keep the sound and the haptic if the person has them on; they are not motion.
+- **On the web,** vibration works on few browsers and sound needs a gesture first, so treat both as extras.
 
 ## Versions
 
